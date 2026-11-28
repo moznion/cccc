@@ -1,0 +1,2 @@
+case n when 1case n
+when else(+case n when else+5else

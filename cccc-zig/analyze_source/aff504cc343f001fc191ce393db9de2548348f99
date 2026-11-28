@@ -1,9 +1,0 @@
-
-fn choose(a: bool, b: bool) void { if (a) {
-    A();
-    } else if (b) {
-        useB();
-    } else {
-   eDefault();
-    }
-}

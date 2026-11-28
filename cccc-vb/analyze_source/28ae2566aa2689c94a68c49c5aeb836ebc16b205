@@ -1,0 +1,12 @@
+
+Modu#le P
+#If NET47 ThS
+le P
+#If NET48 Then
+NET47 n
+            Dim q = From x In items
+                  Order By x.Name Dsceending
+           Select x
+   ) 
+for  ,  
+              ot If(

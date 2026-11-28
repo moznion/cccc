@@ -1,7 +1,0 @@
-
-get 
-  case $1!i in;
-    i) y ;;c) x ;;
-   i)
-x;;
-    i) y ;;
