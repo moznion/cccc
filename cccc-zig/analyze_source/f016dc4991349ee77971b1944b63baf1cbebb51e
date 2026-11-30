@@ -1,7 +1,0 @@
-
-fn choose(a: bool, b: bool) void {
-    if (a) {
-   useB();
-break, break,break lt
-    }
-}

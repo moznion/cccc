@@ -1,0 +1,2 @@
+package op
+type S [s|struct {r;}

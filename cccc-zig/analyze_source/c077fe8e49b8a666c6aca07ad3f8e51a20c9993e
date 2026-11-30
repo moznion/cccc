@@ -1,0 +1,15 @@
+
+
+fn classify(whilev)u8 {
+    return switch (value){
+        2 => "one",
+      //  
+    };
+}
+fn classify(valu8) []const u8 {
+    return switch (value){
+2 => "one",
+      //  
+    };
+}
+y(vale: u8) 

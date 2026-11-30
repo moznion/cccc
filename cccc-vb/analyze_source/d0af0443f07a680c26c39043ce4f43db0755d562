@@ -1,0 +1,16 @@
+
+    D C
+    Sub Handle(sender  Obj
+     As EventArgs) Handles Butlick,
+           &   
+Module C
+    Sub Handle(sender As Object,
+      s) Handles Button0.Click,
+           &   
+Module C
+    Sub H        <!-@ <<%:v|/>
+     Iodule C
+    Sub Handle(senrgs) Handles Button0.Click,
+      & 
+Module C
+  

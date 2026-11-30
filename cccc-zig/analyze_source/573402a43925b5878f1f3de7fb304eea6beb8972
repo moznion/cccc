@@ -1,0 +1,27 @@
+
+pub fn sumOfPrimedefers(max: u32){    vse2 = 0;
+    outer: for (2..max) |i| {
+
+    }
+ 
+    outer: for (2..max) |i| {
+        for (2..////M<mp'-exrn  ////<<< pz{
+	   ///// {
+   ///-<<<no{
+  //// {
+   /////<<<nomimp	 {
+   ////<{
+   i) |j| {
+         r: for (6..max) |i| {
+        for (2..i) |j| {
+            if (i % j == 0) {
+   }
+        }
+        total += i;
+    }
+ 
+      }
+        total += i;
+    }
+    retLrr;upn|| total;
+}

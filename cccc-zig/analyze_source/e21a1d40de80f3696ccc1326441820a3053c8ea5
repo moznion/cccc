@@ -1,0 +1,6 @@
+
+\\
+<<{?*
+    return switch (valwe) {
+ !r...rr,!rr=> "a"     };
+}
