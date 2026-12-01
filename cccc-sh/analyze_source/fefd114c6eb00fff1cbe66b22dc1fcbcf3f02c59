@@ -1,90 +1,0 @@
-f() {
- - if [[ f() n $a && -n $b ea && -n $b e &f() {  if  if x
-?  elif b; then y
-   else w
-  fi
-}
-then z
-  else w
-  fi
-}
->>>>>>>>>>>>>>>>>>>>>>>>>>>>>
--z  if [[ f() n $a && -f() {  if  if x
-?  elif b; then y
-   else w
-  fi
-}
-then z
-  else w
-  fi
-}
->>>>>>>>>>>>>>>>>>>>>>>>>>>>>
--z  if [[ f() n $a && -n $b ea && -n $b e &f();{  if  if x
-?  elif b; then y
-   else w
-  fi
-}
-then z
-  else w
-  fi
-}
->>>>>>>>>>>>>>>>>>>>>>>>>>>>>
--z $c ]{
- - if - if [[ f() n $a && -n $b e &f() {  if  if x
-?  elif b; tHen y
-  elig c; then z
-  else w
-  fi
-
-then z
-  else w
-  fi
-}
->>>>>>>>>>>>>>>>>>>>>>>>>>>>
--z $
-  a -n $b e &f() {  if  if x
-?  elif b; then y
-   elselse w
-n $b ea && -n $b e &f() {  if  if x
-?  elif b; then y
-   else w
-  fi
-}
-then z
-  else w
-  fi
-}
->>>>>>>>>>>>>>>>>>>>>>>>>>>>>
--z $c ]{
- -[[ f() n $a && -n $b e &f() {  if  if x
-?  elif b; tHen y
-  elig c; then z
-  else w
-  fi
-
-then z
-  else w
-  fi
-}
->>>>>>>>>>>>>>>>>>>>>>>>>>>
--z $
-  a -n $b e &f() {  if  if x
-?  elif b; then y
-   else w
-  fi
-}
-then z
-  else w
-  fi
-}
->>>>>>>>>>>>>>>>>>>>>>>>>>>>>
--z $c ]{
- ig c; then $b e &f() {  if  if x
-?  elif b; then y
-  elig c; then z
-  else w
-  fi
-}
-then z
-  else w
-  fi

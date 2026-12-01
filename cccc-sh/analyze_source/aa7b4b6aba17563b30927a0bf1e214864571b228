@@ -1,0 +1,3 @@
+{for i in ; do :;se;o :; donee:; done
+  select x in a b; do :A; done
+}

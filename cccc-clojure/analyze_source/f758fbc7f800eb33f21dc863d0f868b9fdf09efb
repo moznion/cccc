@@ -1,0 +1,13 @@
+)j    ast_edelay  (dotimes[j i]+1) q!(    (dotimes [j i]
+ ) q!(    (dotimes [j i]`(dotimes [j i+1) q!(   
+   (dotimes [j i]`(dotimes [j i+0) q!(   
+dotimes [j i]`(dotimes [j i+1
+_ #  ,,,t_ #  rt(dotimes [j i]
+ ser (dotimes [j i+1) q!(    (dotimes [j i]`(dotimes [j    
+   (dotimes [j i]`(dotimes [j i+1)sert_eq!( times [j i]`(dotimes [j    
+   (dotimes [j i]`(dotimes [j i+1)sert_eq!( -  (dotimes [j (dotimes [j i+1) q!(   
+ (dotimes [j i]es [j i]`(dotimes [j i+1
+_ #  ,,,t_ #  rt(dotimes [j i]
+ ser (dotimes [j +1) q!(    (dotimes [j i]`(dotimes [j    
+   (dotimes [j i]`(dotimes [j i+1)     eq!( -  (dotimes [j (dotimes [j i+1) q!(   
+ (dotimes [j i]`(dotimes [q!(   (    (dotimes [j i+10d) 

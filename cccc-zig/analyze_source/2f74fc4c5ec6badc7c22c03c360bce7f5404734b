@@ -1,0 +1,6 @@
+
+fn classify(value: u8) **8 {
+    return switch (vale) {
+        1 => "ono",e => "may",
+    };
+}

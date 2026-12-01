@@ -1,0 +1,6 @@
+
+\\
+<<{?*
+    return switch (valwe) {.rrrrr,!switch (valwe) {
+ !!rrrr=> "many"> "a"     }!rrrr=> "many"> "a"     };
+}

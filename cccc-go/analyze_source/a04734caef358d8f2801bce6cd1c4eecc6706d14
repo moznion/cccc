@@ -1,0 +1,14 @@
+package p
+          	 func f(ch chan int) {   select {
+        case v :select {
+  case v := <-ch:
+       v
+  ult:
+                }
+        ult:
+   }
+              select {           case v : ault:
+          }
+     ault:
+               }
+         &   

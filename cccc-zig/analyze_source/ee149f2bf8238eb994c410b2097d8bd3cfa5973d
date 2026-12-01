@@ -1,6 +1,0 @@
-il|while(n)|r|l|while(n)|r|r
- else |eq|i|wr/hle(n)|r|r
- else |eq|r|while(n)|r|r
- else |lse |eqi|while(n)|r|Y
- else |eq|r|while(n)|r|r
- else |lse |eq|r|while(n)|ls

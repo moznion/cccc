@@ -1,0 +1,5 @@
+
+fn choose(a: bool, b: bool) void {
+ {
+   break, break,b   }
+}

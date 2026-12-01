@@ -1,0 +1,14 @@
+      package p
+  func f() {
+ if a {
+      } else {
+}
+     if a {
+   } else {
+  }
+      if a {
+        }  else {
+     }
+        if a {
+         } else {
+     }

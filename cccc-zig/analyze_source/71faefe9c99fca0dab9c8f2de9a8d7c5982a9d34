@@ -1,6 +1,0 @@
-{ .{rr| {
-  while(n)|r|rr: for (3..max) |i| {
-  while(n)|r| seA();
-  }    } seA;
-    } e;!
-}
