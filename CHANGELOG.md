@@ -1,5 +1,14 @@
 # Changelog
 
+## [v1.10.2](https://github.com/moznion/cccc/compare/v1.10.1...v1.10.2) - 2026-12-01
+
+- build(deps): bump taiki-e/install-action from 2.90.7 to 2.90.11 by @dependabot[bot] in https://github.com/moznion/cccc/pull/241
+- build(deps): bump the oxc group with 6 updates by @dependabot[bot] in https://github.com/moznion/cccc/pull/242
+- build(deps): bump gosyn from 0.2.15 to 0.2.16 by @dependabot[bot] in https://github.com/moznion/cccc/pull/244
+- build(deps): bump tree-sitter-scala from 0.26.13 to 0.26.14 by @dependabot[bot] in https://github.com/moznion/cccc/pull/245
+- build(deps): bump rust-toolchain from 1.100.0 to 1.100.1 by @dependabot[bot] in https://github.com/moznion/cccc/pull/246
+- build(deps): bump tree-sitter-java-orchard from 0.5.22 to 0.5.25 by @dependabot[bot] in https://github.com/moznion/cccc/pull/247
+
 ## [v1.10.1](https://github.com/moznion/cccc/compare/v1.10.0...v1.10.1) - 2026-11-25
 
 - build(deps): bump taiki-e/install-action from 2.90.4 to 2.90.7 by @dependabot[bot] in https://github.com/moznion/cccc/pull/232
