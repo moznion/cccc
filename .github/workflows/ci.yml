@@ -38,7 +38,7 @@ jobs:
           rustup toolchain install
           rustup component add llvm-tools-preview # required by cargo-llvm-cov
       - uses: Swatinem/rust-cache@eedcf2fb1c22f010a0eb66b92f378c110977f266 # v2
-      - uses: taiki-e/install-action@25f51f6b1bf4e18876107cece836f4f77ac17c8c # v2.90.7
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
         with:
           tool: cargo-llvm-cov
       # cccc-rb builds Ruby's Prism from vendored C via bindgen, which needs libclang.
