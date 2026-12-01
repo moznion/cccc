@@ -1440,9 +1440,9 @@ dependencies = [
 
 [[package]]
 name = "tree-sitter-java-orchard"
-version = "0.5.22"
+version = "0.5.25"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2a10cd0f8dc49a03b748cfe30566469a850b4a168ad329a7f204046166b8ed6f"
+checksum = "f96fd9e55c4127db78d4ef2ef000da21b730b7d7fed0434b5048b00352d6cda8"
 dependencies = [
  "cc",
  "tree-sitter-language",
