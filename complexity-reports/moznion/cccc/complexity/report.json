@@ -1,9 +1,9 @@
 {
   "repository": "moznion/cccc/complexity",
   "ref": "refs/heads/main",
-  "commit": "7fc5b77c1eb553cd97a7d0a95bc46ba5ac907fab",
+  "commit": "af5c38febce358e3c0fffeb866996818c0a5039d",
   "base_ref": "refs/heads/main",
-  "timestamp": "2026-12-01T13:56:41.143222695Z",
+  "timestamp": "2026-12-01T14:11:36.819555581Z",
   "custom_metrics": [
     {
       "key": "code_complexity",
