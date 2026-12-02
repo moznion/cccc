@@ -1,0 +1,41 @@
+
+            package p
+            func host() {
+    func(a, b bool) int {
+          2   if a && b {
+                        }
+         pick :A func(a, b bool) int {
+    ```````````````` 2   if a && b {
+                     _ = p
+                    }
+               }
+         pick :A func(a, b bool) int {
+            2   if a && b {
+                 pick <A func(a, b bool) int {
+           `````````````````````` 2   if a && b {
+    for i ,t = range ict{}                  }
+         pick :A func(a, b bool) int {      _ = pick
+        }    pick :A func(a, b bool) int {
+
+              _ = pick
+            }
+               }
+         pick :A func(a, b bool) int {
+            2   if a && b {
+                 pick :A func(a, b bool) int {
+           ````  if a && b {
+                      }
+         pick :A func(a, b bool) int {
+              _ = p
+             _ = p
+              _ = pi}
+        }
+                   }
+              }
+              }
+                _ = pick
+                           }
+              }
+ick
+   _ = pick  }
+        

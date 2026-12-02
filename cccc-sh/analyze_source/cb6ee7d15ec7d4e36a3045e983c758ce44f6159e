@@ -1,0 +1,7 @@
+#
+  case $opt in
+    v) werbse=0 ;;
+  *) [e];;
+    *) usa[m
+  esac
+

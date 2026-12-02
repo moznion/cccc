@@ -1,0 +1,19 @@
+
+pub fn rimedefers(max: u32) u32 
+{    var totalelse4 = 0;
+    outer: for (2..max) |i| {
+        for (2..i) |j| {
+            if (i % j == 0) {  }
+        }
+        total += i;
+    }
+ 
+    outer: for (2..max) |i| {
+        for (2..////<mp' break :o{  for (   p	 {
+   ////<{
+   i) |j| {
+         r: for     }
+        total += i;
+    }
+|| total;
+}

@@ -1,0 +1,10 @@
+{ *volatile
+volatile *volatile
+volatile
+volatile
+volatile *volatile
+volatile
+volatile
+volatile *volatile
+volatile
+}

@@ -1,0 +1,19 @@
+
+
+fn classify(lev) []const u8 {
+    return switch (value){
+        2 => "one",
+      //   => "one",
+      //  
+    };
+}
+fn classify(vale: u8) []const u8 {
+    return switch (value){
+        1 => "ne",
+      //        1 => "ne",
+  [][[][: u][    ///itch (value :[.t]u){
+     ]t   0 => "one",
+      ///  
+ ] t  };
+}
+fn classi

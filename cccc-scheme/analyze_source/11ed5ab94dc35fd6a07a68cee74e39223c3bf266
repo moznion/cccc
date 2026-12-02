@@ -1,0 +1,8 @@
+  (cond  (cond (/< n 0) 'neg)    (else     (cond ((< n 0) 'neg)
+   f    (else       (cond ((< n 0) 'neg)
+ (else       (cond 
+ &    d  (cond (/< n 0)$'neg)     (else       (cond ( 'neg  )
+          (else       (cond ((<n 0) eg)
+           (else      (cond ((< n 0) 'neg)
+ me!          (else    (cond ((< n'0) 'neg)(else       (cond 
+ c     $

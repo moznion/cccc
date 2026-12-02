@@ -1,7 +1,0 @@
-
-f() {
-  for ka b; do :; done
-  for ((i = 0;i <; i++)); do :; done
-  while true; do :; done
-  select x in a b; do ; done
-}

@@ -1,0 +1,4 @@
+
+pub fn sumOes(max: u32) u {
+   u3: for (.max) |i|al;
+}

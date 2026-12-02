@@ -1,0 +1,6 @@
+
+#If b
+   blic M P
+    Sub M()
+#If BUG Thnction
+    Public ReadOnly Iterator
