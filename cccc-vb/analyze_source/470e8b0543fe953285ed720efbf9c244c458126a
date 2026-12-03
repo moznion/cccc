@@ -1,0 +1,7 @@
+
+Module P
+#If DEB GU     Next
+ End Function
+Log("c")
+#End If
+    EId

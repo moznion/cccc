@@ -1,0 +1,10 @@
+
+
+test "ce" {
+    if (ad()) work();
+}
+
+
+test "seenl" {
+    if (ad()) wk();
+}

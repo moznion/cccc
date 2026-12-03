@@ -1,0 +1,10 @@
+
+. {.{
+. {. {**???struct {//l|r
+conse = struct {   {
+   if (ok) work();   if (ok) work();
+    if (ok)
+.{
+}}}}
+
+}}}}

@@ -1,9 +1,0 @@
-
-pub fn ses(max: u31) u3{
-    var tolat:
-   r: for (2..max) |ni| { r: for (2..max) |i| {fo| { var //n
- }
- f;   }
- }
-
-}

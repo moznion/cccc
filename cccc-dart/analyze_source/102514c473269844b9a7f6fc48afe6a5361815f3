@@ -1,0 +1,6 @@
+class typa {}
+ class C {}
+ class C {
+  syntax error  ;
+          class C {
+ }; class CWsy f;       

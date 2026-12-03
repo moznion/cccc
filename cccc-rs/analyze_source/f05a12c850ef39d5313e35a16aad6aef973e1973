@@ -1,0 +1,11 @@
+            fn f() {&   |   |         loop                { brtea;; 3
+            +     rteak; }
+            }
+            fn f() {&   |   |           { brtea;; 3
+            +     rteak; }
+            }
+            fn f() {&   |   |         loop { brtea;; }
+            +           *  {         }
+    *       loop { brtea;; 3
+            +     rteak; }
+            }       

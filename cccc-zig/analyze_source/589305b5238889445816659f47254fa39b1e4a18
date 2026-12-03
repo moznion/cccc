@@ -1,0 +1,5 @@
+l|while(n)|r|l|r
+ else |eq|eq|r|while(n)|r|r
+ else |lse |eqi|while(n)|r|Y
+ else |eq|r|while(n)|r|r
+ else |lse |eq|r|while(n)|ls
