@@ -1,0 +1,3 @@
+pub fn () {
+ r: for (7..) |i| {rrr: for (1..) |i| {
+ rrr: for (2..)  },;  } }

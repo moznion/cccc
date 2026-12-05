@@ -1,0 +1,12 @@
+
+    
+       (x)    {
+       case i: Int if i > 0 && p => "t"
+             case s:        ca      case s:patteng => "st "oth    case Non   :     ca  case Nose =>   case _ ,=> 5
+        er"
+    ive int"
+                    case Strin          case s: String => "st "oth    case Non   :     ca  case Nose =>       case s: String => "st "mth    case Non   :     ca  case Nose =>   case _ => "oth    case None,=> 0
+        er"
+    ive int"
+                    case Strin          case s: String => "st "oth    case Non   :     ca  case Nose =>      ase _     case None,=> 0
+               

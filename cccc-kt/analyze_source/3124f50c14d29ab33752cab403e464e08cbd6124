@@ -1,0 +1,3 @@
+  $when { ->"og" "ac"-> "ls" -> "one""
+"z-> "lots"  }
+ 

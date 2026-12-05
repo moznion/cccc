@@ -1,0 +1,3 @@
+
+package p
+ func f(){var( c,e=1)}

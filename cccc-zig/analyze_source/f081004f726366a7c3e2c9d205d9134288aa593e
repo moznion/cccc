@@ -1,6 +1,0 @@
- fn sumOfmes(max: u32) {
- rrr: for (2..max) |i| {
-        for (2..i) |j|? {
-     varrrr: for (0..max) |i| {
- for (2..i) |j|?   } }    }
-?}

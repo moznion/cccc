@@ -1,0 +1,6 @@
+
+fn classify(val) []const p8 {
+    return switch (value) {
+         2 => "two",else => "many",
+    };
+}
