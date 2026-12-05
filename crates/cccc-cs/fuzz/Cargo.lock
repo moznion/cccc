@@ -40,7 +40,7 @@ dependencies = [
 
 [[package]]
 name = "cccc-core"
-version = "1.8.0"
+version = "1.10.2"
 dependencies = [
  "serde",
  "stacker",
@@ -48,11 +48,11 @@ dependencies = [
 
 [[package]]
 name = "cccc-cs"
-version = "1.8.0"
+version = "1.10.2"
 dependencies = [
  "cccc-core",
  "tree-sitter",
- "willbooster-tree-sitter-c-sharp",
+ "tree-sitter-c-sharp",
 ]
 
 [[package]]
@@ -319,6 +319,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "tree-sitter-c-sharp"
+version = "0.24.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "54b3cdb7aeae9018e60908aa18937708de29338c83ecf3701de534b23d365c30"
+dependencies = [
+ "cc",
+ "tree-sitter-language",
+]
+
+[[package]]
 name = "tree-sitter-language"
 version = "0.1.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -329,16 +339,6 @@ name = "unicode-ident"
 version = "1.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
-
-[[package]]
-name = "willbooster-tree-sitter-c-sharp"
-version = "2.0.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b30569abbe78a25c2a17dac16e9719b08c29d9dbfb6a8f8c646d60f3254704f9"
-dependencies = [
- "cc",
- "tree-sitter-language",
-]
 
 [[package]]
 name = "windows-link"
