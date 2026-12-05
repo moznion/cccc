@@ -1,9 +1,6 @@
-//! C# adapter: parses source with the [tree-sitter]
-//! `WillBooster/tree-sitter-c-sharp` grammar (a fork of the official
-//! `tree-sitter/tree-sitter-c-sharp` that fixes many real-world parse failures
-//! — method-call and pointer assignment targets, null-conditional assignment,
-//! C# 14 extension members, file-based app directives, …) and lowers the
-//! concrete syntax tree into the language-agnostic [`cccc_core::ir`].
+//! C# adapter: parses source with the official [tree-sitter]
+//! `tree-sitter/tree-sitter-c-sharp` grammar and lowers the concrete syntax
+//! tree into the language-agnostic [`cccc_core::ir`].
 //!
 //! This is a pure library — it depends only on `cccc-core`, `tree-sitter`, and
 //! the C# grammar (whose C source is compiled by `cc`, so there is no
@@ -256,7 +253,6 @@ impl<'a> Builder<'a> {
                 let name = self.name_of(node).unwrap_or_else(|| "<method>".into());
                 self.emit_declaration(name, "method", node);
             }
-            "conditional_method_declaration" => self.visit_conditional_method(node),
             "constructor_declaration" => {
                 let name = self.name_of(node).unwrap_or_else(|| "<constructor>".into());
                 self.emit_declaration(name, "constructor", node);
@@ -360,16 +356,6 @@ impl<'a> Builder<'a> {
                 _ => self.visit(child),
             }
         }
-    }
-
-    /// A method whose signature varies by `#if` but shares one body
-    /// (`#if A void M(int x) #else void M(long x) #endif { … }`): one unit named
-    /// after the first signature, whose `#if` chain scores inside it.
-    fn visit_conditional_method(&mut self, node: TsNode) {
-        let name = first_descendant(node, "method_signature")
-            .and_then(|sig| self.name_of(sig))
-            .unwrap_or_else(|| "<method>".into());
-        self.emit_function_node(name, "method", node);
     }
 
     /// Build a `Branch` from an `if_statement` (recursively, so an `else if`
@@ -639,20 +625,6 @@ fn operand_children(node: TsNode) -> Vec<TsNode> {
 fn has_direct_child(node: TsNode, kind: &str) -> bool {
     let mut cursor = node.walk();
     node.children(&mut cursor).any(|c| c.kind() == kind)
-}
-
-/// The first descendant (pre-order) of `node` with the given kind.
-fn first_descendant<'t>(node: TsNode<'t>, kind: &str) -> Option<TsNode<'t>> {
-    let mut cursor = node.walk();
-    for child in node.named_children(&mut cursor) {
-        if child.kind() == kind {
-            return Some(child);
-        }
-        if let Some(found) = first_descendant(child, kind) {
-            return Some(found);
-        }
-    }
-    None
 }
 
 /// Follow a single-child `parenthesized_expression` / `parenthesized_pattern`
@@ -1014,7 +986,9 @@ mod tests {
     }
 
     #[test]
-    fn conditional_signature_with_shared_body_is_one_method() {
+    fn conditional_signature_with_shared_body_is_a_known_wart() {
+        // The grammar cannot parse `#if` between two alternative signatures
+        // that share one body, so it surfaces as a parse warning.
         let src = r#"
             class C {
             #if NET
@@ -1028,8 +1002,7 @@ mod tests {
                 }
             }
         "#;
-        // #if/#else around the signatures +2, the body's `if` +1
-        assert_eq!(scores(src, "Pick"), (3, 3));
+        assert!(!parse_errors(src).is_empty());
         assert_eq!(units(src), ["Pick:method"]);
     }
 
@@ -1196,7 +1169,6 @@ mod tests {
                     raw { text }
                     """;
                 public void M(Span<byte> s, Node? n) {
-                    Unsafe.Add(ref s[0], 1) = 2;
                     n?.Value = 3;
                     if (Xs is [1, .., var last]) { log.Log($"{last}"); }
                 }
@@ -1209,6 +1181,22 @@ mod tests {
         "#;
         assert_clean(src);
         assert_eq!(scores(src, "M"), (1, 3)); // if +1; base + if + `?.`
+    }
+
+    #[test]
+    fn method_call_assignment_target_is_a_known_wart() {
+        // The grammar rejects a method call as an assignment target
+        // (`Unsafe.Add(ref r, 1) = v`, legal for a `ref` return); the
+        // statement becomes a parse warning, but the method is still a unit.
+        let src = r#"
+            class C {
+                void M(Span<byte> s) {
+                    Unsafe.Add(ref s[0], 1) = 2;
+                }
+            }
+        "#;
+        assert!(!parse_errors(src).is_empty());
+        assert_eq!(units(src), ["M:method"]);
     }
 
     #[test]
