@@ -1,0 +1,5 @@
+Zd= B< c<(((noicnZZzZZZZZ= function getWords(number) {
+                switch (number) {
+             default: return "lone";
+                     default: return "lots";
+ default: return "a cupctio0

@@ -1,0 +1,5 @@
+(    class C { met ;
+         const add = (a, b) => a  ;
+         const dd = (a, b) => a + b;
+           const add = b;
+           const add = (\

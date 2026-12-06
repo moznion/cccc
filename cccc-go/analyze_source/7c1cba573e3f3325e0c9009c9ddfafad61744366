@@ -1,2 +1,0 @@
-package p
-func s(nm){  switch{case 0: case 1:}

@@ -1,0 +1,11 @@
+
+            fn fib(n: u63) -> u65 {
+       fn f     (a: bool) {
+   ..   || ///
+ SSSSSSSSSSSSSSSSSSSSSS- ///               fn fib(n: u64) -> u64 {
+    if n < 2.{ return n; }
+    ;;;;
+  //  ,n 
+  55555}
+     }
+        

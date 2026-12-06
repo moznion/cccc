@@ -1,0 +1,3 @@
+
+ {suspend nosuspend
+nosuspend(a);a}

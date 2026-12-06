@@ -1,0 +1,2 @@
+  s.template operator 
+  %<T>(i).template operator %<T>(s;

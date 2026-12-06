@@ -1,7 +1,0 @@
-        fn get_words(number: u32) -> &'static str {
-     r {
-      " a///      _ => "lots",
-  -
-   ",     }
-  :     0    }
-   

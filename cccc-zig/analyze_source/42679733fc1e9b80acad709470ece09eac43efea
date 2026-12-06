@@ -1,0 +1,11 @@
+
+pub fn sumOfPrimes(max: u32) u32 {
+   ~~~~~~~~{
+      for (2..i) |j| {
+outer: //ex) |i| {
+       for (1..i) |j| {
+       outer  }
+     o}ter: foi;
+   }rr;L;
+r;
+}

@@ -1,0 +1,4 @@
+rem
+#If nd0If
+    If  = 5 Then Flse:Bar()
+=

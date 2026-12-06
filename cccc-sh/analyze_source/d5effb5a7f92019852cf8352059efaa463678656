@@ -1,7 +1,0 @@
-
-ga-e {
- case $e {
- case ${1 in
-    1)T echo ;;
-   in
-    1  2) eces

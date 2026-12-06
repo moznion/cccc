@@ -1,0 +1,6 @@
+
+ extern""
+            fn f     (a: bool) {   fn f     (a: bool) {
+   ..  ||||||| x    |f()()||R|2| x +       0; }
+  s   }
+         
