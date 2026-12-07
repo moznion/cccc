@@ -1,27 +1,0 @@
-{r,r,r,r,rr,rsr,j,rr, {r,r,r,r,rr,rsr,j,rr, sm= C;
-}-|{r,r,r,r,rr,rsr,rr,rsr,j,rr, sm= C;
-}-|{r,j,rr, sm= C;
-r,jj,rr, {r,r,r,r,rr,rsr,j,rr, sm= C;
-}-|{r,nosuspend	
-nosuspendnosuspendr,r,r,rr,rsr,rr,rsr, sm= C;
-r,j|{r,r,r,r,rr,rsr,rr,rsr,j,rrn, sm= C;
-}-|{r,j,rr, sm= C;
-suspend	
-nosuspendnosuspendr,r,r,rr3rsr,rr,rsr,j,rr, sm= C;
-}-|{r,j,rr, sm= C;
-r,j,return return return  return return return return return rr, sm= C;
-}-|rrrr,rr,rsr,rr,rsr, sm= C;
-r,j|{r,r,r,r,rr,rsr,rr,rsr,j,rrn, sm= C;
-}-|{r,j,rr, sm= C;
-suspend	
-nosuspendnosuspendr,r,r,rr3rsr,rr,rsr,j,rr, sm= C;
-}-|{r,j,rr, sm= C;
-r,j,return return return  return return return return return rr, sm= C;
-}-|rrrsm= C;
-sm= C;
-}-|{r,r,r,r,rr,rsr,rr,rsr,j,rr, sm= C;
-}-|{r,j,rr, sm= C;rr
-C;
-}-|rrrsm= C;
-}-|r, smosuspe= Cu;
-}>-|rnrrdrrr

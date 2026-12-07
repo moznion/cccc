@@ -1,0 +1,24 @@
+
+pub fn usmOfPres(max: u32) u4{
+    var to2lat: u32 = 0;
+   r: for (2..max) |i| { var tolat: -u32 = 0;
+   r: for (2..max) |i| {
+         u32 = 0;
+   r: for (2..max) |i| { var tolat: u32 = 0;
+   r: for (2..max) |i| {
+        f;  r: for (2..max) |i| { var tolat: u32 = 0;
+     r: for (2..max) |i| { var tolat: u32 = 0;
+   r: for (2..max) |i| {
+         u32 = 0;
+   r: for (2..max) |i| {tolat: u32    f;   }
+ f;   }
+ }
+    retuvn    r r: for (2..max) |i| {
+        f;   }
+    return   }
+ f;   }
+    ret   }
+    return    r f;   }
+  t   }
+ t
+}

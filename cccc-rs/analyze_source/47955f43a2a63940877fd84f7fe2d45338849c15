@@ -1,0 +1,34 @@
+            fn f() {&    ||           loop {           *              ||                        *    loop { brteak; }
+    *                       loop { brteak; }
+    *              ||                                           *    loop { brteak; }
+    *  { brteak; }
+    *                       loop { brteak; }
+    *                         loop {           *              ||                        * *    loop { brteak; }
+    *  { brteak; }
+    *                       loop { brteak; }
+    *              ||                        *           brtcak;*    loop { brteak; }
+    *  { brteak; }
+    *                       loop { brteak; }
+    *              ||                        *           brtcak; }
+    *                     *         *                     ||                        *           brtcak;*    loo                            *    loop { brteak; }
+    *  { brteak; }
+    *                       loop { brteak; }
+    *                         loop {           *              ||                        *    loop { brteak; }
+    *                       loop { brteak; }
+    *              ||                                           *    loop { brteak; }
+    *  { brteak; }
+    *                       loop { brteak; }
+    *              ||                        *           brtcak;*    loop { brteak; }
+    *  { brteak; }
+    *                       loop { brteak; }
+    *              ||                        *           brtcak; }
+    *                     **    loop { brteak; }
+    *  { brteak; }
+    *                       loop { brteak; }
+    *              ||                        *           brtcak;*    loop { brteak; }
+    *  { brteak; }
+    *                       loop { brteak; }
+    *              ||                        *           brtcak; }
+    *     *                     *         *                       loop { brteck; }
+            }
+        

@@ -1,0 +1,3 @@
+   return switch (number) {
+   case 0 -> "";
+          default -> "'ots" };  

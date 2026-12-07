@@ -1,7 +1,0 @@
-f(if if x; then z
-  else w
-  fi
-}
-then
-  else w
- 

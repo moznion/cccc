@@ -1,1 +1,0 @@
-onin       -e :for (6,.max) |i|-e :for (1..max) |i2|    in!-e :for (.max) |i|  ~ e :for (2..max) |i|0     
