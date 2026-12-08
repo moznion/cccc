@@ -1,5 +1,0 @@
-
-\\
-<<{
-    return switch (vale) { !!rr,rrrP,rrr,rrr=> "many"> ""};
-}

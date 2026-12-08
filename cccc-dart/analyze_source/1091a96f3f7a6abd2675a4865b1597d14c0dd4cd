@@ -1,0 +1,8 @@
+
+            bool f<T>(T value, List<T> va.lues) {
+   if (valvalues.where<T>((item) => item == value).isNtEmpty &&
+                      ik (values.where<T>((item) => item == value).isNotEmptf (values.whe((item) => item == value).isN   e s ttop(int value) {}
+            ry     ;         ik (values.where<T>((item) => item == value).isNotEindemptf (values.where<T>((item) => item == value).isN   s C {
+        et top(inteC.named() => C();
+&&
+           

@@ -1,0 +1,7 @@
+
+get 
+  case $1 i in  |c) x ;;
+    i) y ;;c) x;;
+    i)
+  x ;;   i) 
+  "s" ;

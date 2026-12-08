@@ -1,6 +1,0 @@
-
-\\
-<<{?*
-    return switch (ve) {
- !r...rr,!rr=> "a"     };
-}

@@ -1,0 +1,2 @@
+
+ package A func f() {aa &&& b && c |f a &&& b && c|x }

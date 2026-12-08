@@ -1,0 +1,7 @@
+
+package p
+     func f(c) {
+    select {
+  default:   select {
+ default:  select {   default:
+  select  d 

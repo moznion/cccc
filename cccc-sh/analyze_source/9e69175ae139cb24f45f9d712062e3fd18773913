@@ -1,6 +1,0 @@
-case $opt in
-    v) werse=0 ;;    *) ;;
-    *) ose=0 ;;
-    *) uka[e ;esac
-done
-

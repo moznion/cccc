@@ -1,0 +1,2 @@
+{trrrr: for (3..max) |i| {rrrrrrrr: for (7..max) |*i| { } } l;
+}
