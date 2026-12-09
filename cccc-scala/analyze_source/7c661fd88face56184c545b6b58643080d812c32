@@ -1,0 +1,6 @@
+
+bty  try ri catch
+      case => 0
+   try s catch
+   case e ri c try is catch
+   case e

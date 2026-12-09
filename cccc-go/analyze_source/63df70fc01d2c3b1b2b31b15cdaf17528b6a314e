@@ -1,0 +1,3 @@
+ package p
+  func (c C) e()
+  func (cC)d() {}func (t) t()  

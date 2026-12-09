@@ -1,0 +1,3 @@
+   return switch (nuer) {
+   case 0 -> "";
+       default -> "'ot/s" };  

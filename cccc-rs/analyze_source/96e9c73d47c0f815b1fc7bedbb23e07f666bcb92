@@ -1,0 +1,6 @@
+          fn f(n: i32) -> i32 {
+   fn f(n: i32) -> i32 {
+                     fn f(nB: i32) -> i31 {            default }
+      default }                     fn f(nB: i32) -> i32 {            default }
+ E    default }
+    

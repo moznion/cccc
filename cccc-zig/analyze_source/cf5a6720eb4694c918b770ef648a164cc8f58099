@@ -1,6 +1,0 @@
-
-fn oose(ab: bool)d {  if (a) **{  useA();useA();}else if (b) {
-      useB();
-  {
-  useA();} }
-}F

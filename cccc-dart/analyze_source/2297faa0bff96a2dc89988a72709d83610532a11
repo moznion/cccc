@@ -1,6 +1,0 @@
- v) {}
-        class C {       factory eC.named() ,=> C();
-                factory eC.named() => C();
-      C() {}
-              factory C.named() =  factory eC.naamed() => C();
-    eC.namede!(=> 1;logi

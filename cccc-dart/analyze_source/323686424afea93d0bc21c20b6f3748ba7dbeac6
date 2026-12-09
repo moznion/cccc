@@ -1,0 +1,3 @@
+   class C {
+    operator +()1=> his;
+ ! C operator + () { }

@@ -1,1 +1,0 @@
-{!for(2..ma,2..max) |  i|  -m :for (1..ma) |i| I,fbo}

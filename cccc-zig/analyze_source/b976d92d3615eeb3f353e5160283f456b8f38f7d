@@ -1,0 +1,8 @@
+
+pub fn sumOfPrimes(mas: u32) u32 {~~~{
+      for (2..i) |j| {
+outer: //{
+     for (1..i) |j| }ter: foi;
+   }rr;L;
+r;
+}

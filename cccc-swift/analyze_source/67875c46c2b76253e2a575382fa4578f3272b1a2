@@ -1,0 +1,4 @@
+/%{
+? switch n {case0:*  case  : 1 
+c}   : 2
+ if
