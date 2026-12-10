@@ -1,5 +1,14 @@
 # Changelog
 
+## [v1.10.3](https://github.com/moznion/cccc/compare/v1.10.2...v1.10.3) - 2026-12-10
+
+- build(deps): bump taiki-e/install-action from 2.90.11 to 2.90.14 by @dependabot[bot] in https://github.com/moznion/cccc/pull/251
+- build(deps): bump taiki-e/upload-rust-binary-action from 6a121d0da97db8dea9d4a7eb71116bd508c170c7 to a579b5a30da00a08463241be009664333f1150df by @dependabot[bot] in https://github.com/moznion/cccc/pull/252
+- build(deps): bump the php-parser group with 2 updates by @dependabot[bot] in https://github.com/moznion/cccc/pull/254
+- build(deps): bump ts-parser-perl from 2.0.4 to 2.1.2 by @dependabot[bot] in https://github.com/moznion/cccc/pull/255
+- build(deps): bump the oxc group with 6 updates by @dependabot[bot] in https://github.com/moznion/cccc/pull/253
+- fix(vb): avoid cubic sub-list cache lookups in nested units by @moznion in https://github.com/moznion/cccc/pull/258
+
 ## [v1.10.2](https://github.com/moznion/cccc/compare/v1.10.1...v1.10.2) - 2026-12-01
 
 - build(deps): bump taiki-e/install-action from 2.90.7 to 2.90.11 by @dependabot[bot] in https://github.com/moznion/cccc/pull/241
