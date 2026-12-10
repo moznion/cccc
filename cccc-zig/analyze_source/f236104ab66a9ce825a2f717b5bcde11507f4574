@@ -1,6 +1,0 @@
-
-fn classify(val) []cop8 {
-    return switch (value) {
-         2 => "two",else => "many",
-    };
-}

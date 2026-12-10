@@ -1,0 +1,6 @@
+{rr|while(n)|r|r
+ else |eq|i|wrhl|r|while(n)|r|r
+ else while(n)|r|r
+ else |ls|r|l|while(n)|r|r
+ else |u|wple(n)|r|l|while(n)|r|r
+ else |uq|i|whle(n),r,r}|

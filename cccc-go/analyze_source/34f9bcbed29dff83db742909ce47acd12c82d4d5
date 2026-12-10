@@ -1,0 +1,10 @@
+
+       package p
+            func f(ch chan int) {4                   select {
+                case v := <-ch:
+  HHHHHHHHp  interface {}      ho*d()interface {}      wkage p pa()interface {}   e      select {
+                case v := <-ch:
+  HHHHHHHHHHHe p      a   interface {}      packa  pa0F. p etho*d()interface {}   e      wkage p pack()interface {}   e   ho*d()interface {}   e      a   interface {}      packa  pa0F. p etho*d()interface {}  }
+              interface {}      packa  pa0F. p etho*d()interface {}   e      wkage p pa  a   interface {}      ho*d()interface {}      wkage p pa()interface {}   e      a   interface {}      packho*d()interface {}   e p packagckage p      aackagck   wkage p  }
+             }
+        

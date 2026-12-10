@@ -1,5 +1,0 @@
- extern
-fn ()a{}extern
-fn ()a{} extern
-fn(a:b)a{} extern
-fn ( b:aa){}

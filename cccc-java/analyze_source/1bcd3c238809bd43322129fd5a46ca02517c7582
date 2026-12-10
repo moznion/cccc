@@ -1,0 +1,3 @@
+   return switch (nuer) {
+ -> "";
+       default -> "'ot/s" };  

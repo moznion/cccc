@@ -1,4 +1,0 @@
-
-tm;
- class   <T>:(T) {}
-     class    <T>:() {}

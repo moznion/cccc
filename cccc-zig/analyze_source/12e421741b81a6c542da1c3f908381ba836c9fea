@@ -1,0 +1,4 @@
+{
+   return switch (ve) {
+ rr,rrrrrr,rr,r,!-!r,!!!r,rr,!!rr...rrr,!!rrr=> ""     };
+}

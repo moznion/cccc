@@ -1,0 +1,5 @@
+-{
+ case|$1 in
+    1)T echo ;;
+   2) ;;
+    2) eces

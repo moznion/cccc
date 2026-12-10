@@ -1,2 +1,0 @@
-{switch (alwe) { 0 =>"one",2=>"t",else=> "m"};
-}

@@ -1,0 +1,35 @@
+
+   package p
+       func     f(a bool, items []int) {      func (c C)       pact{}
+ct{}
+  ^          fu       pact{}
+  ^         func (c C) m(ethod,) {}
+    ^         func (c C) m(ethod,) {}
+  c host() {
+c host() {
+    1{}
+  ^          f 2     0{}
+  ^         pact{}
+  ^            func (c C) {
+    2{}
+  ^    0  ct{}
+  pact{}
+  ^     c host() {
+c host() {
+    2{}
+  ^          func() {
+    ^ 4        p     pact{}
+ {
+    2{}
+  ^     1{}
+  ^          f 2     0{}
+  ^         pact{}
+  ^            func (c C) {
+    2{}
+  ^    0  ct{}
+  pact{}
+  ^     c host() {
+c   !  
+    0  ! ap'''''''''''''''''''n{}
+  ^ 
+}         

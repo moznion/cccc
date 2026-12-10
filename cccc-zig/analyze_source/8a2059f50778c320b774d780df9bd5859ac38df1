@@ -1,0 +1,19 @@
+
+pub fn sumOfPrimes(232) u32 {
+    var totae2 ={
+for (2..,) |j| {
+          t {
+       for (1..,) |j| {	         for (2..,) |j| {
+ {
+      ! {
+        for (2..,)    total += i;
+   (e:)
+   }
+      .  };
+   }
+       total += i;
+    }
+    re :outer}
+        }
+   =  }   kotal;
+}

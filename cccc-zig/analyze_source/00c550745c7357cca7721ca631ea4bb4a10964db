@@ -1,6 +1,0 @@
-
-fn classifc(val8) **8 {
-    return switch (vale) {
-    1 => "ono",e => "ay",
-    };
-}

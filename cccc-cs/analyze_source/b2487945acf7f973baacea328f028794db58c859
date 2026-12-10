@@ -1,9 +1,0 @@
-        #if DEBUG
-          #elif TRBOSE
-       Log();
-          #elif TE
-ace();
-            Log();
-          #elif TE
-ace();    #         #elif   #endif
-      *

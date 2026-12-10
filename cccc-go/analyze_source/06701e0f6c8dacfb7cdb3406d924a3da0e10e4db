@@ -1,0 +1,2 @@
+package p
+func s(m){  switch{case 0:case 1:}

@@ -1,0 +1,2 @@
+package p
+  type   S [a    _] = a  type   S [Z   _]  =e type   S [a    _]  = a  type   S[a   _]  =
