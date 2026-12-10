@@ -249,11 +249,16 @@ impl<'a> Visit<'a> for Builder {
     fn visit_object_property(&mut self, it: &ObjectProperty<'a>) {
         if is_function_like(&it.value) {
             self.pending_name = prop_key_name(&it.key);
-            if it.method {
-                self.pending_kind = Some("method");
-            }
         }
         walk::walk_object_property(self, it);
+    }
+
+    fn visit_object_method_property(&mut self, it: &ObjectMethodProperty<'a>) {
+        self.pending_name = prop_key_name(&it.key);
+        if it.kind == ObjectMethodKind::Method {
+            self.pending_kind = Some("method");
+        }
+        walk::walk_object_method_property(self, it);
     }
 
     fn visit_if_statement(&mut self, it: &IfStatement<'a>) {
