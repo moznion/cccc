@@ -1,9 +1,9 @@
 {
   "repository": "moznion/cccc/complexity",
   "ref": "refs/heads/main",
-  "commit": "da88b1160c1fb63b7a4467a7f2d80bef5a7f4230",
+  "commit": "4150fac71ed4dc8ba581dad1fca107bee9ac5553",
   "base_ref": "refs/heads/main",
-  "timestamp": "2026-12-10T10:34:22.669511624Z",
+  "timestamp": "2026-12-10T11:10:01.202907878Z",
   "custom_metrics": [
     {
       "key": "code_complexity",
@@ -12,12 +12,12 @@
         {
           "key": "function_count",
           "name": "Function count",
-          "value": 3198
+          "value": 3199
         },
         {
           "key": "cognitive_sum",
           "name": "Cognitive: total",
-          "value": 3729
+          "value": 3730
         },
         {
           "key": "cognitive_max",
@@ -37,7 +37,7 @@
         {
           "key": "cyclomatic_sum",
           "name": "Cyclomatic: total",
-          "value": 6443
+          "value": 6445
         },
         {
           "key": "cyclomatic_max",
