@@ -1008,6 +1008,26 @@ End Class
     }
 
     #[test]
+    fn unclosed_groups_in_nested_units_parse_in_quadratic_time() {
+        // Each unclosed group's failed structured attempt re-parses every
+        // later group, looking its condition and holes up in the sub-list
+        // cache. Each `Sub` deepens the unit stack, and keying the cache on
+        // the whole stack cloned every enclosing name on each lookup: O(n³)
+        // overall (found by fuzzing, issue #250). Long names make that clone
+        // cost dominate: the old key took ~100x as long here.
+        let name = "A".repeat(1000);
+        let depth = 200;
+        for unit in ["#If X Then\n", "x = $\"{y}\"\n#If\n"] {
+            let src = format!(
+                "Module M\n{}",
+                format!("Sub {name}()\n{unit}").repeat(depth)
+            );
+            // Through the guard, like the CLI: the nesting needs its stack.
+            assert!(!analyze(&src).parse_errors.is_empty(), "{unit:?}");
+        }
+    }
+
+    #[test]
     fn unbalanced_directive_inside_an_interpolation_hole_does_not_panic() {
         // The unterminated hole's multi-line lambda runs onto the next
         // lines, so its sub-parser meets unbalanced directives, which used
