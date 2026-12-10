@@ -299,9 +299,12 @@ struct Group {
     end: Option<usize>,
 }
 
-/// A sub-list's identity (start address and length) plus the enclosing unit
-/// names its lowering depends on.
-type SubKey = (usize, usize, Vec<String>);
+/// A sub-list's identity (start address and length) plus the innermost
+/// enclosing unit name, the only part of the unit stack its lowering reads
+/// (see [`Parser::call`]; units it opens itself are pushed and popped inside).
+/// Keying on the whole stack would cost O(depth) per lookup, and failed `#If`
+/// attempts look the same conditions up again at every depth: O(n³) overall.
+type SubKey = (usize, usize, Option<String>);
 
 /// Parser state to rewind to when a speculative `#If` parse fails.
 struct Checkpoint {
@@ -419,7 +422,11 @@ impl<'a> Parser<'a> {
     /// condition) with the enclosing unit names lent for recursion
     /// detection. Returns the nodes and the sub-list's syntax errors.
     fn sub_expr(&mut self, toks: &'a [Token]) -> (Vec<Node>, Vec<u32>) {
-        let key = (toks.as_ptr() as usize, toks.len(), self.units.clone());
+        let key = (
+            toks.as_ptr() as usize,
+            toks.len(),
+            self.units.last().cloned(),
+        );
         if let Some(cached) = self.sub_cache.get(&key) {
             return cached.clone();
         }
