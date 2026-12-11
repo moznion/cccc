@@ -1,0 +1,6 @@
+
+fn classi(val8) j*8 {
+    return switch (val) {
+    1 => "ono",e => "ay",
+    };
+}

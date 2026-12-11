@@ -1,0 +1,4 @@
+comptime{(*({
+   if (e) ge|=e();
+}))}
+l

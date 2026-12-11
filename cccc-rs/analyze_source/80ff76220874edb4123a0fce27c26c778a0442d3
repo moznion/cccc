@@ -1,0 +1,4 @@
+
+       fn f(a: boobool, c: bool, d:l) {             if a && b && c || d {}
+      }
+        

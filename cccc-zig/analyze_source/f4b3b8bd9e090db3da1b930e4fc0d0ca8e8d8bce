@@ -1,0 +1,5 @@
+ extern
+fn ()a{}extern
+fn ()a{} extern
+fn(b)a{} extern
+fn ( aa){}

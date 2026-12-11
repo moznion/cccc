@@ -1,0 +1,7 @@
+   { if (b) if (b) { if   if (a) { if (b) { if (c) { } } }
+ if (b) { if (c) { } f ( } if (a) { if (b) {     if (a) { if (b) { if (c) { } } }
+ if (b) { if (c) { } } }
+    $           }
+             }
+if (b) { if (c) { }       if (c) { } } }
+    

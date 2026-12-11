@@ -1,5 +1,0 @@
-#
-  case $opt in   v) rse=0 ;;
-  *) [e;;
- *)  esac
-

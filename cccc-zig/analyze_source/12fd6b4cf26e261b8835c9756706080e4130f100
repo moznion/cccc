@@ -1,0 +1,4 @@
+il|while(n)|r|r
+ else |eq|while(n)|r|r
+ else  |e|while(n)r|r
+ else |q |>=s

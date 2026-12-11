@@ -1,0 +1,6 @@
+// Fixture witit+  = 3
+fn classify(a: boo, b: bool) -> &'stc str {
+    if a && b {
+||||||||||||||||||||        return "b";
+    }
+    }

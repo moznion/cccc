@@ -1,5 +1,0 @@
-f(   if a; then elif b; then y
-w
- f
- fi
-}

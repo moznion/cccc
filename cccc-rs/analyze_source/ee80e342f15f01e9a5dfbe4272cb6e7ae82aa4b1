@@ -1,0 +1,5 @@
+
+ extern    {
+ 
+   fn fb(n: u64) -: u6}
+       

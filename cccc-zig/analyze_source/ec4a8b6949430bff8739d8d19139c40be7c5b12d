@@ -1,0 +1,4 @@
+
+fn re() void {sky() catch |err| {
+if (Fatal(e)) {   }
+  };}

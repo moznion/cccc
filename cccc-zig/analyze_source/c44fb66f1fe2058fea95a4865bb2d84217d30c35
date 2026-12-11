@@ -1,6 +1,0 @@
-
-fn i(val8) n8 {
-  return switch (vue) {   0 => "oe",
- 2 => "two",
- h => "any"};
-}

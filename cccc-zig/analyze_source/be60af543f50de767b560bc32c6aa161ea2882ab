@@ -1,0 +1,10 @@
+ {
+   o: for (1..max) |i| {
+
+  }LLuyer: for (2..max) |i|{ 
+        for (0..i) |j| {
+   }
+ out: for (2..max) |i| i;
+    }
+LrrrrrrLtal;
+}

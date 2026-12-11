@@ -1,4 +1,0 @@
-case $opt in
-    v) werse=0 ;;    *) ;;
-    *) ose=0 ;;
-  *)

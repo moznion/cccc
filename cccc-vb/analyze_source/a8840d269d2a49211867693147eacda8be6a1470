@@ -1,0 +1,6 @@
+
+    Dim0q = From c In cus      Count()
+  Distinct
+  Group nt()
+         Distinct
+(   
