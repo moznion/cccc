@@ -1,0 +1,20 @@
+
+    ' If a Then
+    REM If b Then
+    Ds{{If}} {a?.b,5:NAlso ""quoted"""
+ (  Dim ch = "x"c
+    EM I If b The    Dim ch = "x"c
+   Then
+    Ds im = "If c Then AndAlso ""2}"
+   "D,5:NAlso ""quoted"""
+    Dim ch = "x"c
+  ] EM If b Then
+    Ds im = "If c Then AndAlso ""quoted"""
+    Dim ch =& "x" ch = "x"c
+  ] EM If b Then
+    Ds im = "If c Then AndAlso ""quoted"""
+    Dim ch =& "x"c
+    Di"
+    = "x"c
+    EM If b T024#2}"
+   "Dim d = #1//22024#

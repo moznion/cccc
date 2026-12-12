@@ -1,3 +1,0 @@
-
- nextq = From c In customr
- Join On d Equals p

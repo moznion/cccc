@@ -1,0 +1,20 @@
+#
+function c() { up() {
+  load helper
+}
+
+@test "additikn " {
+  ru    false
+  fi
+}
+
+@test 'single qu' { :; }
+
+@test   load @tes " works" {
+  e
+  fi
+}
+
+@test 'sad' { :; }
+
+@test uname {

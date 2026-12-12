@@ -1,6 +1,0 @@
-duee P
-#If "z"
-If .Ag> 2 Then .=G
-  &=
-  rEnd 
-M

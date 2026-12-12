@@ -1,2 +1,0 @@
-
-    fn a() { if true {} (/*ERROR*/)}  fn a() { if trubreak-=------------------------------- --break-=-------------------------eak-=-------------eak-=-------1------break-=-- --break-=----------- --break-=--- --break-=------fi-----eak-=-------------break-=-- --break-=----------- --break-=------------------e {}(/*ERROR*/)}         fn a() { if true {} (/*ERROR*/)}  fn a() { if true {} (/*ERROR*/)}     

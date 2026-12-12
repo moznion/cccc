@@ -1,0 +1,7 @@
+
+          ring f(Object value) => switch (value) {
+                [int first && > 0, int seco 'other',
+   nd && < 1          String f(Object value) => switch (value) {
+        [int firse/co 'other',ntifier  _ => 'other',
+     };,
+      type_identifier  _ => 'other',;        

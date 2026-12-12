@@ -1,0 +1,7 @@
+   package p func f(aol) {
+  defer t()
+f defer t()()
+ defer t()  
+  defer t()
+}
+  

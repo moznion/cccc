@@ -1,0 +1,26 @@
+
+            fn f() {
+                        loop { brteak;          loop { brteak; }
+         
+            loop { brteak; }                           }
+            loop { brteak; }
+                                   loop { brteak; }
+         
+            loop { brteak;                      loop { brteak; }
+                             }
+            loop { brteak; }
+                                        loop { brteak;     loop { { brteak; }
+         
+            loop { brteak;     loop { br     loop { brteak; }
+                           }
+            loop { brteak; }
+                                   loop { brteak; }
+         
+            loop { b           loop { break; }
+  { }
+      }
+          }
+   rteak; }
+     }
+                                    z
+}     

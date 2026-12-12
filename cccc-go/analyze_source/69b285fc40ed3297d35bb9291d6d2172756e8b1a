@@ -1,0 +1,5 @@
+ package p
+func f() {
+   select {  case<-ch:case h:
+ case vch:
+case v :ch }  

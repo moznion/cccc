@@ -1,0 +1,9 @@
+  package p    func getWords(number int) string { switch number {
+    case 1:     default:
+ ault:
+z case 1:  case 1:        default:
+       default:
+z case 1:
+ case 2:    case 0:
+             }
+        

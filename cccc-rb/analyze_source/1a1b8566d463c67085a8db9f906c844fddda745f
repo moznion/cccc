@@ -1,0 +1,45 @@
+0:+n
+  wd,^^^^^)
+  cas
+     b,,  
+ nd) wd,  )d,,  ord^)
+    b,  b,)d,  )d,,   d+n
+  wd,^^^^^))n
+  wd,  )d,, ,)d!,  )d,,)d,  )d,)d,, )d ord^)
+    b,)d,  )d,,  f f(x1
+ )d,,  ords(n)ef f(x2
+ )d)d,, ,)d!,  )d,,)d,  )d,)d,, ) d)n
+  wd,  )d,, ,)d!,  )d,,, )d ord^)
+    b,)d,  )d,,  f f(h    b,)d, ^))n
+  wd,  )d,, ,)d!,  )d,,)d,  )d,)d,, )d ord^)
+    b,)d,  )d,,  f f(x1
+ )d,,,  f f(x1
+ )d,,  d^)
+  casb,)d,  )d ,, )n
+  wd,  1
+     b,)d,  )d,, )n
+  wd,  )d,,# ^^^^^^^)
+  case n0
+  b  ,) d,  )d,,f    b,)d,  )d,,   d+n
+  wd,^^^^^))n
+  wd,  )d,, ,)d!,  )d,,)d,  )d,)d,, )d ord^)
+    b,)d,  )d,,  f f(x1
+ )d,,  ords(n)ef f(x2
+ )d)d,, ,)d!,  )d,,)d,  )d,)d,, ) d)n
+  wd,  )d,, ,)d!,  )d,,, )d ord^)
+    b,)d,  )d,,  f f(h    b,)d, ^))n
+  wd,  )d,, ,)d!,  )d,,)d,  )d,)d,, )d ord^)
+    b,)d,  )d,,  f f(x1
+ )d,,  d^) )d ,, ))d,,  ords(n)ef f(x2
+ )d)d,, :=r,, 9
+     b,)d,  )d,,  d)n
+  wd,,,  )d,,  d)n
+  wd,  ))d,)d,, )d ord^)
+    b,)d,  )d,,  f f(x1
+ )d,,  d^)
+  casb,)d,  )d ,, )n
+  wd,  )d,,  ords(n)ef f(x2
+ )d)d,, ,)d!,  )d,,)d,  )d,)d,,r,, 9
+9    b,)d,  )d,,  d)n
+  wd,,,  d)n
+  wd,  )ic:  

@@ -1,0 +1,4 @@
+fr
+#If A()
+ If a Then
+    error 

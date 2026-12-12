@@ -1,1 +1,0 @@
-o-e :for (6,.max) |i|-e :for (0..max) |i2|-e :for (.max) |i|  ~&e :for (ax) |i|0     
