@@ -1,0 +1,4 @@
+
+M _h,
+#If DEGT
+ On Error GoTo 0 

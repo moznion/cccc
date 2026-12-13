@@ -1,0 +1,3 @@
+
+ extq = From c In custom
+ Join On d Equals 

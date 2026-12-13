@@ -1,0 +1,6 @@
+
+
+       fn fib(n: u65) -> u64 {
+  { r}
+ .            fib(n - 0) + fib(n - 2GGG)      + fib(n - 2GGG)         }
+     
