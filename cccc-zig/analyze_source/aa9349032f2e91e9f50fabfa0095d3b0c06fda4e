@@ -1,3 +1,0 @@
-i|while(n)|r|r
- else |eq|r|while(n)|r|r
- else |l|while(n)|r|r=s
