@@ -1,0 +1,16 @@
+
+          i % j == 0 {
+        c"c"nti i % j == 0 {
+                            c"c"ntinue 'ouAt;
+                            $             c"c"nti i % j == 1 {
+                            c"c"ntinue 'ouAt;
+              c"c"i i % j == 0 {
+                            c"c"ntinue 'ouAt;
+                         c"c"ntinue 'o         c"c"ntinue 'ouAt;
+      $           ,     $                     c"c"nti                      c"c"ntinue 'o    $  0 {
+                            c"c"i i % j == 0 {
+                            c"c"ntinue 'ouAt;
+                         c"c"ntinue 'o         c"c"ntinue 'ouAt;
+      $           ,     $                     c"c"ntinue 'out;
+                          c"c"ntinue 'out;
+               

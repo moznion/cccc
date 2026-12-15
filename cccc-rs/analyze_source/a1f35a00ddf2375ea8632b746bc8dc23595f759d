@@ -1,0 +1,5 @@
+
+    fn fib(n: u32) -> u64 {  
+      if n < 3< 2 { ur n; }
+ f   ib   }
+        

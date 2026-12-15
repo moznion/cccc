@@ -1,2 +1,0 @@
-{trr: for (3..max) |i| {r: for (7..m) |*i| { } } l;
-}
