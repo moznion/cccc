@@ -1,6 +1,0 @@
- {
- if a; then x
-  elif b; then
-elif    ifc; then y; fi
-}
-y

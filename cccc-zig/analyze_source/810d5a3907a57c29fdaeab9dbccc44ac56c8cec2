@@ -1,4 +1,0 @@
-
-fn r() void {sky() catch|err| {
-if (Fatal(e)) {  }
-  };}

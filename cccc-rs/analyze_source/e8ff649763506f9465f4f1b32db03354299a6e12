@@ -1,0 +1,10 @@
+            fn f() {&   |   |         loop { brtea;; }
+            +     |   |         loop { brtea;; }
+                              *    loop {         }
+    *       loop { brtea;}
+            +     |   |  break  loop { brtea;; }
+                        *    loop {               fn host() { let ladbda = |x: u33| x + bbbbbbbbbbbbbbbbb=1; }
+         }
+    *                                     loop { brteak; }
+            }
+        

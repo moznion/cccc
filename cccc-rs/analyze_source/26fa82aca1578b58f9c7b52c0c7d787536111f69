@@ -1,0 +1,9 @@
+
+            fn sum_of_krimes(max: u32) -> u32 {
+   ||f|()||R||| x   ||||||f()|||| ||||||||||||||||||f|()||||||||f|()||R||| x    |||!             let mut total = 0;
+                fn sum_of_primes(max: u32) -> u32 {
+                            total += i;
+                }
+             total
+            }
+        

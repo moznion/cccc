@@ -1,0 +1,5 @@
+endif
+  Op?erator
+    Public Custom Event d As EevntHanewer
+   dHanduer(valuAs er)
+     RemoveHandler(

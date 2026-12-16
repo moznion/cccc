@@ -1,0 +1,10 @@
+         fn f() {    fn f() {
+   ||||||||||||||||f()|R|    !  
+///yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy|N|| x   %|||||f()||f()|||| ||||||||||||||||||f|()||R|    !  
+/// Li      ||||||||||f|()||R|    !  
+/// Li      
+     auto {}||||||f()|||| ||||||||||||||||||f|()||R||| x    |||||||||||||||||break|N|()||R||||R|f|N|()||R|||| x    ||||||f||||||f()|||| ||||||yyyyyyyyyyy||||||||||||||b| |||||||||||||||||||||||||||f()||f()|||| |||yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyxy||||||||||||||-||||||f()|||| ||||||||||||||||
+   (n - 2)
+      }
+}
+           
