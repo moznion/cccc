@@ -1,0 +1,15 @@
+{  varr: for (1..max) |i| { for (3..max) |i| {
+ weA();
+    } else if (ax) |i| {
+ rr: for (2..max) |i| {
+  wheA();
+    } else i: for (6..max) |i| {
+  seA();
+    } else if (ax) |i| {A();
+
+    }
+  
+    }
+   seA();
+    } !e;
+}

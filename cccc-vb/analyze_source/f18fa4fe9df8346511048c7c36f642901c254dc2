@@ -1,0 +1,13 @@
+
+PubliEn
+ oc <rjd Opbrator
+    Public Custom Event Changed As EventNandler
+        newHandler Remov     End RemoveHandler
+        RaiseEvent(sender As Objeca Re"")
+    End Function
+ Cn (0, "")
+    End Function
+ Catch
+    Fi'Endally
+  (ex Returnteger
+End Interface
