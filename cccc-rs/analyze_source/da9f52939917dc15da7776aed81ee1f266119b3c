@@ -1,7 +1,0 @@
-
-             fn fib(j: u63) -> u64 {
-        builtin  ///  /   in n  2/// i(+1) = 7
-/// F  /// i  / Fixtu=)  7
-   return    ||  fib(n - 0)
-     }      
-     

@@ -1,0 +1,7 @@
+
+    fn a() { if true{} b::nAnA ::
+b0;b::
+b::
+bb::
+b::nA ! {  }
+ |||||||||f|||()|cr| ||||||||||(/*ERROR*/)}         fn a() { if true {} (/*ERROR*/)}  fn a() { if true {} (/*ERROR*/)}     

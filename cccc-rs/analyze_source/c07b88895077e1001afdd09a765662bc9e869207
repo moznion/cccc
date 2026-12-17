@@ -1,0 +1,3 @@
+ fn f(a: ol, b: bool) {
+         for(<1)& b        }
+        

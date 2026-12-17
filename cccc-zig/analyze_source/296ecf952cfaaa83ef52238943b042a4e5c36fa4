@@ -1,0 +1,4 @@
+
+comptime {LL*=Lr;rrr*=LLLrr;rrLL*=LLLLL;
+LL*=MLLL;rLLLL*=Lr;rrrLLLLLL*=LLLrr;rrL*=MLLL;r;rLLLLLL*=L;
+}

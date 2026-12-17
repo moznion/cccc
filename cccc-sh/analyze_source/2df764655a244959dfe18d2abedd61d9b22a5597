@@ -1,0 +1,28 @@
+f{
+ f() {
+  if a; then x
+  elif
+ b; then
+x
+  elif b; then&
+b; 
+  elif b; then&
+    i& elif
+ b; then
+x
+  eb; then
+x
+  elif b; t; then&
+  ; then&
+b; 
+x
+  elif b; then&
+    i& elif
+ b; then
+x
+  elif b; then&
+b; en
+x
+  c; then y f; fi
+  fi
+}

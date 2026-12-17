@@ -1,0 +1,18 @@
+
+               fn f() {
+        ||        ///    _ in 0..3 {}
+  continue 'out||||  while    e{rtu     }
+    }
+     fn f() {
+        fn f() {
+        ||        ///    _ in 0..3 {}
+  continue 'out||||  while    e{rtu     }
+    }
+     fn f() {
+        ||        ///    _ in 0..3 {}
+  continue 'out||||  while    e{rtu     }
+    }
+               ||   0    ///    _ in 0..3 {}
+  continue 'out||||  while as   e{rtu     }
+    }
+        
