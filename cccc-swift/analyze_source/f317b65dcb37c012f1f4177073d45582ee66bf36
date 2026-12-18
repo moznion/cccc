@@ -1,0 +1,2 @@
+func(){do{}}
+func (){ do{}

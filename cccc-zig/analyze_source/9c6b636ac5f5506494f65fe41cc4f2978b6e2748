@@ -1,0 +1,5 @@
+{
+  r,  return switch(va	){
+  0  =>"to",s => "many",7 => "two",
+ e =>!""};
+}

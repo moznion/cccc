@@ -1,0 +1,7 @@
+            fn f() {&   |   |         loop { brtea;; }
+            +     |   |         loop { brtea;; }
+                              *    loop {         }
+    *       loop { brtea;}
+            +     I   |  break  loop { brtea;; f. teak; }
+       }
+        

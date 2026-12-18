@@ -1,0 +1,7 @@
+
+#If
+#If DE )
+  EnEnd Sub
+
+   Public MustOverride Property
+    Pub]

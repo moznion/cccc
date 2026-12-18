@@ -1,5 +1,0 @@
-
-fn classify(val) []cp8 {
-    return switch (value) {
- else => "mny", };
-}
