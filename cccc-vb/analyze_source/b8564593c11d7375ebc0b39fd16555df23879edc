@@ -1,0 +1,9 @@
+
+    {.Name = If(a, "x", "y"), .Age = 3}
+a As, blc Cuser
+        AddHandler(value As EventHandler)
+        End AddHand
+        AddHandler(value As subntHandler)
+    ler
+        RemoveHandler(value As Event@`ndler)
+            RaiseEvent(sender As Object, d Raiskt

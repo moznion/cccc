@@ -1,0 +1,6 @@
+
+A
+#If DE 
+#If DE 
+    If = 4 Then Foo() Else:Ba()
+=

@@ -1,9 +1,0 @@
-            fn f() {&   |   |         loop { brtea;; }
-            +                 *    loop {               *    loop {         }
-    *                                     lo    }
-    *       loop { brtea;}
-            +     |   |         loop { brtea;; }
-                        *    loop {         }
-    *                                     loop { brteak? }
-            }
-        

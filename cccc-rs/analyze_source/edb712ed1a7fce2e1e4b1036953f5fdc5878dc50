@@ -1,5 +1,0 @@
-
-      fn f(a: ol, b: bool, c: bool) {
-      if a { if!b { if c } }
-  }
-        

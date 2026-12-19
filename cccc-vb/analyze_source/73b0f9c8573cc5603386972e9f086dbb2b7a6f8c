@@ -1,0 +1,5 @@
+
+Module P
+#If NEi
+Do ReDIm$P o i
+    Do ReDim$P 

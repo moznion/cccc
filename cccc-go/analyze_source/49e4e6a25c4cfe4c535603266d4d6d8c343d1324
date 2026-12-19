@@ -1,0 +1,4 @@
+ package p
+   func g(){  switch ur {case 0:
+case 1: }
+}

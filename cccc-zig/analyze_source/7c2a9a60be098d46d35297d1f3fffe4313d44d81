@@ -1,8 +1,0 @@
-*{if(a) {se;
-   } else if (b){ { if (a){
-ush;
- } else if (b ){
-} 
-
- }}
-}
