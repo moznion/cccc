@@ -167,6 +167,13 @@ pub const LANGUAGES: &[Language] = &[
         exts: cccc_sh::DEFAULT_EXTS,
         analyze: cccc_sh::analyze_source,
     },
+    #[cfg(feature = "raku")]
+    Language {
+        name: "raku",
+        aliases: &["p6"],
+        exts: cccc_raku::DEFAULT_EXTS,
+        analyze: cccc_raku::analyze_source,
+    },
 ];
 
 /// Resolve the active languages from an `include` (`--lang`) and an `exclude`
@@ -338,6 +345,8 @@ mod tests {
                 "csharp".to_string(),
                 "vbnet".to_string(),
                 "shell".to_string(),
+                #[cfg(feature = "raku")]
+                "raku".to_string(),
             ]),
         )
         .unwrap();
@@ -381,6 +390,9 @@ mod tests {
         ];
         if cfg!(feature = "kotlin") {
             keys.extend(["kt", "kts"]);
+        }
+        if cfg!(feature = "raku") {
+            keys.extend(["raku", "rakumod", "rakutest", "p6", "pm6", "pl6", "t6"]);
         }
         for key in keys {
             assert!(map.contains_key(key), "missing dispatch for .{key}");

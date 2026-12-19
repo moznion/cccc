@@ -70,6 +70,13 @@
     [nertzy/tree-sitter-bats](https://github.com/nertzy/tree-sitter-bats)
     grammar (an extension of the official tree-sitter-bash grammar). Analyzes
     `.sh`, `.bash`, `.bats`.
+  - **Raku** (`--lang raku`, alias `p6`; experimental and opt-in, see
+    [Install / build](#install--build)), via
+    [mutsu-syntax](https://github.com/tokuhirom/mutsu/tree/main/crates/mutsu-syntax),
+    the Raku parser of [mutsu](https://github.com/tokuhirom/mutsu), which builds
+    a file's RakuAST without running any of its code. Analyzes `.raku`,
+    `.rakumod`, `.rakutest`, `.p6`, `.pm6`, `.pl6`, `.t6` (`.t` stays with
+    Perl).
 - A Rust library for calculating cognitive and cyclomatic complexity in a language-agnostic way
 
 ## Workspace layout
@@ -105,6 +112,7 @@ library and extended to other languages:
 | [`cccc-cs`](crates/cccc-cs) | C# adapter **library**: lowers the [WillBooster/tree-sitter-c-sharp](https://github.com/WillBooster/tree-sitter-c-sharp) CST into `cccc-core`'s IR. Depends only on `cccc-core` + tree-sitter + the C# grammar — **no CLI dependencies**. Like `cccc-kt`/`cccc-py`, the grammar's C source is compiled by `cc`, so building needs a C compiler (no libclang). |
 | [`cccc-vb`](crates/cccc-vb) | Visual Basic .NET adapter **library**: lowers source into `cccc-core`'s IR with its own pure-Rust lexer and recursive-descent parser (the available tree-sitter VB grammars fail on most real-world files). Depends only on `cccc-core` — **no CLI dependencies or C toolchain**. |
 | [`cccc-sh`](crates/cccc-sh) | Shell (Bash / POSIX sh / Bats) adapter **library**: lowers the [nertzy/tree-sitter-bats](https://github.com/nertzy/tree-sitter-bats) CST (a superset of the official tree-sitter-bash grammar) into `cccc-core`'s IR. Depends only on `cccc-core` + tree-sitter + the grammar — **no CLI dependencies**. Like `cccc-kt`/`cccc-py`, the grammar's C source is compiled by `cc`, so building needs a C compiler (no libclang). |
+| [`cccc-raku`](crates/cccc-raku) | Raku adapter **library** (experimental): lowers the RakuAST tree built by [mutsu-syntax](https://github.com/tokuhirom/mutsu/tree/main/crates/mutsu-syntax) (pure Rust) into `cccc-core`'s IR. Depends only on `cccc-core` + mutsu-syntax — **no CLI dependencies or C toolchain**. mutsu-syntax needs Rust 1.100+ and is a git dependency, so this crate is not published to crates.io; `cccc-cli` includes it only via its opt-in `raku` feature. |
 
 Each adapter is a standalone library so that a consumer who only wants the
 metrics pulls in just that adapter (+ `cccc-core` + its parser), never clap /
@@ -170,6 +178,16 @@ cargo install cccc-cli
 > dependencies, so `cccc-kt` is not published and `cccc-cli` is published without
 > its (default) `kotlin` feature. Use a GitHub Release binary or build from this
 > repository to analyze Kotlin.
+
+> [!NOTE]
+> Raku support is experimental and off by default: build from this repository
+> with the `raku` feature to analyze Raku. Its parser, `mutsu-syntax`, is only
+> available from git (and needs Rust 1.100+), so it is in neither the crates.io
+> build nor the GitHub Release binaries.
+>
+> ```sh
+> cargo build --release --features raku
+> ```
 
 ## Usage
 
@@ -899,3 +917,33 @@ its language onto the same IR, with the per-language differences below.
   file total, as module-level code does in every language, but are not
   reported as a function.
 - Recursion is a command running the enclosing function's name.
+
+### Raku (`--lang raku`)
+- **Experimental**, behind the opt-in `raku` feature. Files are parsed by
+  mutsu-syntax without running code, so syntax a `use`d module adds is a
+  parse error. Parse errors are reported, and code around one may be scored
+  partially; a construct mutsu-syntax cannot build a RakuAST for is reported
+  and leaves the whole file unscored.
+- **Function-like units:** `sub`, `method`, `submethod`, each `multi`
+  candidate, and a block or pointy block used as a value (`.map: -> $x { … }`,
+  `my &f = { … }`, a returned block, a `whenever` body) as `<block>`. A
+  block that is a statement's body (`if`, `for`, a bare block, `try`), string
+  interpolation, and code in a regex literal score in place. Routines whose
+  whole body is a stub (`{ * }` without `returns Whatever`, `{ ... }`,
+  `{ !!! }`, `{ ??? }`) and `token`/`rule`/`regex` declarations are not
+  reported.
+- **Maps to the shared nodes:** `if`/`elsif`/`else`, `unless`,
+  `with`/`orwith`/`without` (chains flat), statement modifiers, `?? !!`,
+  loops, `given`/`when`/`default` (a switch; a `given` without `when` adds
+  nothing), one handler per `when`/`default` in `CATCH`/`CONTROL`, labelled
+  `next`/`last`/`redo`, and `&&`/`and`/`andthen`, `||`/`or`,
+  `//`/`orelse`/`notandthen`.
+- `.?method` (also `».?method`) adds one cyclomatic path.
+- **Recursion:** a call to the enclosing routine's name, of the same kind (a
+  sub call in a sub, a method call in a method), including `samewith`,
+  `&?ROUTINE`, `OUR::f()`, and `&?BLOCK` in the unit's own block.
+  Other package-qualified calls (`self.Parent::f`) do not count.
+- **Extensions:** `.raku`, `.rakumod`, `.rakutest`, `.p6`, `.pm6`, `.pl6`,
+  `.t6`. `.t` stays with Perl; to analyze Raku `.t` files, use
+  `--ext perl=pl,pm --ext raku=raku,rakumod,rakutest,p6,pm6,pl6,t6,t` (or
+  the same in `cccc.toml`'s `[ext]`).
