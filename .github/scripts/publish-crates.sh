@@ -9,11 +9,13 @@
 #   CARGO_REGISTRY_TOKEN instead (e.g. to publish a brand-new crate by hand,
 #   which Trusted Publishing cannot do). Neither is needed with --dry-run.
 #
-# cccc-kt is `publish = false` (its Kotlin grammar is a git dependency, which
-# crates.io rejects), so before publishing, every line of cccc-cli's manifest
-# marked `crates.io: strip` is removed. That drops the optional cccc-kt
-# dependency and the default `kotlin` feature: the crates.io cccc-cli is built
-# without Kotlin, while the GitHub Releases binaries keep it.
+# cccc-kt and cccc-raku are `publish = false` (the Kotlin grammar and Raku's
+# mutsu-syntax are git dependencies, which crates.io rejects), so before
+# publishing, every line of cccc-cli's manifest marked `crates.io: strip` is
+# removed. That drops the optional cccc-kt and cccc-raku dependencies, the
+# default `kotlin` feature and the opt-in `raku` feature: the crates.io
+# cccc-cli is built without Kotlin or Raku, while the GitHub Releases binaries
+# keep Kotlin.
 set -eu
 
 dry_run=
@@ -26,8 +28,8 @@ cd "$(git rev-parse --show-toplevel)"
 cli_manifest=crates/cccc-cli/Cargo.toml
 perl -ni -e 'print unless /# crates\.io: strip$/' "$cli_manifest"
 perl -pi -e 's/Kotlin, // if /^description = /' "$cli_manifest"
-if grep -qE '^(cccc-kt|kotlin|default) ' "$cli_manifest"; then
-    echo "error: $cli_manifest still references cccc-kt after stripping" >&2
+if grep -qE '^(cccc-kt|kotlin|default|cccc-raku|raku) ' "$cli_manifest"; then
+    echo "error: $cli_manifest still references cccc-kt or cccc-raku after stripping" >&2
     exit 1
 fi
 

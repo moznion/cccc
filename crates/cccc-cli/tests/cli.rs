@@ -406,12 +406,17 @@ const KOTLIN: &str = if cfg!(feature = "kotlin") {
     ""
 };
 
+/// Raku's entry in such a list: it is only compiled in with the (opt-in)
+/// `raku` feature.
+const RAKU: &str = if cfg!(feature = "raku") { ",raku" } else { "" };
+
 #[test]
 fn analyzes_all_languages_in_one_run() {
     // The fixtures dir holds one file per language; a single run dispatches each
     // by extension and reports them all together.
     let v = json(&["tests/fixtures"]);
-    let expected_files = if cfg!(feature = "kotlin") { 22 } else { 21 };
+    let expected_files =
+        21 + usize::from(cfg!(feature = "kotlin")) + usize::from(cfg!(feature = "raku"));
     assert_eq!(v["summary"]["file_count"], expected_files);
     let paths: Vec<String> = v["files"]
         .as_array()
@@ -444,6 +449,9 @@ fn analyzes_all_languages_in_one_run() {
     ];
     if cfg!(feature = "kotlin") {
         samples.push("sample.kt");
+    }
+    if cfg!(feature = "raku") {
+        samples.push("sample.raku");
     }
     for ext in samples {
         assert!(paths.iter().any(|p| p.ends_with(ext)), "missing {ext}");
@@ -479,7 +487,7 @@ fn unknown_lang_is_an_error() {
 fn exclude_lang_drops_a_language() {
     // Excluding every language except ES and Rust leaves the .ts and .rs fixtures.
     let excluded = format!(
-        "go,php,ruby,scheme,commonlisp,emacslisp,clojure{KOTLIN},python,perl,zig,c,cpp,swift,java,dart,scala,csharp,vbnet,shell"
+        "go,php,ruby,scheme,commonlisp,emacslisp,clojure{KOTLIN},python,perl,zig,c,cpp,swift,java,dart,scala,csharp,vbnet,shell{RAKU}"
     );
     let v = json(&["--exclude-lang", &excluded, "tests/fixtures"]);
     let mut exts: Vec<String> = v["files"]
@@ -526,7 +534,7 @@ fn excluding_every_language_is_an_error() {
         .args([
             "--exclude-lang",
             &format!(
-                "es,rust,go,php,ruby,scheme,commonlisp,emacslisp,clojure{KOTLIN},python,perl,zig,c,cpp,swift,java,dart,scala,csharp,vbnet,shell"
+                "es,rust,go,php,ruby,scheme,commonlisp,emacslisp,clojure{KOTLIN},python,perl,zig,c,cpp,swift,java,dart,scala,csharp,vbnet,shell{RAKU}"
             ),
             "tests/fixtures",
         ])
