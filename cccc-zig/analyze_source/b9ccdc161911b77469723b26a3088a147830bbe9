@@ -1,0 +1,6 @@
+{ if(a) { } else //
+ //-{a 
+  //
+ //
+comptime///c;
+}

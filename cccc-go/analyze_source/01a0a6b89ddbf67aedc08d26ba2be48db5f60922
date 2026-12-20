@@ -1,0 +1,11 @@
+
+package p
+   func f(cnt) {
+ select {
+   default:   select{
+   default:  select  {
+  default:
+  }   }
+ }    select{
+   default:  select {    }    }H }
+  

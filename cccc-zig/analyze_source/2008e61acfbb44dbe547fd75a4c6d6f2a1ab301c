@@ -1,0 +1,5 @@
+{
+  r,  return switch(va	){
+  0  =>"to",s => "man",7 => "two",
+ e =>!""};
+}

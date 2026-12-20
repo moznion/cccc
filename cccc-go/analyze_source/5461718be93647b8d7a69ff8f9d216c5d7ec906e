@@ -1,0 +1,4 @@
+ package p func h0() {  func (C){}
+    func (C) t{}
+func (C) mu{
+}

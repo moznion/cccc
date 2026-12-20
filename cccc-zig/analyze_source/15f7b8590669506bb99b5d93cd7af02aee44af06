@@ -1,6 +1,0 @@
-l|while(n)|r|l|r
- else |eq|eq|r|while(n)|r|r
- else |Y|while(n)|r|l|r
- else |eq|r|while(n)|r|r
- else |lse |i|
- |ls

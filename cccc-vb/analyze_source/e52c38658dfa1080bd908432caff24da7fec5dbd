@@ -1,0 +1,3 @@
+
+ ex = From c In custom
+ Join On d Equals 

@@ -1,0 +1,3 @@
+package p
+ func s() s {
+ switch{ case 1: switch{  case 0: } 
