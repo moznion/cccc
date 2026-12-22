@@ -1,4 +1,0 @@
-{  until e; do   until fio; do :;  done
-  while e; do :; done
-  until ali; do :; done
-}

@@ -1,0 +1,4 @@
+  case $1 in"*") case$1 in; ;
+  esac 3};
+;
+esac

@@ -1,36 +1,0 @@
-{r,r,r,r,rr,rsr,j,rr, {r,r, sm= C;
-r,jj,rr, {r,r,r,r,rr,rsr,j,rr, sm= C;
-}-|{r,nosuspend	
-nosuspendnosuspendr,j,rr, sm= C;
-r,jj,rr, {r,r,r,r,rr,rsr,j,rr, sm= C;
-}-|{r,nor,r,rj,rr, sm= C;
-}-|{r,j,rr, sm= C;
-r,jj,rr, {r,r,r,r,rr,rsr,j,rr, sm= C;
-}-|{r,nosuspend	
-nosuspendnosuspendr,j,rr, sm= C;
-r,jj,rr, {r,r,r,r,rr,rsr-|{r,nosuspend	r,r,r,rr,rsr,rr,rsr,jm= C;
-}-|{r,nosuspend	
-nosuspendnosuspend	r,r,r,rr,rsr,rr,rsr,jm= C;
-}-|{r,nosuspend	
-nosuspendnosuspendr,r,r,rr, {r,r,r,r,rr,rsr,j,rr, sm= C;
-}-|{r,nosuspend	
-nosuspendnosuspendr,r,r,rr,rsr,rr,rsr,j,rr, sm= C;
-}-|{r;
-}-|rrrsm= C;
-}-|{r,-|rrrsm= C;
-}-|{r,r,r,rm= C;
-}-|rrrsm= C;sm= C;
-}-,rsr,j,rrn, sm= C;
-}-|{j,rr, sm= C;
-}-|{r,j,rr, sm= C;
-r,j,rr, sm= C;
-}-|rrrsm= C;
-}-|{r,r,r,rr,j,rr, sm= C;
-r,j,rr, s,rr, sm= C;
-}-|rrrsm= C;
-}-|{r,r,r,r,rr,rsr,rr,srr,j,rrn, sm= C;
-}-|{r,r,j,j,rr, sm= C;
-r,j,rr, r,rr, sm= C;
-}V|rrrsm= C;
-}-|{r,r,r,r,rr,rsr,rr,rsr,j,>| };}rrn, sm= C
-;

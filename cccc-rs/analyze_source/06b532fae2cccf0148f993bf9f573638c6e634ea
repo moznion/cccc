@@ -1,0 +1,6 @@
+            fn f() {&    ||         *              ||                        *    loop { brteak; }
+    *                       loop { brteak; }
+    *              ||                        *     ||                        *    loop { rrteak; }
+    *                       loop { br=teak; }
+            }
+        

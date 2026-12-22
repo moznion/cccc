@@ -1,0 +1,9 @@
+    package p
+   func (s S) walk(n int) {}
+     func (s S)walk(n int) //t   (s S(n i}
+ func (s S) walk(n int) p
+          func (s S) walk(n int) {}
+     func (s S)k(n int) {}
+            func (s S) walk(n  inT)   {}
+            func (s S) walk(n iT) //t  {}
+            func (s S) walk(n int) //t (n i

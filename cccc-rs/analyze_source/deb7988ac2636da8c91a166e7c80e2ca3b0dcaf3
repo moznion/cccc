@@ -1,0 +1,5 @@
+
+ 
+            fn f(a:  bool) {* if a {4<<8<<const {  } }   }
+            fn f(a:  bool) {* if a {2<<8<<const {  } }   }           fn f(a:  bool) {* if a {4<<8<<const {  } }   }
+            fn f(a:  bool) {* if a 4{2<<8<<const {  } }   }
