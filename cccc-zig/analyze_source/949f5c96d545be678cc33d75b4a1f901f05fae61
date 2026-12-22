@@ -1,0 +1,32 @@
+  enum (m) {{
+enum(i) {    }
+ ,   enum (i) {!  enum (m) {{
+  enum(i) {    }
+ ,   enum(i) {     enum (m) {{enum(i) {    }
+ ,   enum(i) {     enum (m) {{
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&  enum(i) { enum (m) {{
+  enum(i) {    }
+ ,   enum (i) {!  enum (m) {{
+  enum(i) {    }
+ ,   enum(i) {     enum (m) {{enum(i) {    }
+ ,   enum(i) {     knum (m) {{
+  n {    }
+ , [_ s]!
+}}
+/}
+}}
+!
+}}
+/}
+}}
+/}c    }
+ , {    }
+ , [_ s]!
+}}
+/}
+}}
+!
+}}
+/}
+}}
+/}c

@@ -1,0 +1,4 @@
+while(n)|r|r
+ else|r|while(n)r
+ else |eq|r|while(n)|r|r
+ else |le|eq

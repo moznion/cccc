@@ -1,6 +1,0 @@
-
-M,,,,P
-#If ET96 TP
-#If Nuork
-   ON Error Gork
-        On Error GoTo

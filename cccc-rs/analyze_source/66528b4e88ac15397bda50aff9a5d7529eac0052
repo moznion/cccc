@@ -1,4 +1,0 @@
-            fn f() {&    ||      ||       (/*ERROR*/)        *    loop { brteak; }
-    *          { brteak; }
-            }
-        

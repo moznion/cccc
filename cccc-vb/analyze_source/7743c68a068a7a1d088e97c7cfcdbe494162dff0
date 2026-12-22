@@ -1,0 +1,7 @@
+
+    Public Custom Event Channandlgr
+        RaiseEvent(s, b As Shape)
+#IfSh	ape
+        Return End blCer)
+      
+        RemoveHandler(value   mt

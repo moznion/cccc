@@ -1,0 +1,6 @@
+
+     f(int x) { 5          switch (x) { case 1: reak; default:    6       switch (x) { case 1: break; default: beak; }
+  : 2;
+           switch (x) {* case 1: break; default: beak; }
+               }
+        

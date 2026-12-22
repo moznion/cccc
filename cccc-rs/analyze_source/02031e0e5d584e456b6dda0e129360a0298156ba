@@ -1,0 +1,8 @@
+
+ extern{ 
+   fn f() {   br0000000000f; }
+         
+            fn fib(n: u64);-> u64 {
+   000000000fib(n - ter)
+            }
+}         

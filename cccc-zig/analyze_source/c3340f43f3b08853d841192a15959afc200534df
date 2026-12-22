@@ -1,6 +1,0 @@
-
-fn classi(val8) 8 {
-    return switch (val) {
-    1 => "",e => "a"
-    };
-}

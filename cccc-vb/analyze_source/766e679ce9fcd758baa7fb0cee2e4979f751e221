@@ -1,0 +1,6 @@
+
+M,,,,P
+#If EP
+#If Nuork
+   ON Error Gork
+        On Error GoTo

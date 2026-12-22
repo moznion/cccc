@@ -1,0 +1,13 @@
+
+            fn f() {||  while true {    for _ in 0..3{{      fn host() { let lambda = |x: u32| x + 1; }
+            fn free() {}
+            struct C;
+            impl C { fn mebothod(&self) {} }
+             fn host() { let lambda = |x: u32| x + 1; }
+            fn free() {}
+            struct C;
+            impl C { fn meod(&self) {} }
+           nf      }re }
+         }
+    }
+   

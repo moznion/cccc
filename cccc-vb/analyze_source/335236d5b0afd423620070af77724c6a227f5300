@@ -1,5 +1,0 @@
-
-#If b
-     Sub M()
-#If BUG Thnction
-   Public ReadOnly Iterator

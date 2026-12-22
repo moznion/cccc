@@ -1,0 +1,4 @@
+
+fn v(8)[]con { return switch (v) {
+   1 => "one" };
+}
