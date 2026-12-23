@@ -256,6 +256,12 @@ fn field_nodes<'a>(node: &'a RakuAstNode, name: &str) -> Vec<&'a RakuAstNode> {
 /// The text of a `RakuAST::Name`: its identifier parts joined by `::`. A name
 /// holds one identifier string, or `parts`, each a `Name::Part::Simple`.
 fn name_text(node: &RakuAstNode) -> Option<String> {
+    // A name whose colonpairs are written in a form other than `:key<word>`
+    // (`infix:['<«']`, `tok:sym(MARK)`) also keeps the flat name mutsu uses
+    // itself (`infix:<<«>`, `tok:sym<Q>`).
+    if let Some(name) = field_str(node, "canonical-name") {
+        return Some(name.to_string());
+    }
     let parts: Vec<&str> = positional(node)
         .chain(field(node, "parts").map(items).unwrap_or_default())
         .filter_map(|part| match part.node_of() {
@@ -271,13 +277,18 @@ fn name_text(node: &RakuAstNode) -> Option<String> {
     }
     let mut name = parts.join("::");
     if let [pair] = field_nodes(node, "colonpairs").as_slice() {
-        // `infix:<+>`, or a grammar candidate such as `term:sym<foo>`.
+        // `infix:<+>`, a grammar candidate such as `term:sym<foo>`, or a
+        // bare key such as `statement:block`.
         let keyed = || {
             let key = field_str(pair, "key").filter(|_| class(pair) == "ColonPair::Value")?;
             Some((key, field_node(pair, "value").and_then(quoted_name)?))
         };
         if let Some((key, symbol)) = quoted_name(pair).map(|s| ("", s)).or_else(keyed) {
             name.push_str(&format!(":{key}<{symbol}>"));
+        } else if class(pair) == "ColonPair::True"
+            && let Some(key) = positional(pair).find_map(Item::as_str)
+        {
+            name.push_str(&format!(":{key}"));
         }
     }
     Some(name)
@@ -1255,6 +1266,9 @@ mod tests {
     fn grammar_candidate_names_keep_their_key() {
         let src = "class A { method val { 42 }; method val:sym<a> { self.val } }";
         assert_eq!(scores(src, "val:sym<a>"), (0, 1));
+        let src = "class A { method val:a { 1 }; method val:sym(\"b\") { 1 } }";
+        assert_eq!(scores(src, "val:a"), (0, 1));
+        assert_eq!(scores(src, "val:sym<b>"), (0, 1));
     }
 
     #[test]

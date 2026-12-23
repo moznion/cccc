@@ -18,4 +18,4 @@ cccc-core = { workspace = true }
 # The Raku parser crate split out of mutsu (ADR-21905): source text to RakuAST,
 # without the interpreter. Not on crates.io yet, so it comes from git, pinned.
 # `native` arms the parser's stack guard with `stacker`.
-mutsu-syntax = { git = "https://github.com/tokuhirom/mutsu", rev = "bc8046a1860859f880ba1b729dd18fafbf7a5b4a", features = ["native"] }
+mutsu-syntax = { git = "https://github.com/tokuhirom/mutsu", rev = "5643697b3aa4c9003da6785b2bbab852b492aeea", features = ["native"] }
