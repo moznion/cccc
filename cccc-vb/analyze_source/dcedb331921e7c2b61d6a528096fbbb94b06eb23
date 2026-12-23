@@ -1,6 +1,0 @@
-
- Sub A()
-#If nctbSub
-
-    Dim q = From c Incustomer     
-    Select  Join q  

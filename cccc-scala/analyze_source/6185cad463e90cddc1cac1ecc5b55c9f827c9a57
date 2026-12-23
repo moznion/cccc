@@ -1,0 +1,4 @@
+try ri catch
+case => try s catch
+ case e r c try is catch
+   case e

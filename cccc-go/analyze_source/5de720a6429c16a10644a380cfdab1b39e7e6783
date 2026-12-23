@@ -1,7 +1,0 @@
-  package p
-   func f(ct) {      select {
-  case v :
-case v :    case v :   case ch:  case <-ch:
-     case v= <-ch:
-  }    }
- 

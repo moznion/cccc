@@ -1,0 +1,4 @@
+
+#If NP
+#If N   n
+ Return If(c,!E and M, p)

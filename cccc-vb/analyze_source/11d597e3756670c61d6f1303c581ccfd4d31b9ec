@@ -1,0 +1,8 @@
+  Sub Re    .Nule!P
+#If NT48Call        P
+#If ti$n(x  P
+#If A Task
+        Dim f = Async uFun(x  P
+#If A Task
+        Dim f = Async uFunF
+  le

@@ -1,8 +1,0 @@
-
-Module P
-Sub M()
-#IfDBUG Th
-  (   ("a")
-
-End Sub
-Ende

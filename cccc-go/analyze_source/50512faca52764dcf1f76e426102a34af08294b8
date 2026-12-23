@@ -1,11 +1,0 @@
-
-       package p
-            func f( int) {4                  select {
-                case v :            case v := <-ch:
-  HHGHHHHHH p      a   interface {}      packa  pa0F. p etho*d()interface {}   e      wpacmetho*d()interface {}   e      e p      a       select {
-                case v := <-ch:
-  HHH  interface {}      packa  pa0F. p etho*d()interface {}   e      wkage p packagckage p      a   interface {}   e      packagckage p         case v := <-ch:
-  HHHHHHHHHHHe p      a   interface {}      packa  pa0F.  etho*f()interface {}  HHHHHHe p      a   interface {}      packa  pa0F. p etho*d()interfacep packagckage p      a   pac  pa0F. p etho*d()interface {}   e      wkage p pac p      a   pacmetho*d()interface {}   e      pa   a   interface {}      packa  pa0F. p etho*d()interface {}   kage p a   interface {}      packa  pa0F. p etho*d()interface {}   e      wk   packa  paho*f()interface {}  HHHHHHe p      a   interface {}      packa  pa0F. p eto*d()interface {}   e      pa   a   interface {}      packa  pa0F. p etho*d()interface {}   kage p a   interface {}      packa  pa0F. p etho*d()interface {}   e      wkage p pac:
-  HHHHHHHHHHHe p      a   interface {}     rface {}      packa  pa0F. p etho*d()interface {}   kage p a   interface {}      packa  pa0F. p etho*d()interface {}   e  d   wkage p pac:
-  HHHHHHHHHHHe p      a   interface {}      packa  pa0F. p etho*f()interface {}  HHHHHHe p      a   interface {}    e      pa   a   interface {}      packa  pa0F. p etho*d()interface {}   kage p a   interface {} }
-        

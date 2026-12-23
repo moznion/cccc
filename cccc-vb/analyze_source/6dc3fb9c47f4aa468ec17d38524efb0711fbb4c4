@@ -1,0 +1,16 @@
+
+Module M
+    S  En
+Module M
+    Sub Retry(n As Integer)
+Again:  If n > 1 Then Call Retry(n 1)       End Function
+  er)
+Again:  If n n As IntAgain:  If n > 0 Then Call Retry(n 2)      nction
+        RFunction
+        ReDim b)   d teger)
+Again:  If n > 0 Then Call Retry(n 1)  m vb
+Ag/ain:  If n > 0 Then Call Retry(n 1)      ain:  If n > 0 Then Call Retry(n 1)cti    im b
+Again:  If nno
+ cti      ReDim b
+Again:  If n > 0 Then Call Retry(n 1)      ain:  If n > 0 Then Call Retry(n 1)cti      ReDim b
+Again:  If n > 0 Then Call Retry(n 1)      aine
