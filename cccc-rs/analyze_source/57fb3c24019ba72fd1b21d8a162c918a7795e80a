@@ -1,0 +1,14 @@
+
+           ------- --  fn f() {
+    
+  --break-=----------- --br-------  ----- --b'\n' }
+            fn sum_of_primes(max: u32) -> 
+  ------- --  fn f() {
+    
+  --break-=----------- --br-------  ----- --b'\n' }
+            fn sum_of_primes(max: u32) -> u    ||||  {
+    !              continue 'out;
+ ^     bre=--3--------  ----- --  b'\n' }
+            fn sum_of_   b'\n'        } ^                }
+                   }
+        

@@ -1,0 +1,5 @@
+((((((((((ZZZZZ(( d< B< cd<(((((((((((((((((stsZZZZzZZQZZZZZ= B< cd<(((((((
+// Cy/l/zor + for+ if = 4
+function sumOfPrim(max: number): number {
+  let total = 0
+    for (let 	

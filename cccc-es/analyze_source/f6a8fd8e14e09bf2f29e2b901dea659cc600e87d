@@ -1,6 +1,0 @@
-g {
-  switch (n) {
-    case 2:   case 2:
-    ;;ts;;;;;;     retur4 "lots";
-  }
-} bt");

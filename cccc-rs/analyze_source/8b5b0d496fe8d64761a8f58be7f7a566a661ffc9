@@ -1,4 +1,0 @@
-
-      fn f(c: bool) {*
-                if a { if!b {*if c {} } }      }
-        
