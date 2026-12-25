@@ -1,5 +1,0 @@
-{rr|while(n)|r|r
- else |eq|i||r|while(n)|r|r
- else |ls|r|l|while(n)|r|r
- else |u|wple(n)|r|l|while(n)|r|r
- else |u|i|whle(n),r,r}|

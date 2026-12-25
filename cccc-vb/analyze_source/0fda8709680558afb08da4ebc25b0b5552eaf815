@@ -1,0 +1,6 @@
+
+$"{
+  Sub
+    Dim n = Aggregate x In xs 4
+on
+ 

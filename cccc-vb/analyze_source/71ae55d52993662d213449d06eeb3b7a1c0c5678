@@ -1,0 +1,18 @@
+
+Module P
+    SM$)
+#If DE    End F    Sub M()
+#If DMBUG
+  En/ I
+    Try
+    _   I f a   Finalmy
+ Catch  b Then Bar()
+    Cattch
+  Finally
+ Catch  b Then Bar()
+    Catch
+    tI
+    Catch
+    Finally
+ Catch  b Then 
+End Module

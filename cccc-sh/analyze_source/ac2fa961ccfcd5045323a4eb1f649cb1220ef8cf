@@ -1,0 +1,5 @@
+( for iin; do :; done
+    for  a b; do :; done
+    for oni; do    for a b;do done
+  done
+  b

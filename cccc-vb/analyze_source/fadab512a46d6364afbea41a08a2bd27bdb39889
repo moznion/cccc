@@ -1,0 +1,4 @@
+
+Modul  8
+    Public Property Width As Double
+      writeonly     u 

@@ -1,0 +1,6 @@
+// Fixture it+  = 3
+fn clasAsify(a: boo, b: bool) -> &'stc str {
+    if a && b {
+||||||||||||||||||||        return "b";
+    }
+    }

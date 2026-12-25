@@ -1,7 +1,0 @@
-
-Ml    Sub M()
-#If DEBUG As I
-Structure S
-ns String[
-End Interface
-St    Impem

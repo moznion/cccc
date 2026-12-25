@@ -1,0 +1,8 @@
+
+   =  P
+#If .@Ans:
+u.@#If NE(eee= xAns:)P
+#If NE(eee= x.@Ans:
+u.@A ub()P
+#If NE(eee= x.@Ans:
+u.@

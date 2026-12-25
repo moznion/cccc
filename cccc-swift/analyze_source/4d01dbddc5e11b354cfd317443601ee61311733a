@@ -1,9 +1,0 @@
-
-       if x { return 1 }
-$       if x { return   }/
-  if x { return    [0 }
-   if x { return 1 }
-    $     f   if x { return 1}
- if x { return    [0 }
-   if x {return 1 }
-   if x { return 1}     

@@ -1,0 +1,3 @@
+(condition-case r
+o(:(condition-case e
+:(:f

@@ -1,5 +1,0 @@
-il|while(n)|r|il
- else|eq|r|while(n)|r|r
- else|r|whl|while(n)|r|r
- else |eq|while(n)|r|r
- else |eq|r|r=s
