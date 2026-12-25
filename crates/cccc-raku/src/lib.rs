@@ -1,68 +1,12 @@
-//! Raku adapter: parses source with [mutsu] (a Raku implementation in Rust)
-//! and lowers its RakuAST tree into the language-agnostic [`cccc_core::ir`].
+//! Raku adapter: lowers the RakuAST tree that [mutsu-syntax] builds into
+//! [`cccc_core::ir`].
 //!
-//! mutsu's parser crate, `mutsu-syntax`, builds the source-faithful RakuAST
-//! tree that `Str.AST` builds, without executing anything (no `BEGIN` phaser
-//! runs, no `use`d module is loaded). This crate walks that tree in place
-//! (`Parsed::tree`), matching nodes by their Rakudo class names, so it depends
-//! on the RakuAST schema rather than on mutsu's internal AST.
+//! mutsu-syntax runs no code, so syntax or names that a `use`d module adds are
+//! parse errors here, not constructs this crate forgot. Nodes are matched by
+//! their RakuAST class names and not through mutsu's own AST, which is internal
+//! to mutsu.
 //!
-//! This crate contains **no scoring logic** — it only recognizes the constructs
-//! the engine cares about and emits the matching IR nodes. All complexity rules
-//! live in [`cccc_core::engine`].
-//!
-//! ## Raku-to-IR mapping notes
-//!
-//! - `sub` / `method` / `submethod` (incl. `multi`) → [`Node::Function`]
-//!   (`"sub"` / `"method"` / `"submethod"`; an anonymous sub is `<anon>`, a
-//!   private method `!f`, an operator sub `infix:<+>`). A `unit sub MAIN` is
-//!   placed at its declaration line. Stubs (`...`, `!!!`, `???`, a bare `*`
-//!   body unless the routine `returns Whatever`, a `{*}` proto) and `token` /
-//!   `rule` / `regex` declarations are not reported.
-//! - A block or pointy block in expression position (an argument such as
-//!   `.map: -> $x { }`, or `my &f = { }`) is its own `"block"` unit named
-//!   `<block>`, mirroring Ruby blocks; so is a `whenever` block. A block that
-//!   is a statement's body (`for … -> $i { }`, `if … { }`, a bare block,
-//!   `try { }`) is transparent, as is one in a quoted string or heredoc, in
-//!   regex code, or in a package body: it runs in place.
-//! - `if` / `elsif` / `else`, `unless`, `with` / `orwith` / `without` →
-//!   [`Node::Branch`] (`elsif` / `orwith` chain as a nested `Branch` so they
-//!   score flat). Statement modifiers (`EXPR if COND`, `unless`, `with`,
-//!   `without`, `when`) are a `Branch` with no `else`. `?? !!` →
-//!   [`Node::Conditional`].
-//! - `for` / `while` / `until` / `loop` / `repeat`, and the `for` / `while` /
-//!   `until` modifiers → [`Node::Loop`].
-//! - `given` / `when` / `default` → [`Node::Switch`] (`default` is the
-//!   non-decision arm); a `given` with no `when` adds nothing (a lone
-//!   `default` always runs). A `when` outside a `given` (topicalized by
-//!   `for`, say) is a `Branch`.
-//! - `CATCH` / `CONTROL` / `QUIT` → one [`Node::Catch`] per `when` / `default`
-//!   clause in it (each is a handler, like a `catch` clause), or one for the
-//!   whole phaser when it has none. `try` scores at the surrounding level.
-//! - `&&` / `and`, `||` / `or` → folded [`Node::Logical`]; `//` and `orelse`
-//!   (and `notandthen`) → `Coalesce`; `andthen` → `And`. `^^` / `xor` and the
-//!   assignment forms (`||=`, `//=`) add nothing.
-//! - `.?method` (and `>>.?method`) → [`Node::NullGuard`].
-//! - labelled `next` / `last` / `redo` → [`Node::Jump`] `{ labeled: true }`.
-//! - calls → [`Node::Call`] for recursion detection: `f()`, `f arg`,
-//!   and `$obj.f` match in their own namespaces. `&f()`, `.&f`, `OUR::f`,
-//!   `&?ROUTINE` (and `&?BLOCK` in the unit's own block) call a routine too,
-//!   as does an operator sub's use of its own operator. `samewith` calls the
-//!   enclosing routine again, so it yields that routine's name. `callsame`
-//!   and friends dispatch to the next candidate, never the same one, and
-//!   yield nothing.
-//!
-//! [mutsu]: https://github.com/tokuhirom/mutsu
-//! [`Node::Function`]: cccc_core::ir::Node::Function
-//! [`Node::Branch`]: cccc_core::ir::Node::Branch
-//! [`Node::Conditional`]: cccc_core::ir::Node::Conditional
-//! [`Node::Loop`]: cccc_core::ir::Node::Loop
-//! [`Node::Switch`]: cccc_core::ir::Node::Switch
-//! [`Node::Catch`]: cccc_core::ir::Node::Catch
-//! [`Node::Logical`]: cccc_core::ir::Node::Logical
-//! [`Node::NullGuard`]: cccc_core::ir::Node::NullGuard
-//! [`Node::Jump`]: cccc_core::ir::Node::Jump
-//! [`Node::Call`]: cccc_core::ir::Node::Call
+//! [mutsu-syntax]: https://github.com/tokuhirom/mutsu/tree/main/crates/mutsu-syntax
 
 use std::path::Path;
 
@@ -97,8 +41,6 @@ const PARSE_STACK: usize = 512 << 20;
 /// nodes plus any parse-error messages. When mutsu cannot parse a statement it
 /// skips it and the rest is still lowered.
 pub fn to_ir(_path: &Path, source: &str) -> (Vec<Node>, Vec<String>) {
-    // Keep parsing, traversal and destruction of the recursive AST on
-    // the same stack. Only the IR crosses the thread boundary.
     std::thread::scope(|scope| {
         match std::thread::Builder::new()
             .stack_size(PARSE_STACK)
@@ -141,13 +83,11 @@ fn error_message(err: &Diagnostic) -> String {
     }
 }
 
-/// The class of a RakuAST node without its `RakuAST::` prefix.
 fn class(node: &RakuAstNode) -> &'static str {
     let name = node.class.printed_name();
     name.strip_prefix("RakuAST::").unwrap_or(name)
 }
 
-/// The 1-based line a node was read from, when it records one.
 fn line_of(node: &RakuAstNode) -> Option<u32> {
     let origin = origin_of(node)?;
     let line = match origin.view() {
@@ -170,7 +110,6 @@ const HIDDEN_FIELDS: &[(&str, &str)] = &[
     ("VarDeclaration::Signature", "attribute-group-members"),
 ];
 
-/// The fields of `node` that its printed RakuAST shows.
 fn shown_fields(node: &RakuAstNode) -> impl Iterator<Item = &RakuAstField> {
     let class = class(node);
     node.fields.iter().filter(move |f| {
@@ -192,7 +131,6 @@ fn is_implicit_will_build(parent: &RakuAstNode, field: &RakuAstField, item: &Ite
             .is_some_and(|trait_| class(trait_) == "Trait::WillBuild")
 }
 
-/// The items a field holds: its value, or each element of a list.
 fn items(value: &Value) -> &[Item] {
     match value {
         Value::Node(item) => std::slice::from_ref(item),
@@ -201,7 +139,6 @@ fn items(value: &Value) -> &[Item] {
     }
 }
 
-/// The value of the named field `name`.
 fn field<'a>(node: &'a RakuAstNode, name: &str) -> Option<&'a Value> {
     node.fields
         .iter()
@@ -209,7 +146,6 @@ fn field<'a>(node: &'a RakuAstNode, name: &str) -> Option<&'a Value> {
         .map(|f| &f.value)
 }
 
-/// The node in the named field `name`.
 fn field_node<'a>(node: &'a RakuAstNode, name: &str) -> Option<&'a RakuAstNode> {
     match field(node, name)? {
         Value::Node(item) => item.node_of(),
@@ -217,7 +153,6 @@ fn field_node<'a>(node: &'a RakuAstNode, name: &str) -> Option<&'a RakuAstNode> 
     }
 }
 
-/// The string in the named field `name`.
 fn field_str<'a>(node: &'a RakuAstNode, name: &str) -> Option<&'a str> {
     match field(node, name)? {
         Value::Node(item) => item.as_str(),
@@ -225,12 +160,10 @@ fn field_str<'a>(node: &'a RakuAstNode, name: &str) -> Option<&'a str> {
     }
 }
 
-/// Whether a routine is a private method (`method !f`).
 fn is_private(node: &RakuAstNode) -> bool {
     matches!(field(node, "private"), Some(Value::Node(item)) if matches!(item.view(), ItemView::Bool(true)))
 }
 
-/// The items of the positional (unnamed) fields.
 fn positional(node: &RakuAstNode) -> impl DoubleEndedIterator<Item = &Item> {
     node.fields
         .iter()
@@ -238,12 +171,10 @@ fn positional(node: &RakuAstNode) -> impl DoubleEndedIterator<Item = &Item> {
         .flat_map(|f| items(&f.value))
 }
 
-/// The node of the first positional item.
 fn first_node(node: &RakuAstNode) -> Option<&RakuAstNode> {
     positional(node).next().and_then(Item::node_of)
 }
 
-/// The nodes held by the named field `name`, a list or a single node.
 fn field_nodes<'a>(node: &'a RakuAstNode, name: &str) -> Vec<&'a RakuAstNode> {
     field(node, name)
         .map(items)
@@ -253,8 +184,6 @@ fn field_nodes<'a>(node: &'a RakuAstNode, name: &str) -> Vec<&'a RakuAstNode> {
         .collect()
 }
 
-/// The text of a `RakuAST::Name`: its identifier parts joined by `::`. A name
-/// holds one identifier string, or `parts`, each a `Name::Part::Simple`.
 fn name_text(node: &RakuAstNode) -> Option<String> {
     // A name whose colonpairs are written in a form other than `:key<word>`
     // (`infix:['<«']`, `tok:sym(MARK)`) also keeps the flat name mutsu uses
@@ -294,12 +223,10 @@ fn name_text(node: &RakuAstNode) -> Option<String> {
     Some(name)
 }
 
-/// The name a `Term::Name` or `Type::Simple` holds.
 fn term_name(node: &RakuAstNode) -> Option<String> {
     first_node(node).and_then(name_text)
 }
 
-/// The text of a quoted string made of a single literal segment.
 fn quoted_name(node: &RakuAstNode) -> Option<String> {
     let [segment] = items(field(node, "segments")?) else {
         return None;
@@ -345,8 +272,6 @@ fn unit_declaration_line(tree: &RakuAstNode, source: &str) -> u32 {
         + 1
 }
 
-/// Skip a delimited Pod block, a paragraph (including =for and abbreviated
-/// forms), or the rest of the file after =finish. Resume code after =end.
 fn after_pod(input: &str) -> &str {
     let mut lines = input.split_inclusive('\n');
     let first = lines.next().unwrap_or_default();
@@ -395,7 +320,6 @@ fn returns_whatever(node: &RakuAstNode) -> bool {
         .any(|ty| class(ty) == "Type::Simple" && term_name(ty).as_deref() == Some("Whatever"))
 }
 
-/// A block's statements: `Block` → `Blockoid` → `StatementList` → statements.
 fn statements(node: &RakuAstNode) -> Vec<&RakuAstNode> {
     match class(node) {
         "StatementList" => positional(node).filter_map(Item::node_of).collect(),
@@ -442,11 +366,11 @@ fn logical_op(infix: &RakuAstNode) -> Option<LogicalOp> {
         "&&" | "and" | "andthen" => Some(LogicalOp::And),
         "||" | "or" => Some(LogicalOp::Or),
         "//" | "orelse" | "notandthen" => Some(LogicalOp::Coalesce),
+        // `^^` / `xor` add nothing, as in the Perl adapter.
         _ => None,
     }
 }
 
-/// The logical operator an `ApplyInfix` / `ApplyListInfix` applies, if any.
 fn applied_logical(node: &RakuAstNode) -> Option<LogicalOp> {
     match class(node) {
         "ApplyInfix" | "ApplyListInfix" => logical_op(field_node(node, "infix")?),
@@ -454,8 +378,6 @@ fn applied_logical(node: &RakuAstNode) -> Option<LogicalOp> {
     }
 }
 
-/// The operands of an `ApplyInfix` (`left`, `right`) or `ApplyListInfix`
-/// (`operands`).
 fn operands(node: &RakuAstNode) -> Vec<&Item> {
     let names: &[&str] = if class(node) == "ApplyInfix" {
         &["left", "right"]
@@ -487,7 +409,6 @@ fn arm_body(stmt: &RakuAstNode) -> Option<&RakuAstNode> {
     Some(body)
 }
 
-/// A `when` arm, as a statement or a modifier; `default` is not one.
 fn is_when(stmt: &RakuAstNode) -> bool {
     is_arm(stmt) && class(stmt) != "Statement::Default"
 }
@@ -508,15 +429,13 @@ enum Parent<'a> {
     Node(&'a RakuAstNode),
 }
 
-/// A modifier that runs its statement at most once, under a test.
 fn is_branch_modifier(kind: &str) -> bool {
     matches!(kind, "If" | "Unless" | "With" | "Without" | "When")
 }
 
-/// Wrap a statement's lowered nodes in its `kind` modifier, whose operand
-/// lowers to `cond`. A `when` that is an `arm` already has its decision.
 fn wrap_modifier(kind: &str, cond: Vec<Node>, mut lowered: Vec<Node>, arm: bool) -> Vec<Node> {
     match kind {
+        // The switch or handler it is an arm of already counts the decision.
         "When" if arm => {
             lowered.extend(cond);
             lowered
@@ -539,8 +458,6 @@ fn wrap_modifier(kind: &str, cond: Vec<Node>, mut lowered: Vec<Node>, arm: bool)
     }
 }
 
-/// Whether a block held by `parent` is that statement's body (transparent)
-/// rather than a closure value (its own unit).
 fn is_body_parent(parent: Parent, node: &RakuAstNode) -> bool {
     let c = match parent {
         Parent::Body => return true,
@@ -576,7 +493,6 @@ fn is_body_parent(parent: Parent, node: &RakuAstNode) -> bool {
 struct Builder {
     unit_line: u32,
     labels: Vec<String>,
-    /// Collector stack; `stack.last_mut()` receives emitted nodes.
     stack: Vec<Vec<Node>>,
     /// Current unit name and kind. WhateverCode hides the enclosing unit.
     current: Option<(String, &'static str)>,
@@ -606,8 +522,8 @@ impl Builder {
         })
     }
 
-    /// Visit every field value of `node`. What a `source` or `condition`
-    /// holds (`for { … } -> $x { … }`) is a value, not `node`'s body.
+    /// What a `source` or `condition` holds (`for { … } -> $x { … }`) is a
+    /// value, not `node`'s body.
     fn visit_fields(&mut self, node: &RakuAstNode) {
         self.visit_fields_as(node, |name| {
             Some(match name {
@@ -617,8 +533,7 @@ impl Builder {
         });
     }
 
-    /// Visit every shown field of `node`, each held by the parent that
-    /// `parent_of` gives for the field's name; `None` skips the field.
+    /// `parent_of` returns `None` for a field to skip.
     fn visit_fields_as<'n>(
         &mut self,
         node: &'n RakuAstNode,
@@ -654,7 +569,6 @@ impl Builder {
         self.visit_in(node, Parent::None);
     }
 
-    /// Visit `node`, held by `parent`.
     fn visit_in(&mut self, node: &RakuAstNode, parent: Parent) {
         let saved = self.line;
         if let Some(line) = line_of(node) {
@@ -684,16 +598,14 @@ impl Builder {
         self.line = saved;
     }
 
-    /// Run `f` one block deeper, for `&?BLOCK`. `statements` skips a block's
-    /// `Blockoid`, so code that walks them directly enters the block here.
+    /// `statements` skips a block's `Blockoid`, so code that walks them directly
+    /// enters the block here.
     fn in_block(&mut self, f: impl FnOnce(&mut Self)) {
         self.blocks += 1;
         f(self);
         self.blocks -= 1;
     }
 
-    /// Visit a block that is a statement's body: its statements score at the
-    /// surrounding level, not as a closure.
     fn visit_body(&mut self, body: &RakuAstNode) {
         match class(body) {
             "Block" | "PointyBlock" => self.visit_fields(body),
@@ -806,8 +718,6 @@ impl Builder {
         self.visit_fields(node);
     }
 
-    /// A postfix applied to an operand (`$x.?f`, `&f()`), or one on the topic
-    /// (`.?f`).
     fn postfix_call(&mut self, node: &RakuAstNode) {
         let call = if class(node) == "Term::TopicCall" {
             first_node(node)
@@ -829,8 +739,6 @@ impl Builder {
         }
     }
 
-    /// A method call, held by the `ApplyPostfix` that is `parent`; on a label
-    /// (`LABEL.next`), a loop control is a jump.
     fn method_call(&mut self, node: &RakuAstNode, parent: Parent) {
         let name = field_node(node, "name").and_then(|name| {
             if class(node) == "Call::QuotedMethod" {
@@ -856,7 +764,6 @@ impl Builder {
         self.visit_fields(node);
     }
 
-    /// A routine declaration: its own unit.
     fn routine(&mut self, node: &RakuAstNode) {
         if let Some(body) = field_node(node, "body") {
             if class(body) == "OnlyStar" {
@@ -911,7 +818,6 @@ impl Builder {
         });
     }
 
-    /// `if`/`unless`/`with`/`without`, chaining `elsif`/`orwith` arms.
     fn branch(&mut self, node: &RakuAstNode) {
         let test = self.collect_node(field_node(node, "condition"));
         let then = self.collect_body(field_node(node, "then").or_else(|| field_node(node, "body")));
@@ -934,7 +840,6 @@ impl Builder {
         });
     }
 
-    /// `given`: its `when`/`default` statements are the switch's arms.
     fn given(&mut self, node: &RakuAstNode) {
         let topic = self.collect_node(field_node(node, "source"));
         self.emit(Node::Group(topic));
@@ -967,7 +872,7 @@ impl Builder {
         });
     }
 
-    /// Direct arms already have a switch or handler decision.
+    /// Not a `Branch`: the switch or handler already counts the decision.
     fn visit_arm(&mut self, stmt: &RakuAstNode) {
         match class(stmt) {
             "Statement::When" | "Statement::Default" => {
@@ -983,7 +888,6 @@ impl Builder {
         }
     }
 
-    /// CATCH, CONTROL and QUIT count one handler per arm, else one for all.
     fn catch(&mut self, body: &RakuAstNode) {
         let stmts = statements(body);
         if !stmts.iter().any(|s| is_arm(s)) {
@@ -1003,7 +907,6 @@ impl Builder {
         });
     }
 
-    /// A statement, with its condition / loop modifiers.
     fn statement(&mut self, node: &RakuAstNode, parent: Parent, arm: bool) {
         let mut modifiers = Vec::new();
         let mut rest = Vec::new();
@@ -1055,8 +958,6 @@ impl Builder {
         }
     }
 
-    /// Whether `target`, a loop control's argument or invocant, names an
-    /// enclosing label, making the control a labelled jump.
     fn labeled_jump(&self, target: Option<&RakuAstNode>) -> bool {
         target.is_some_and(|node| {
             class(node) == "Term::Name"
@@ -1130,7 +1031,6 @@ impl Builder {
         }
     }
 
-    /// A named call: a jump, `samewith`, or an ordinary call.
     fn call(&mut self, node: &RakuAstNode) {
         let name = field_node(node, "name")
             .and_then(name_text)
@@ -1144,6 +1044,7 @@ impl Builder {
             // Without parentheses, an unlabelled loop control is no call.
             "next" | "last" | "redo" if class(node) != "Call::Name" => {}
             "samewith" => self.self_call(false),
+            // These dispatch to the next candidate, never the same one.
             "callsame" | "callwith" | "nextsame" | "nextwith" | "nextcallee" | "" => {}
             _ => self.sub_call(&name),
         }
@@ -1157,7 +1058,6 @@ impl Builder {
         }
     }
 
-    /// Flatten a run of `op` into `runs`, one IR operand per source operand.
     fn fold(&mut self, node: &RakuAstNode, op: LogicalOp, runs: &mut Vec<Node>) {
         for operand in operands(node) {
             match operand.node_of().and_then(unparenthesized) {
@@ -1558,6 +1458,11 @@ sub sum-of-primes($max) {
     }
 
     #[test]
+    fn xor_is_transparent() {
+        assert_eq!(scores("sub f($a, $b) { ($a ^^ $b) xor $a }", "f"), (0, 1));
+    }
+
+    #[test]
     fn regex_alternation_is_transparent() {
         let src = "sub f($s) { $s ~~ / \\d+ || <alpha> / }";
         assert_eq!(scores(src, "f"), (0, 1));
@@ -1597,6 +1502,14 @@ sub sum-of-primes($max) {
         let r = report(src);
         assert_eq!(find(&r.functions, "bar").unwrap().cognitive, 2);
         assert_eq!(find(&r.functions, "baz").unwrap().cognitive, 1);
+    }
+
+    #[test]
+    fn redispatch_is_not_recursion() {
+        for call in ["callsame", "callwith($x)", "nextsame", "nextwith($x)"] {
+            let src = format!("multi sub f(Int $x) {{ {call} }}");
+            assert_eq!(scores(&src, "f"), (0, 1), "{call}");
+        }
     }
 
     #[test]
