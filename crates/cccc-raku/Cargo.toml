@@ -8,14 +8,16 @@ license.workspace = true
 repository.workspace = true
 homepage.workspace = true
 description = "Raku adapter that lowers source into the cccc-core complexity IR"
-# Experimental: parses with mutsu-syntax (mutsu's Raku parser), which is not
-# on crates.io, so this crate is not published. cccc-cli pulls it in only via
+# Experimental: parses with mutsu-syntax (mutsu's Raku parser), pinned to a git
+# commit (see below), so this crate is not published. cccc-cli pulls it in only via
 # its opt-in `raku` feature.
 publish = false
 
 [dependencies]
 cccc-core = { workspace = true }
 # The Raku parser crate split out of mutsu (ADR-21905): source text to RakuAST,
-# without the interpreter. Not on crates.io yet, so it comes from git, pinned.
+# without the interpreter. The crates.io release (2.0.0) panics on a non-ASCII
+# variable name in a string (tokuhirom/mutsu#23648), so a later commit is pinned
+# until the next release.
 # `native` arms the parser's stack guard with `stacker`.
-mutsu-syntax = { git = "https://github.com/tokuhirom/mutsu", rev = "5643697b3aa4c9003da6785b2bbab852b492aeea", features = ["native"] }
+mutsu-syntax = { git = "https://github.com/tokuhirom/mutsu", rev = "5a81708eaf81f4d20df0fae52a55a640ff338e9f", features = ["native"] }

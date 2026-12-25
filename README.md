@@ -181,8 +181,8 @@ cargo install cccc-cli
 
 > [!NOTE]
 > Raku support is experimental and off by default: build from this repository
-> with the `raku` feature to analyze Raku. Its parser, `mutsu-syntax`, is only
-> available from git (and needs Rust 1.100+), so it is in neither the crates.io
+> with the `raku` feature to analyze Raku. Its parser, `mutsu-syntax`, is pinned
+> to a git commit (and needs Rust 1.100+), so it is in neither the crates.io
 > build nor the GitHub Release binaries.
 >
 > ```sh
