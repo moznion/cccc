@@ -57,6 +57,13 @@ pub fn to_ir(_path: &Path, source: &str) -> (Vec<Node>, Vec<String>) {
 }
 
 fn parse_to_ir(source: &str) -> (Vec<Node>, Vec<String>) {
+    // Not left to the parser: mutsu-syntax 2.0.0 panics on `"$名"`, and a panic
+    // aborts a release build's whole run. Whether the `$名` is in a string is
+    // only known after parsing (https://github.com/tokuhirom/mutsu/issues/23648).
+    if let Some((line, name)) = wide_name(source) {
+        let error = format!("not supported yet at line {line}: `$` before `{name}`");
+        return (Vec::new(), vec![error]);
+    }
     let parsed = mutsu_syntax::parse(source, &mutsu_syntax::ParseOptions::default());
     // mutsu-syntax can report the same RakuAST failure more than once.
     let mut seen = std::collections::HashSet::new();
@@ -73,6 +80,18 @@ fn parse_to_ir(source: &str) -> (Vec<Node>, Vec<String>) {
         builder.visit(tree);
     }
     (builder.stack.pop().unwrap_or_default(), errors)
+}
+
+/// The first `$` followed by a character of 3 or more UTF-8 bytes: its line and
+/// that character.
+fn wide_name(source: &str) -> Option<(usize, char)> {
+    source.lines().zip(1..).find_map(|(text, line)| {
+        let mut names = text
+            .split('$')
+            .skip(1)
+            .filter_map(|rest| rest.chars().next());
+        Some((line, names.find(|c| c.len_utf8() > 2)?))
+    })
 }
 
 fn error_message(err: &Diagnostic) -> String {
@@ -1658,6 +1677,17 @@ sub sum-of-primes($max) {
             (attr.cognitive, attr.cyclomatic),
             (var.cognitive, var.cyclomatic)
         );
+    }
+
+    #[test]
+    fn wide_variable_name_is_a_parse_error() {
+        let r = report("my $a = 1;\nsub f($名) { say \"$a $名\" if $a }");
+        assert_eq!(
+            r.parse_errors,
+            ["not supported yet at line 2: `$` before `名`"]
+        );
+        assert!(r.functions.is_empty());
+        clean_report("my $é = 1; my @名 = 1; say \"$é @名[]\";");
     }
 
     #[test]

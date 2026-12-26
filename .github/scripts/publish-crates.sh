@@ -9,8 +9,8 @@
 #   CARGO_REGISTRY_TOKEN instead (e.g. to publish a brand-new crate by hand,
 #   which Trusted Publishing cannot do). Neither is needed with --dry-run.
 #
-# cccc-kt and cccc-raku are `publish = false` (the Kotlin grammar and Raku's
-# mutsu-syntax are git dependencies, which crates.io rejects), so before
+# cccc-kt and cccc-raku are `publish = false` (the Kotlin grammar is a git
+# dependency, which crates.io rejects; Raku support is experimental), so before
 # publishing, every line of cccc-cli's manifest marked `crates.io: strip` is
 # removed. That drops the optional cccc-kt and cccc-raku dependencies, the
 # default `kotlin` feature and the opt-in `raku` feature: the crates.io

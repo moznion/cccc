@@ -19,8 +19,8 @@ path = "src/main.rs"
 # available in the GitHub Releases binaries and in builds from this repository.
 default = ["kotlin"] # crates.io: strip
 kotlin = ["dep:cccc-kt"] # crates.io: strip
-# Raku support (experimental, opt-in): parses with mutsu-syntax, a git-only
-# dependency, so it is never part of the crates.io release.
+# Raku support (experimental, opt-in): cccc-raku is not published, so it is never
+# part of the crates.io release.
 raku = ["dep:cccc-raku"] # crates.io: strip
 
 [lints.rust]
