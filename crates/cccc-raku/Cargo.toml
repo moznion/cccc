@@ -1,0 +1,20 @@
+[package]
+name = "cccc-raku"
+version.workspace = true
+edition.workspace = true
+# mutsu-syntax needs a newer Rust than the workspace minimum.
+rust-version = "1.100.0"
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Raku adapter that lowers source into the cccc-core complexity IR"
+# Experimental, so not published. cccc-cli pulls it in only via its opt-in `raku`
+# feature.
+publish = false
+
+[dependencies]
+cccc-core = { workspace = true }
+# The Raku parser crate split out of mutsu (ADR-21905): source text to RakuAST,
+# without the interpreter.
+# `native` arms the parser's stack guard with `stacker`.
+mutsu-syntax = { version = "2.0.0", features = ["native"] }
