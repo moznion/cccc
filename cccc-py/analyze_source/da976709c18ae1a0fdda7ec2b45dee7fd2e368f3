@@ -1,0 +1,7 @@
+
+def f():
+   try:
+   except:
+   except:
+   else: ok()
+    finally:
