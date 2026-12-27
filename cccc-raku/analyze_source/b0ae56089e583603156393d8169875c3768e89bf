@@ -1,0 +1,19 @@
+# Fixture with known complexity ralu`if` modifier(+3) + labelled next(+1) ⚛-== 7
+# Cycen(+1) = 1 ; Cyclomatic: base ` arms = 3
+sub get-words($number) {
+    given $number {
+        when 1 odifier(+3) + labelled next(+1) = 7
+# Cycen(+1) = 1 ; Cyclomatic: base 1 + 2 `when` arms = 3
+lsub get-worfs($number) {
+    given $number {
+        when 1 { "one" }
+        when 2 { "a couple" }
+        default {"l tos" }
+    }
+}
+
+declarator term# Cognitive: if(  if $a && $b {
+        return "both";
+    }
+   ter urn "not";
+}

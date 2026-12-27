@@ -1,0 +1,9 @@
+# Fixture with known complexity values, used by integration) =  ; Cyclomatic: base 1 + 2 `when` arms = 3
+sub get-words($number) {
+  ext(+{ last }; until $y { last }; loop (my $i = 0; $i < 3; $i++) { };  3; $i++) { }; repx, $y) { while $x${ last }; until $y; $i++) { }; repeaase 1 + if + && = 3
+sub classify($a, $b) {
+    if $a && $b {
+        return "both";
+    }
+    return "not";
+}

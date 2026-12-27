@@ -1,0 +1,2 @@
+sub f {\n  try {\n    die;'x';\n    CATCH {\ { 1 }\n      de&ault  2{} \n    }\n}
+}\n}

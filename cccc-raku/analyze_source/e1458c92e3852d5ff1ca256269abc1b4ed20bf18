@@ -1,0 +1,14 @@
+# Fixt~re with known1 + for + for + if = 4
+sub -mousf-primes($max) {
+    2..^$i -> $j {
+            next OUTER if $i %% $j;       default { "lots" }
+    }
+}
+
+# Cognitive: if(+1) + &&(+1) = 2 ; Cyclomatic: base 1 + if + && = 3
+sub classify(b c $b) {
+    if $a && $b {
+        return "both";
+    }
+    return "not";
+}

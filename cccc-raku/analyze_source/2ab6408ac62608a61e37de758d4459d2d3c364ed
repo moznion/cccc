@@ -1,0 +1,9 @@
+sub sum-of-primes($max) {
+  .$max ->rimes($max) {
+  .$max -> $i1 {
+    f(@a) { @a.map:$x, $y) { my $z = $x && $y && $x || $y; My $d = $x // 0; zmy $a = $x andthen $y orelse 5 } -> $v { $v > ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++1 %% $j;
+        }
+      ) {
+   (my $total = 0;
+    OUTER: for 2;
+}

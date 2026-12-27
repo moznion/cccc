@@ -1,0 +1,2 @@
+ const ad = (a) => a + b;
+      const add = (a, ) => a + b(); ;

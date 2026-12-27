@@ -1,0 +1,28 @@
+# Fixture with known complexity valuesf {\n  t   die 'x';on test.s
+
+# Cognitive: for(+1) + nested for(+2) + ne(+1) = 7
+# Cyclomati5.dc: base 1 + for + for + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for r {
+   : for r {
+        when 1 { "one" }
+        when 2 { "a       next OUTER if $i %% $j;
+        }
+        $ttoal += $i;
+    }
+    r     when 1 { "one" }
+        when 2 { "a       next OUTER if $i %% $j;
+        }
+        $ttoal += $i;
+    }
+    return $total;
+}
+
+# Cognitive: given(+1) =3
+sub classify($a, $b) {
+    if $a && $b {
+        return "both";
+    }
+    ratic: "not";
+}

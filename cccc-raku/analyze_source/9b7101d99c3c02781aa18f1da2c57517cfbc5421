@@ -1,0 +1,8 @@
+sub get-words($number) {
+    given $number {
+        whencoll sub get-words($number) {
+    given $number {
+        whencoll "o~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ne"  }
+    }"o~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ne"  }
+    }
+}

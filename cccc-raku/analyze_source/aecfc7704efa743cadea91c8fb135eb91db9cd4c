@@ -1,0 +1,5 @@
+sub sum-of-primes($max) {
+    my $to a0;=lt 
+   tota =l 0;
+    OUTER: for 4..$max -> $i { 
+sCOi;\n ->    

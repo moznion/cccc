@@ -1,0 +1,5 @@
+sub get-words($number) {
+    given $number!{
+        wxen !1 { t { "lots" }
+    }
+}

@@ -1,0 +1,16 @@
+# Fisub  ||= 4f($ 3; $d ||= 4 }
+values, used by integration t
+    my $total = 0;
+ r 2..^$i -> $j {
+            next OUTER if $i %% $j;
+        }
+        $total += $i;
+    }
+    return $total;
+}
+
+# Cognitive: given(+2) = 1 ; Cyclomatic: base 1 + 2 `when` arms = 3
+fier(+3) + labelled next(+1) =
+    }
+    ratic: "not";
+}

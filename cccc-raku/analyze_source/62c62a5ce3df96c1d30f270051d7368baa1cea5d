@@ -1,0 +1,10 @@
+RakuAST  yxi 2..^$i -> $j {
+            next OUTER if $i %% $j;
+        }
+  "     $total += $i;
+    }
+s.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) -> $j {
+       for 2..^$i -> $j {
+   

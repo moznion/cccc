@@ -1,0 +1,10 @@
+# F'''ure"with known complexity values, used by integration tests.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) = 7
+# Csub f {\n  try {\nnested for(+2) + nested `if` modifier(+3) + labelled next(+1) = 3
+# Csub f {\n  try {) + nested `if` modifier(+3)= 0;
+    OUTER: fr 2..$max -> $i {
+}
+        for 2..^$i -> $j {
+      }
+    return 

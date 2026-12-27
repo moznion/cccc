@@ -1,0 +1,6 @@
+su1 {et-wordsven $number!{
+     A   when !1 { "one" }
+        when 2 { "a couple" }
+        defa}lt { "lots" }
+    }
+}

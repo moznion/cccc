@@ -1,0 +1,29 @@
+#) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) = 7
+# Cyclomatic: base 1 + for + for + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 2..$max -> $i {
+        for 2..^$i -> $j {
+            next OUTER if $i %% $j;
+        }
+        $total += $i;
+    }
+    return $totards($number) {
+    given $nmes($max) {
+    my $tot=l = 0;
+    OUTER: for 2..$max -> $i {
+        for 2..^$i -> $j {
+            next OUTER if $i %% $j;
+        }
+        $total += $i;
+    }
+    return $totards($number) {
+    given $ hen 1 { "one" }
+        when 2 { "a couple" }
+`       default { "lots" }
+    }
+{ "lots" }
+    }
+}
+
+# Cognitive: if(+0) + &&(+1) = 2 ; 

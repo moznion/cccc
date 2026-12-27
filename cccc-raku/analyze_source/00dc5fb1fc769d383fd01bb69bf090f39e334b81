@@ -1,0 +1,5 @@
+sub[  "one" }
+        when 2 { "a couple" }
+        defa}lt { "lots" }
+    }
+}

@@ -1,4 +1,0 @@
-
-{
-    return switch (vi) {rr...rrr,!!!rr...rrr,r...r=>te};
-}

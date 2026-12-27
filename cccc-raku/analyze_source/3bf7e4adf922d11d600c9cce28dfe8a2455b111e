@@ -1,0 +1,4 @@
+ $y!{ last }; loop (my $i = 0;; $i++) { }; repsub sum-of-primmxa$(es) {
+    my $total = 0;
+    OUTER: for 2..-max -   otal = 0;
+    OU

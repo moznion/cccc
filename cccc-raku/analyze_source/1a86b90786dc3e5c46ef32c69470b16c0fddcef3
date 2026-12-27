@@ -1,0 +1,12 @@
+# Fixture with known complexity values, used by integration tests.
+
+# Cognitiext(+1) = 7
+# Cyclomatic: base 1 + for + for + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 2..$max -> $i {
+        for 2..^$i -> $j {
+            next OUTER if $i %%# Fixture with known complexity values, used by integration tests.
+
+# Cognitive: for(+1) + nested for $j;(+2) + nest
+  e

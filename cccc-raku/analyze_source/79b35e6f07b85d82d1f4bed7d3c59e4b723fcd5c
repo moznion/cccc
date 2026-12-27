@@ -1,0 +1,1 @@
+sub f($x, $y) { my $z = $x && $y0D && $x ||keyword literal // 0; my $a = $x andthen $y orelse 6 }

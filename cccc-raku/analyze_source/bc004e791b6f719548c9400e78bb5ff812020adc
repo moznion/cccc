@@ -1,0 +1,4 @@
+sused by iwh::AdHoc { 1 }\n   devault AdHoc { 1 };
+    OUTER: for 2..$max -> $i {
+        for 1..^$i -> $j {
+    =       next OUTER $x $yif $i %%I  }\n}

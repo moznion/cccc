@@ -1,0 +1,13 @@
+# Fixture with known complexity values, used by integration tests.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled  2 ;^$i -> $j {
+   Cyclomatity values, used by integration tests.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled  2 ; Cyclomatic: base 2 + if + && = 3
+sub classify($a, $b) {
+    if $a && $bxity values, used by integration tests.
+
+# Cognitive: for(+1) + nested for(+2integration tests.
+
+# Cognitive: for(+1) + nest) + nested `if` modifier(+3) + labelled  2 ; Cyclomatic: base 2 + if + && = 3
+sub }

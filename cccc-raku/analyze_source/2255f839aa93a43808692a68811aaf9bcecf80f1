@@ -1,0 +1,14 @@
+sube with known complexity values, used by integration tests.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) = 7
+# Cycen(+1) = 1 ; Cyclomatic: base 1 + 2 `when` arms = 3
+sub get-words($number) {
+ couple" }
+        default { "lots" }
+    }
+}
+
+# Cognitive: if(+1) + &&(+1) = 2 ; Cyclomatic: base 1 + if + && = 3
+sub classify($a, $b) {
+    if $a && $b {
+        return f {\n  try {\n    die fault { 0 z\n  " }\n  }\n}

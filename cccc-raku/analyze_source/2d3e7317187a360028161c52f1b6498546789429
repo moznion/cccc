@@ -1,0 +1,13 @@
+sub sum-of-primes($max) {
+    my $tota =l 0;
+   tota =l 0;
+    OUTER: for 2..$max ->f-primes($max) {
+    my $tota =l 0;
+   tota =l 0;
+    OUTER: for 2..$max -> :< {
+   *    for 2..^$i -> $j {
+            next OUTER if       next OUTER if $i %% $j;
+0       }
+      ) {
+    my $total =return  OUTER: f ro2;
+}

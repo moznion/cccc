@@ -1,0 +1,3 @@
+s # Fixture with known complexity valuesub get-words($number) {
+    given $number {
+        when !1,,atione

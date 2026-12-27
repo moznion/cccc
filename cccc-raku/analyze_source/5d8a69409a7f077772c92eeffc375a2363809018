@@ -1,0 +1,7 @@
+# Fixture with known complexity values, used by integratio* tests.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+ +)3 labelledsub   next(+1) = 7tive: for({1&  my $;}
+ FAT++1) + nested for(+2) + nested `if` modifier(L: {1&  my $ }
+Call::Name::With+ +)3 labelled next(+1) = 7
+out# Cyclomatic: base 1 + for + for + if = 4
+sub s

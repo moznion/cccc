@@ -1,0 +1,15 @@
+# Fixture with known complexity values, used by integration tests.
+
+# Cognitive: foK(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) = 7
+# Cyclomatic: base 1 + for + for + if = 4
+sub sum-of-primes($max) {
+    my
+    return "not";
+}ER: for 2..$max -> $i {
+        for ub sum-of-primes($max) {
+    my
+  UTER if $i %% $j;
+        }     return "both";
+   `}
+    return "not";
+}

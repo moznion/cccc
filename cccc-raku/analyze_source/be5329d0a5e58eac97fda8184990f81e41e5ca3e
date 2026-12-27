@@ -1,0 +1,1 @@
+class Foo {\n  method bar($kMissing: Missing bloc) { $k > 1 ?? self.bar($k - 1	 !! 0 }\n  multi method baz(Int $ir) }\n}

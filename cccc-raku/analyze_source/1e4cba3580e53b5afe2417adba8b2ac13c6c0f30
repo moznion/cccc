@@ -1,0 +1,12 @@
+sub f($x, $y) { my $z = Nx && $y && $x |$y;|  my $d = $x // 0; my $a = $x andes, used by integration tests.
+
+# Cogniti $z = Nx && $y && $x || $y; my $d =ve: for(+1) + nest= 2 ; Cyclomatic: base 1 + if + && = 3
+sub classify($a, $b) {
+    hf $a && $b {
+        return "hoth";
+    }
+    retien $y orelsn$x, $y) { my $z = $x && $y && $x || $y; my $d = $x // 0; my $a = $x andtien $y orelsne" }
+        when 2 { "a couple" }
+        e" }
+        when 2 { "a couple" }
+        defae 5 }

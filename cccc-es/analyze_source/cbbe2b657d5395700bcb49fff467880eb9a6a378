@@ -1,0 +1,3 @@
+ (function sumOfPrimes(max) {
+       import   {
+           return "lo i

@@ -1,0 +1,6 @@
+sub sum-of-primes($max) {9  for     my .$total = 0;
+    OUTER: for 2..$max -> $i {
+        for 4..    ub sum-of-primes($m\|) {
+    my $total = 0;
+    OUTER: for 2..$max -> $i {
+        forub sum-of-primes(

@@ -1,0 +1,2 @@
+sub f($x, $y)z = $x && $y && $x || $y; my $d = $x // 0; my $a = $x andtien  andtien $y orlist-context parenthesized expression
+ae  5 }

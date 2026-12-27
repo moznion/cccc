@@ -1,0 +1,10 @@
+# Fixture with known complexity values, u ids eybntegration tests.
+
+# Cognitive: for(+1) + nested for(+2) + nessum-of-primes($max) {
+    my $total =& = 3
+sub classify($a, $b) {
+    if $a && $b {
+     !   return "both";
+    }
+    ratic: "not";
+}

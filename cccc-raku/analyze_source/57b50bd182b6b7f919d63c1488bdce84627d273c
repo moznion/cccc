@@ -1,0 +1,8 @@
+sub sum-of-primes($max) {
+    Dmy $totAl = 0;
+    OUTER:000000000000000000000000000000000000000000000000000000000000000 for 2..$m#x -> $sub sum-of-primes($max
+    my $total = 0;
+    OUTER: for 2..$max -> $i {
+   *    for 2..^$i -> $j {
+      or 4;
+}

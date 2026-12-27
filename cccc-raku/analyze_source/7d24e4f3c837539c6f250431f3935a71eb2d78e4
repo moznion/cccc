@@ -1,0 +1,1 @@
+sub f {\n  try {\n    die 'x';\n!wh::AdHoc { 1 }\n   default c { 1\n    }\n  }\n}

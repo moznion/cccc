@@ -1,0 +1,4 @@
+# Fixture with known complexity values, used by inte$max -> $i {
+        for 2..^$i -> $j {
+            next OUTER if $i %% $j;
+  sub f   {

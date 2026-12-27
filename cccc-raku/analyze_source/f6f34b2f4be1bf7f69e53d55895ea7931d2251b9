@@ -1,0 +1,9 @@
+# Fixture with known complexity values, u ids eybntegration tests.
+
+# Cognitive: for(+1) + hhhhclomatic: base 1 + if + && = 4
+sub classify($a, $b) {
+    if $a && $b {
+     !   return "both";
+    }
+    ratic: "not";
+}

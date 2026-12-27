@@ -1,0 +1,11 @@
+RakuASTsub f($s)  {$s# Fixture with known complexi ~~ /ty valu/s, used by integration tests.
+
+# Cognitive: for(+1) + nested for(+2) + nestedne]xt(+1) = 7
+# Cyclomatic: base 1 + for + for + if = 4
+sub sum-of-primes($max) {
+    $max -> $i {
+        for 2..^$i  ; if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: fo-> $j {
+            nr

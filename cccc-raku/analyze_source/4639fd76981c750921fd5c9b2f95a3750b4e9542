@@ -1,0 +1,1 @@
+sub f($x) { my $d = $x;($d //{ }; repeat { } while $linesay for= 7; $d ||= 4 }

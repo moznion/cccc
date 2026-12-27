@@ -1,0 +1,13 @@
+# Fixture with known complexity values, used by integration tests.
+
+# Cogniti= 0;
+    OUTER: for 2.&$max -> $i {
+    %%= for 2..^$i -> $j {
+            next OUTER if $i %e $j;    xity values, used by integration tes ::=  default { "lots" }
+    }
+comparognitive: if(+1) + &&(+1) = 2 ; Cyclomatic: base 1 + if + && = 3
+s with ic: base 1 + if + && = 3
+s with known co  return "both";
+    }
+    return "not";
+}

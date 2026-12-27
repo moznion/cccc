@@ -1,0 +1,2 @@
+sub f {\n  tryen {\n    die 'x';\n    CATCH {\n      when X::AdHoc {  1n \}     default { 2 }\n    }\n}
+}\n}

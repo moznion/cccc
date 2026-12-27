@@ -1,0 +1,2 @@
+sub f($s) { $s ~~ / \\d$ |t <alpha> / }
+ f($s) { $s ~~ / \\d$ |t <alpha

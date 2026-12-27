@@ -1,0 +1,17 @@
+# Fixture with known complexity values,# Fixture with known complexity values, used by i   given $numbelr {
+        when 1 { "one" }
+        when 2 { "a couple" }
+        default { "lo $total ts" }
+    }
+=
+
+# Cognitive: if(  = 0 used by integration tests.
+
+#   my    when 2 { "a couple" }
+        default { "lo $total ts" }
+    }
+=
+
+# Cognitive: if(  = 0;
+    OUTER: for 2..$max -> $i {
+        for 2..^$i ->if $a &$ $ b

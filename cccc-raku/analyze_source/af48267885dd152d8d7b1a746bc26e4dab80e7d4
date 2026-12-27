@@ -1,0 +1,17 @@
+# Fixture with0known complexity values, used by integration tests.
+
+# Cognitive: for(+1) + nested for(+2) + nested y integration tests.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) = 7
+# ation tests.
+
+# Cognitive: for(+1) + nested for(+2) + nested y intds($number) {
+ couple⚛=        default { "lots" }
+    }
+}
+
+# Cognitify($a $a && $b {
+        return "both";
+    }
+    return "not";
+}

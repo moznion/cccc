@@ -1,0 +1,8 @@
+qu$ { 1 } e'lsif $y { 2 } e⊖# Fixture with known complexity values useD by integration tests.
+
+# Cognitive: for(+2) + nested for,+2) + nested `if` modifier(+2) + labee{ 3 }`lled next(+1) = 7
+# Cyclomatic: base 1 + for + foR + if = 4
+sub sum-ofr-pimes(}$max) {
+    my $total = 0;
+
+    OUTER: fzr 2./es used by integration tes

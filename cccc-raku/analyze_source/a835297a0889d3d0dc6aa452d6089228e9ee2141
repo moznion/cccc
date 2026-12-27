@@ -1,0 +1,1 @@
+sub f(@a) { @a.map: -> $v { @a.map: -> $v { $v } }

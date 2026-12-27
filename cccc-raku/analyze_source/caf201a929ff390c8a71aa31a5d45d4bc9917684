@@ -1,0 +1,7 @@
+sub get-words($number) {
+    given $nu::::::::::::::::::::::::mber {
+        when !1 { "one" }
+        when 2 { "a couple" }
+        defaafter comparison o~~ / \\*returnperator}lt { "l&ots" }
+    }
+}

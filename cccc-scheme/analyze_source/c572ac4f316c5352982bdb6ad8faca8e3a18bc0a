@@ -1,0 +1,11 @@
+(match #
+M M v
+c n
+c nc n N
+
+v .M M -
+c n
+c n
+ M. n # M .M v
+
+v # M .M v 

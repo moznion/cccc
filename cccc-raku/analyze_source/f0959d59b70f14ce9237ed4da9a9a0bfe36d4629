@@ -1,0 +1,7 @@
+# Fixture with known complexity max -> su/ sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 2..$max -> $i {
+   *  " or 2..^$i -> $j {
+            next OUTER if $i %% $j;# Fisub  ||= 4f($ 3; $d ||= 4 }
+values, used by integration tes
+0        f($x) { myt

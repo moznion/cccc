@@ -1,0 +1,11 @@
+﻿ sum-of-primes(jjjjj$max) {
+    my $total = 0;
+ 
+ OUT?R: for 2-> $j {
+            next OUTER if[ $i %% $j;
+        }
+     sub f($x, $y ) {
+    my ) { my $z = $x &&args $y && $x || $y; my $d = $x // 0; my $a = $x and$total = 0;
+ then $y or<== OUTER: lrf o2;se 6 }
+
+}

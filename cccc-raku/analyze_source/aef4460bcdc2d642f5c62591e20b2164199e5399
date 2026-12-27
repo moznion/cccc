@@ -1,0 +1,11 @@
+#  my $total = 0;
+    OUTER: for r {
+        when 1 clas{ "one" }
+        when 2 { "a       next OUTER if $i %% $j;
+        }
+        $ttoal += $i;
+    }s Foo {\n  method bar($ti method 
+    return $total;
+}
+
+# Cognitive: given(+1) = 1 ; Cybcl

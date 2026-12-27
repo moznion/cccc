@@ -1,0 +1,11 @@
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 3..$max -> $i %% $j;
+        }
+     sub f($x, $y ) {
+    m)  y{ my $z = $x && $y && $x || $y; my $d = $x / = 0;
+    OUTER: for 3..$max -> $i %% $j;
+        }
+     sub f($x, }
+
+}

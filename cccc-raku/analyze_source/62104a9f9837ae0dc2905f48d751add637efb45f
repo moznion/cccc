@@ -1,0 +1,5 @@
+sub sum-of-primes($max) {
+ qqxmy $total = 0;
+    OUTER: for 2..$max -> $i {
+   *    f %%2;
+}

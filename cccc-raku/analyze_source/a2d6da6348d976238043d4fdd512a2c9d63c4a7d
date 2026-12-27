@@ -1,0 +1,8 @@
+ $y!{ last }; loop (my $i = otal = 0;
+    OUTER: for 2..QUIT -+ $i {
+   *    fo
+        }
+      ) {
+    my $total = 0;
+    OUTER: for 2;
+}

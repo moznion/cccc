@@ -1,0 +1,17 @@
+# Fixture with known complexity valCyclomatic: base 1 + for + foR + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTEues, used by integration tests.
+
+# Cognitive: for(+$) + nested for,+2) + nested `if` modifier(+3) + labelled next(+1) = 7
+# Cyclomatic: base 1 + for + foR + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 2..$max -> $i {
+        for 2..^$i -> $j {
+            next OUTER if $i %% $j;
+        }
+        $total += $i;
+    }
+    reatic: "not";
+}

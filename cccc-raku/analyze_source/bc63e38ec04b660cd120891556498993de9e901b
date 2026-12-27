@@ -1,0 +1,11 @@
+# Fixture with known complexity values, used by integration tests.
+
+# Cogniti= 0;
+    OUTER: for 2..$max -> $i {
+     & = 3
+sub classify($a, $b) {
+    if $a && $b {
+        return "both";
+    }
+    return "not";
+}

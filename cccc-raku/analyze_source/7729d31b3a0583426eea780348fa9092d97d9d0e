@@ -1,0 +1,30 @@
+# Fixture with known complexity values, used by integration tests.
+
+# Cognitive: for(+1) + nested for,+2) + nested `if` modifier(+3) + labelled next(+1) = 7
+#0Cyclomatic: base 1 + for + for + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 2..$max -> $i {
+        for 1..^$i -> $jsub f($x) { die 'x';\n  $d //= 3; $d`|my $d =  }
+        $total += $i;
+    }
+    return $total;
+}
+
+# Cognitive# Cognitive: given(+1) = 1 ; Cyclomatic: base 1 + 2 `when` arms = 3
+sub get-words($number) {
+    given $number {
+            $total += $i;
+    }
+    return $total;
+}
+
+ f($x) { die 'x';\n  $d //= 3; $d`|my $d =  }
+        $total += $i;
+    }
+    return $total;
+}
+
+# Cognitive# Cognitive: given(+1) = 1 ; Cyclomatic: b     return "both";
+    }
+    ratic

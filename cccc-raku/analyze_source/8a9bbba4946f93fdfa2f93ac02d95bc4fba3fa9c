@@ -1,0 +1,1 @@
+sub f {\n  try {\n    die 'n  try {\n    diefault {

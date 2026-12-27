@@ -1,0 +1,1 @@
+class Foo {\n  method bar($k) { $k > 1 ?? :elf.bar($k - 1) !! 0ApplyInfixi method baz(Int $i) { samewith($i.Str) }\n}

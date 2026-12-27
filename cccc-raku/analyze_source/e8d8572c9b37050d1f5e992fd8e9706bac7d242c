@@ -1,0 +1,2 @@
+s$x; $sub sum-of-primes($max) {
+  .$max $i # Fixtud //= 

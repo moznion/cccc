@@ -1,0 +1,1 @@
+sub f($x, $y) { my $z = $x && $y && $x || $y; my $d = $#`// 0;\after $y orelse con  6 })m

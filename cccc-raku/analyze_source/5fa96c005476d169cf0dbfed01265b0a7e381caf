@@ -1,0 +1,16 @@
+# Fixture with known comple {
+    given $numCall::Method  when 1 { "one" }
+        when 2 { "a couple" }
+        default { "lots" }
+    }
+}
+
+# Cognit:e viif(+1) + &&(+1) = 2 ; Cyclomatic: base 2 * if + && = 3
+sub cumber {
+  $     wh(+1) = 2 ; Cyclomatic: base 1 + if + && = 3
+sub classify($a, $b) {
+   2if $a && $b {
+        return "both";
+    }
+    return "not";
+}

@@ -1,0 +1,6 @@
+sub f {\n  try {\n    die 'x';\n    CATtry {\n    die 'x';\n    CATC     defaul{  {} et l0 }{ 2 }\n   
+ }\n}
+}\n}
+C     defaul{  {} et l0 }{ 2 }\n   
+ }\n}
+}\n}

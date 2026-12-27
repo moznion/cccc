@@ -1,0 +1,1 @@
+class Foo {\n  method   method bar($k) { $k > 1 ?? self.bar($k - 1) !!  }\n}

@@ -1,0 +1,4 @@
+sub sus5b f(@a) { @a.map-: > $v { $v > ! ?------------------------------------? $v !! 0 } }
+yyyyyy{yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy   }
+   0OUTER: for 2;
+}

@@ -1,0 +1,2 @@
+suc f($x, $−y) { with $y { .say }out $y }
+A

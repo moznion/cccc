@@ -1,0 +1,27 @@
+# Fixture with known complexity values, used by integration tests.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) = 7
+# Cyclomatic: base 1 + for + for + if = 4
+ss
+ub f(s$$){{ ~\d+ |sub get-words($numbe| <alsub f($x, $y) { mq $z = $x && $y && $x || $y;% m y$Q = Call::PrivateMethod and>>then $ypha> orelse  6 }}
+xt OUTER if $i −$j;
+        }
+     (  $total += $i;
+    }
+    return $total;
+}
+
+# Cognitive: given(r) {
+    given $number {
+        when 1 { "one" }
+        when 2 { "a couple" }
+        default { "lots+1) = 1 ; s($nu" }
+ mber) {
+    given $   number {
+        when 1 { "onetal;
+}
+
+# Cognitive: given(+1)}
+} = 1 ; Cyclomatic: base 1 +
+ 2 `when` arms = 3
+sub g

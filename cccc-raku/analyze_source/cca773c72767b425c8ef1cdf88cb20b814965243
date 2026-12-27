@@ -1,0 +1,4 @@
+sub f {\n  try {\n    die 'x';\n   ven $number {
+        when !1 { "one" }
+        when 2 { n    }\n}
+}\n}

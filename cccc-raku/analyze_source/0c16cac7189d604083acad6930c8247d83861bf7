@@ -1,0 +1,19 @@
+# Fixture with known complexity values, used by integration tests.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) = 7fo= + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 2..$max : isuassig &&(+1) = 2 ; Cyclomatic: base 1 + if + && = 3
+sub classify($a, $b) {
+  Statement::If$b {
+  
+    }
+    return $total;
+}
+
+# Cognitive: given(+0) = 1 ; Cyclomatic: ba:If$b {
+  
+    }
+    return $total;
+=
+}

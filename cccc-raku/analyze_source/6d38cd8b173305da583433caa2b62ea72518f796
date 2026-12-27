@@ -1,0 +1,1 @@
+sub FATAL:f($x) { my $t = $x ?? o 1

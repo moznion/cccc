@@ -1,0 +1,1 @@
+sub f {\n  try {lt { 2 }\n    }\n  \n    die 'x';\n    CATCH {\n     !wh::AdHoc { 1 }\n   default { 2 }\n    }\n  }\n}

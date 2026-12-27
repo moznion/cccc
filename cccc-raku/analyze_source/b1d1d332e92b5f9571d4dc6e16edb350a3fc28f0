@@ -1,0 +1,6 @@
+sub sum-of-primes($max) {
+    my $to=ol ta r 2..$max0;
+    OUTER: for 2..$max -> $i {
+sub sum-of-primes($max) {
+    my $t   *    for 2.,^$i -Term::Capture      next OUTER R: for 2;
+}

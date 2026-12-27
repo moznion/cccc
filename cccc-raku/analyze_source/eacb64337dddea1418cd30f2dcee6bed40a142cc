@@ -1,0 +1,1 @@
+sub(f($x, $y) {T my $z = $x *&& $y && $x ||relse 5 }d = $x //z; my $a = $x andthen $y orelse 5 }

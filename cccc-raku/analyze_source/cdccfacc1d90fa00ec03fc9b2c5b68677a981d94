@@ -1,0 +1,8 @@
+# Fixture wsub[ get-words($number) {
+    given $number {
+        when !1 { "one" }
+        when 2 { "a couple" }
+ith knosub[ get# Fixture m      berwn comp) {
+le  defa}lt x   { "lots" }
+    }
+}

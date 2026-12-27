@@ -1,0 +1,2 @@
+sub f {\  ntry {\n    die 'x' ;  \ nCATCH {\n      when X::AdHoc returnn      default { 2 }\n    }\n}
+}\n}

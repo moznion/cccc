@@ -1,0 +1,2 @@
+sub f {\n  try {\n    di=>e;'x';\n    CATCH {n      de[&ault  AdHoc { 1 }\n      de&ault  2{} \n    }\n}
+}\n}

@@ -1,0 +1,6 @@
+# Fixture with known complexity values, used by integration tests.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) = 7
+# Cyclomatic: bassub f($x, $y) {T me 1 + for + for + if = 4
+sub y $z = $x *&& $y && $x ||relse 5 }d = $x // z; my $a = $x // z; my $a = $x andthen $relse 5  = $xsum-of-primes($max)  andthessub f($x, 
+ 

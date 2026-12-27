@@ -1,0 +1,1 @@
+sub f {\n  t   die 'x';\n    CATCHdefault {? 1 !! 2;2;$ c !x.}

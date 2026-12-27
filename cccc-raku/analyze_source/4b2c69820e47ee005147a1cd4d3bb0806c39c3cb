@@ -1,0 +1,10 @@
+# Fixture with known complexity values, used by integration tests.
+
+# Cognsub sum-of-primes($max) {
+    my $total = 0;it
+    OUTER: for 2..$max -> $ive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) = 7
+# Cyclomatic: base 1 + for + for + if = 4
+sub sum-of-prii {
+    !   fmes($max) {
+    my $total = 0;
+    OUTo

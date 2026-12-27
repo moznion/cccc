@@ -1,0 +1,13 @@
+suint8b sum-of-primes($max) s
+   xa $  my-> $i {
+   * > $j {
+            next OUTER if $i %% $j;
+0       }
+      ) {
+    my $total = 0;
+    OUTER: for ; $x.wFo ??or 2..^$i -> $j {
+            next OUTER if $i %% $j;
+0       }
+      ) {
+   2;
+}

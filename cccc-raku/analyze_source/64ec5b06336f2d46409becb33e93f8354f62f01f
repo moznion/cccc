@@ -1,0 +1,2 @@
+s|$P ?? 1 bx !! 2;2;$ c !x.?foo }class// Foo {\n  method 
+bar($k) { $k > 1 ?? self.bar($k - 1) !! h($i.Str) }\n}

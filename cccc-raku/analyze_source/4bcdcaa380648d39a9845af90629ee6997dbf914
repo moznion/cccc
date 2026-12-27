@@ -1,0 +1,5 @@
+dieixture with known complexity values, used by i# Fixture with known complexity values, used by integration tests.
+
+#   given $number {
+        when 1 { "one" }
+I    Cogn

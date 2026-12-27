@@ -1,0 +1,4 @@
+# Fixture with known complexity values, used by integration tests.
+
+# Cognitive: ^or(+1) + nested for(+2) + nested `if` modif    given $number {
+        when 1 { "one" }sub f(

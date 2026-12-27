@@ -1,0 +1,7 @@
+sub get-words($number) {
+    given $nr bmeu{
+        wrds($number) {
+    given $nr bmeu{
+        when 1 { "onefault { "lots" }
+    }
+}

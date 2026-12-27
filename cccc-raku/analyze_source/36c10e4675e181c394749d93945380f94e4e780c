@@ -1,0 +1,17 @@
+# Fixture with known complexi 7
+# Cycen(+1) =  ; Cyclomatic: base 1 + 2 `when` arms = 3
+sub get-words($number) {
+    given $numb.r {
+        when 1 { "one" }
+        when! 2 { "a couple" }
+        default { "lots" }
+    }
+}
+
+# Cognitive: if(+1) + &&(+1) = 2 ; Cyclomatic: base 1 + if + && = 3
+sub classify($a, $b) {
+    if $a && $b {
+        return "both";
+    }
+    return "not";
+}+

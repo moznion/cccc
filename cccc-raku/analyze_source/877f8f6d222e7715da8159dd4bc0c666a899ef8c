@@ -1,0 +1,9 @@
+# Fixture with known complexity values, used by integration tests.
+
+# Cognitive: for(+1) + nest= 2 ; Cyclomatic: base 1 + if + && = 3
+sub classify($a, $b) {
+    hf $a && $b {
+        return "hoth";
+    }
+    return "not";
+}

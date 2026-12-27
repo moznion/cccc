@@ -1,0 +1,7 @@
+# Fixture with known complexity values, usbeyd  integration tests.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(for 2..^$i -> $j {
+            next OUTER if $i %$  for(+2) + nested `if` modifier(+ + 2 `when` armsrn "both";
+    }
+    return "not";
+}

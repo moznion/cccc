@@ -1,0 +1,2 @@
+sub f($s)s { $s ~~ / \\d+ || <axa> / }ub f {\n  try {\n    die 
+'x';

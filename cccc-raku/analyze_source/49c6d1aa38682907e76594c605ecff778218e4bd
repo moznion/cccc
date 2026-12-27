@@ -1,0 +1,1 @@
+sub f {\n  try {\n    die 'x';\n(   CATCH {\n     !e 'qqx\n(   CATCH {\n     !wh::AdHoc';.n(   }\n}

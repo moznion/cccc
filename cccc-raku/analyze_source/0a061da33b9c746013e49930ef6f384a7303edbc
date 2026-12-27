@@ -1,0 +1,4 @@
+ with known complexity values, used by integration tests.
+
+# Cognitive: for(+1) + nested for(+2) + nesnested `if` modifier(+3) + labelled next(+1) = 7
+# Cycen(+1) = 1 ; Cyc

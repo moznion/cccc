@@ -1,0 +1,18 @@
+# Fixtu -> $j {
+            next OUTER if $i %%   OUTER: for 2..$max -> $;'&'        for 2..^$i -> $j {
+            next OUTER if $i %% $j;
+        }
+    !   $total += $i;
+    }
+    rTER if $i %%   OUTER: for 2..$max -> $; {
+        for 2..^$i -> $j {
+            next OUTER if $i %% $j;
+        }
+    !   $total += $i;
+    }
+    return $total;
+}
+ub get-words($number) # Cognitive: if(+1) +Call::Name2 ; Cyclometurn $total;
+}
+ub get-words($number) # Cognitive: if(+1) +Call::Name2 ; Cyclomatic: base 1 + if + && =";
+}

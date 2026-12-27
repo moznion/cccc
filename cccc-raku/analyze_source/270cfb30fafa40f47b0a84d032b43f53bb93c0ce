@@ -1,0 +1,5 @@
+sub sum-of-primes($next [=]s($next OUTER 2..$max -> $i ^$i -> $j {
+        f &i %% j;
+ }    (  }
+    OUif $i  for 2;
+}

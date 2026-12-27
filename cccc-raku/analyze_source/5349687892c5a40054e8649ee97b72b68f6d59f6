@@ -1,0 +1,9 @@
+s|$X ?? 0 ! 2; $x.wFo ?? 1f$v {     next OUTER if $i %% $j;
+        }
+        $total +=or 2..$max -> $i {
+r% $tot 1 + for + for + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+  Statement::If  OUTER: for 2..$max -> $i {
+        ~for 2..^$i  gien $number {
+        wheoo }

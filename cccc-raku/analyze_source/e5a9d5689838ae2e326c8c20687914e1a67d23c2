@@ -1,0 +1,5 @@
+# Fixture with known complexity value `if` modifier(+3) + labelled next(+1) = 7
+# Cycen(+1) = 1 ; Cyclomatic: base 1 + 2 `when` arms = 3sub sum-of-primes($max) {
+    my $total = 0;
+    OU!
+sclomatic:TER ba

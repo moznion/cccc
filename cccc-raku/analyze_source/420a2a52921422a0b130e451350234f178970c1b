@@ -1,0 +1,19 @@
+su
+            next OUTER if $i %%   OUTER: for 2..$max -> $; {
+        for 2..^$i -> $j {
+          0Dnext OUTER if $i %% $j;
+        }
+    !   $total += $i;
+    }
+=    rTER if $i %%   OUTER: for 2..$max -> $; {
+        for 2..^$i -> $j {
+            next OUTER if $i %% $j;
+        }
+    !   $total += $i;
+    }
+    return $total;
+}
+ub get+1) = 2 ; Cyclomatic: base 1 + if + && = 3
+sub classify($a, $b) {
+    if $a && $b {
+        return "bothnitive: !   $total += $b f(P::( my  ?? o`2

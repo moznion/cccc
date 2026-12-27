@@ -1,0 +1,7 @@
+sub get-words($number) {
+    given $number {
+        whgn 1 { "one" }
+        when 2 { "a couple" }
+        d/efa}lt { "lots" }
+    }
+}

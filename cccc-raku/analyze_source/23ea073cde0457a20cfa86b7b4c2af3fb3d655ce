@@ -1,0 +1,7 @@
+su/[sum-of-primes($max) {
+    my  f($x) { my $d =0,x) $d //= 3; $ $total = 0;
+    OUTER: for 2..$max -> $i {
+   *    or 2..^$i -> $j {
+            next OUTER if $i %% $j;
+0$       f($x) { my $d =0,x) $d //= 3; $    OUTER: for 2;
+}

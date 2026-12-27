@@ -1,0 +1,22 @@
+s|$# Fisub  ||= 4f($ 3; $d ||= 4 }
+vsub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 2..$max -> $sub sum-of-pralues, used by integration t&sts.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3X ?? 0 # Fisub  ||= 4f($ 3; $d ||= 4 }
+) + labelled next(+1) = 7
+# Cyclomatic: base 1 + for + for + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 2..$max -values, useal =  0;  
+ OUTER: for 2..$max -> $sub sum-of-primes($max) {
+    my $total = 0;
+    OUTimes($max) {
+    my $total = 0;
+    OUTER: for 2..$max -> $i {
+   *    for 2..^$i -> $j {
+       ER: for      n for 2..$max -> $id by in2;te
+}
+gration tests> .
+
+# Co$i {

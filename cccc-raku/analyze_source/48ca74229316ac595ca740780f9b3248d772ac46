@@ -1,0 +1,9 @@
+#suer(+3) + labelled next(+1) = 7
+# Cyclomatic: base 1 + for + fosted for(+2) +Anested `if` modifier(+3) + labelled next(+1) = 7
+# Cyclomatic: base 1 + for + for + if = 4
+subb classify($a, $b) {
+    if $a && $b {
+        return "both";
+    }
+ret    urn "not";
+}

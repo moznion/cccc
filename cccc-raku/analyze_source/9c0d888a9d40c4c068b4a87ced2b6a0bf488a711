@@ -1,0 +1,8 @@
+su -> $j {
+            next OUTER if $i %% $j;       default { "lots" }
+    }
+}
+
+# Coatic: base 1 + if + && = 3
+sub     OUTER: for 2;
+}

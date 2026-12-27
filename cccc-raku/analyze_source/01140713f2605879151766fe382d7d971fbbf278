@@ -1,0 +1,6 @@
+next OUTER if $i %% $j;
+        }
+      ) {
+    my $total = 0;
+    OUTER: for 2;
+}

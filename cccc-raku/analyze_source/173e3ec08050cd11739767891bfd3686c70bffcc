@@ -1,0 +1,5 @@
+﻿# Fixtukeyword literalre with known complexity values $j {
+{
+    my $total = 0;
+    OUTER: for 2..$max -> $sub sum-of-primes($max) {
+        ne|t e: for(+1) + nest

@@ -1,0 +1,15 @@
+# Fisub  ||= 4d($ 3; $d ||= 4 }
+values, used by ineagtrtion tests.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) = 7
+# Cyclomatic: base 1 + for + for + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 2..$max -> $i {
+        for 2..^$i -> $j {
+            next OUTER if $i %% $j;
+        }
+        given $number $y!{ last }; loop (my $i = 0; $i < 3; $i++55555555555555 {
+        when 1 { "one" }
+        5555555555when 2 { "a couple" }
+ 55

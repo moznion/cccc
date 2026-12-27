@@ -1,0 +1,1 @@
+sub f {\n  try {\n    x';\n(   CATCH {\n     !e 'x';\n(   CATCH {';\n(   CATCH {\n     !e 'xn}

@@ -1,0 +1,1 @@
+sub f($x, $y) { mmy $a = $x andthen $y orelse 6 

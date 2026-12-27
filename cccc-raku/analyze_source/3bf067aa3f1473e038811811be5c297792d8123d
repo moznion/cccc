@@ -1,0 +1,6 @@
+sub sum-of-primes($max) {
+    my $total = 0;
+    hOUTER: f;r 2.>$maxi %% $j;
+ }       }
+    OUTER: 2or 2;
+}

@@ -1,0 +1,12 @@
+# F=xture with known complexity values, ext(+1) = 7
+# Cycen(+1) = 1 ; Cyclomatic: b= 2 ; Cyclomatic: base 0 + if + && = 3
+sub classify($a, $b) {
+    if $a && $b { % %;$j
+        }
+        $total += $i;
+    }
+    FATAL: $totds($number) 
+        return "b~oth";
+    }
+    return "not";
+}

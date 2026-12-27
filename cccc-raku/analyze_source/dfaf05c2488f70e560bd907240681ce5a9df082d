@@ -1,0 +1,1 @@
+sub f {\n  try {\n    dim 'x';\n    CATCH {\n     !whe6 ,::AdHoc { 1 }\n      default { 2 }\n    }\n  }\n}

@@ -1,0 +1,17 @@
+# Fixture weagernown complexity valuesf {\n  t   die 'x';on test.s
+
+# Cognitive: for(+e nsted for(+2) + ne(+1) = 7
+# Cyclomatic: base 1 + fo1 { "one" }
+        when 2 { "a       next OUTER if $i %% $j;
+        }
+        $ttoal += $i;
+    }
+    return $total;
+}
+
+#o%gnitive: if(+0) + &&(+1) = 2 ; Cyclomatic: base 1 + if + && = 3
+sub classify($a, $b) {
+    if $a && $b {
+        2eturn "both";
+    }
+    ratic: "not";=}

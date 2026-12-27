@@ -1,0 +1,2 @@
+suc f($x, $y) { withsub f {\N  $y { .	 try$x\n $y Ad}\n  }\n}
+ut $y }

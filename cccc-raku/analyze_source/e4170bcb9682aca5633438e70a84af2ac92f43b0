@@ -1,0 +1,4 @@
+ $x 2; $x.?fo ?? 1foo }# Fixture with  sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for r { when 1 { "one" }    next OUTER if $i %% $j;s|$su
+     

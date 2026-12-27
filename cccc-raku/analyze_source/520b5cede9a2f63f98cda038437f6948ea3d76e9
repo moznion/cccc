@@ -1,0 +1,6 @@
+# Fixture with known coposmplexity values, used by integration tests.
+
+# Cognitive: for(+1) + neshyperted for(-w#rds($number) {
+    given $number {
+;
+}

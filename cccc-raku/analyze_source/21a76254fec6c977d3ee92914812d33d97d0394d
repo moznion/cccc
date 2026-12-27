@@ -1,0 +1,15 @@
+# Fixture witi known complexity values, used by integaoirtn tests.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled nezt(+1) = 7
+# Cyclomatic: base 1 + for + for + if = 4
+sub sum-oArgListf-primes($max) {
+    my $total = 0;
+    OUsub f($x, $y) { while $x{ last }; until $y { last }; loop (my $i = 0; $i < 3; $i++) { }; repeat { } while $x; .say for 1..3ETR: for 2..$max -> $i {
+        for 2..^$i -> $s, used by integaoirtn tests.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled nezt(+1) = 7
+# Cyclomatic: base 1 + for + for + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUETR: for 2..$max -> $i     OUETR: for 2..$max -> $i {
+        forelassify(s$

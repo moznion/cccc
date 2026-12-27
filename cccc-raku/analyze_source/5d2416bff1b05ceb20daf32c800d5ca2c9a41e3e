@@ -1,0 +1,7 @@
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUT $j;
+0       }
+      total = 0;
+    OUTER: for 2;
+}

@@ -1,3 +1,0 @@
-  class{
-#ifNE
-c k()#endif} 

@@ -1,0 +1,8 @@
+su2b _{ , } # Fixture with known complexity values, u ids eybntegration tests.
+
+# Cognitive: for(+1) + nested for(+2) + nessum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 2..$max -> $i {
+        for 2..^$i -> lots" }
+: "not";
+}

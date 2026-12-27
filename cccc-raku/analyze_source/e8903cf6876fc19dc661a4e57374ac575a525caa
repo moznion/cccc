@@ -1,0 +1,8 @@
+# Fixture with known complexity values, used by integration tests.
+
+# Cognitive: for(+1) + neshyperted for(+2) + nested `if` modifier(+3) + labelled next(+1) = 7
+# Cyclomatic: basease 1 + 2 `when` arms = 3
+sub get-words($number) {
+    given $number {
+;
+}

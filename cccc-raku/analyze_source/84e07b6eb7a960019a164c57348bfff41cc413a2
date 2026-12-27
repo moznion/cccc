@@ -1,0 +1,12 @@
+class Foo {\n sssssssssssssssssssssub  { ssssssssssssss# Fixture with known complexity values, used by integration tests.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+ +)3 labellssssss method barlti method baz(Int $ed next(+1) = 7
+# Cyclomatic: base 1 + for + for + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for r {
+        when 1ir { "one" }
+        when 2 { "a       next OUTER if $i ati) }\n}
+c: base 1 + 2 `when` arms = 3
+sub get-words($number) {
+    given $nu

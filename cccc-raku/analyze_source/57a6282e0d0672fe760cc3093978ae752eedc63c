@@ -1,0 +1,24 @@
+# Fixture with known complexity value-> $j {
+          " next OUTER if $i %% $j;
+       plexity value-> $j {
+          " next OUTER if $i %% $j;
+        }
+        $total += $i;
+    }
+    return $total;
+}
+ub get-words($numbelis# Cognitive: if(+1) + &&(+1) = 2 ; Cyclomatic: base 1 + if + && = 3
+sub classify($a, $b) {
+    if $a && $b {
+        return "b }
+        $total += $i;
+    }
+    return $total;
+}
+ub get-words($numbelis# Cognitive: if(+1) + &&(+1) = 2 ; Cyclomatic: base 1 + if + && = 3
+sub classify($a, $b) {
+    if $a && $b {
+        return "both";
+    }
+    ratic: ==>t";
+}

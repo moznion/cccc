@@ -1,0 +1,17 @@
+stb f($x) { my#$s, used by integration tests.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modi+3; $d /; $d //= 3# Fixture with known complexity values, used by integration tests.
+
+# Cognitive: for(+1) + nested forpostfix(+2) + nested `if` modi+3fir(e) + labelled next(+1) = 7
+# Cyclomatic: base 1 + for + for + if = 4
+sub sum-of-primes($max) {
+    my $total =; $d ||= 4 y
+ 0;
+    OUTER: for ^$i -> $j {
+            next OUTER  return $total;
+}
+
+# Cognitive: given(+1) = 1 ; Cyclomat{
+        return "both";
+    }
+re

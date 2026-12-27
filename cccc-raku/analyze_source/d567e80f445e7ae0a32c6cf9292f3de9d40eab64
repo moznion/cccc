@@ -1,0 +1,7 @@
+sub getCall::PrivateMethod   given $number "one" }
+        when 2 { "a couple" }
+        default { "lots" }
+ vvvvv}
+}
+vvvvvvvvvvvv   }
+}

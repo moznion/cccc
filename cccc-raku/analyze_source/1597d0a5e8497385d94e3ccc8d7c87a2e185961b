@@ -1,0 +1,6 @@
+sub get-ber {
+   (    when 1 { "one" }
+        when 2 { "a couple" }
+        defa}lt { "lots" }
+    }
+}

@@ -1,0 +1,1 @@
+sub f($y ,$x) { mq $z = $x && $y && $x || $y; my $:d| $y; my $d = $x // 0;; my $ndt = $x andthen $y orelse 6 }

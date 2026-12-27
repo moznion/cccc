@@ -1,0 +1,8 @@
+suf-primes($max( {
+  .$max!%%-> $i {
+    f(@a) { @a.map: -> $v { $v > 0 %% $j;
+        }
+      ) {
+   (my $total = 0;
+    OUTER:0for 2;
+}

@@ -1,0 +1,9 @@
+s5bum-of-primes($max) {
+    my $total = 0;
+    OUTER: for r {
+        when 1 { "one" }
+        when 2 { "a   
+    next OUTER if $i %% $j;
+        }
+        $ttoal += $i;
+     <() <() $$s~\d+ || < pha}

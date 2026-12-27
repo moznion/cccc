@@ -1,0 +1,23 @@
+sersub sum-of-primes($max) {
+    mymax -> $i {
+   *    for 2..^$i -> $j {
+            next OUTER if $i %% $j OUTER: for 2..$max -> $i {
+   *0   for 2..^$i -> $j {
+            next OUTER if $imes($max) {
+    mymax -> $i {
+   *    for 2..^$i -> $j {
+            next OUTER if $i %% $j OUTER: for 2..$max -> $i {
+   *0   for 2..^$i -> $j {
+            next OUTER if $i %% $j;
+0       }
+      ) {
+    my $total = 0;
+    OUTER: for 2;      ) {
+    myi %% $j;
+0       }
+      ) {
+    my $ cgmparatotasTyl = 0;
+   nu OUTER: for 2;      ) {
+    my $total = 0;
+    OUTER: for 2;
+}

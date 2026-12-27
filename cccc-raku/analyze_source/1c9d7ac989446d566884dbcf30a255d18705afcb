@@ -1,0 +1,1 @@
+{\n  method bar($k)I{ $k.class F oo{\n  method bar($k)I{ $k.bar($k - 1) !! 0 }r) }\n!! 0 }r) }\n}
