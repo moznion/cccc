@@ -819,21 +819,22 @@ its language onto the same IR, with the per-language differences below.
   stacked `case` label is its own cyclomatic point) and `switch` expressions
   (an unguarded discard `_` or `var` pattern arm is the default),
   `for`/`foreach`/`while`/`do`-`while`, each `catch` clause (an exception
-  filter `when (…)` scores inside it), `goto` (one flat cognitive point — like
-  a labelled jump), and `&&`/`||`.
+  filter `when (…)` scores inside it), `goto` and `break`/`continue` with a
+  label (one flat cognitive point each), and `&&`/`||`.
 - `??` and `??=` fold as coalescing runs. Each null-conditional access
   (`?.`, `?[]`) adds one cyclomatic path without adding cognitive complexity.
 - The pattern combinators `and`/`or` (`c is 'a' or 'b'`, `> 0 and < 10`) use
   the same logical-sequence rules as `&&`/`||`, since they replace them in
   conditions; `not` patterns add nothing, like `!`.
 - Preprocessor conditionals (`#if`, chained via `#elif`/`#else`) score as
-  branches, like the C/C++ adapters. `#region` adds nothing.
+  branches, like the C/C++ adapters, and the code in every branch is measured.
+  When the branches do not parse one after another (e.g. two alternative
+  signatures sharing one body), only the first is measured. `#if` around
+  attributes and `#region` add nothing.
 - `base.M()` calls the overridden member, so it is not counted as recursion.
 - `.csx` `#r`/`#load` directives are skipped before parsing.
-- Known wart of preprocessor-unaware parsing: `#if` blocks that split a
-  declaration (e.g. different base-type lists in each branch, sharing one
-  body) or that wrap a `case` label or a property accessor can surface as a
-  parse warning; the rest of the file still parses and scores.
+- Known wart: `async` as an argument name (`F(async: true)`) surfaces as a
+  parse warning; the code around it still scores.
 
 ### Visual Basic .NET (`--lang vbnet`)
 - **Function-like units:** `Sub`s (`Sub New` is a `constructor`),

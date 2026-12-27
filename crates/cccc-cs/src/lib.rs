@@ -34,7 +34,8 @@
 //! - `if` statement → [`Node::Branch`] (`else if` chains as a nested `Branch`).
 //! - `#if`/`#elif`/`#else` → a [`Node::Branch`] chain, like the C/C++
 //!   adapters: a reader has to hold every compilation variant in mind.
-//!   `#region` and other directives are transparent.
+//!   The grammar only parses the first branch, so [`preproc`] exposes the
+//!   others to it. `#region` and other directives are transparent.
 //! - ternary `?:` → [`Node::Conditional`].
 //! - `switch` statement and `switch` expression → [`Node::Switch`]; the
 //!   `default:` section, and a switch-expression arm whose pattern is the
@@ -44,7 +45,7 @@
 //! - one [`Node::Catch`] per `catch` clause (an exception filter `when (…)`
 //!   scores inside it; `try` and `finally` bodies run at the surrounding level).
 //! - `goto` (to a label, `case`, or `default`) → [`Node::Jump`] with
-//!   `labeled: true`; C# `break` / `continue` never take a label.
+//!   `labeled: true`, and so is a `break` / `continue` that names a loop.
 //! - `&&` / `||` / `??` runs and `??=` → folded [`Node::Logical`]; the pattern
 //!   combinators `and` / `or` (`x is 'a' or 'b'`) fold the same way, since they
 //!   replace `&&` / `||` in conditions. `not` patterns are transparent, like
@@ -53,16 +54,19 @@
 //! - invocations → [`Node::Call`] for recursion detection (`base.M()` names the
 //!   overridden member, so it is never counted as recursion).
 //!
-//! `.csx` scripts may start with `#r` / `#load` directives, which the grammar
-//! does not know; they are blanked out (offsets and line numbers preserved)
+//! `.csx` scripts may start with `#r` / `#load` directives, which are not part
+//! of C# itself; they are blanked out (offsets and line numbers preserved)
 //! before parsing.
 
 use std::borrow::Cow;
 use std::path::Path;
 
+mod preproc;
+
 use cccc_core::guard;
 use cccc_core::ir::{LogicalOp, Node, SwitchCase};
 use cccc_core::report::FileReport;
+use preproc::Arms;
 use tree_sitter::Node as TsNode;
 
 /// File extensions analyzed by default (when `--ext` is not given).
@@ -92,7 +96,7 @@ pub fn to_ir(path: &Path, source: &str) -> (Vec<Node>, Vec<String>) {
     } else {
         Cow::Borrowed(source)
     };
-    let Some(tree) = parser.parse(source.as_ref(), None) else {
+    let Some((tree, source, arms)) = preproc::parse(&mut parser, source.into_owned()) else {
         return (Vec::new(), vec!["failed to parse C# source".to_string()]);
     };
 
@@ -100,7 +104,7 @@ pub fn to_ir(path: &Path, source: &str) -> (Vec<Node>, Vec<String>) {
     let mut errors = Vec::new();
     collect_errors(tree.root_node(), &mut errors);
 
-    let mut builder = Builder::new(src);
+    let mut builder = Builder::new(src, &arms);
     builder.visit(tree.root_node());
     (builder.finish(), errors)
 }
@@ -161,15 +165,18 @@ fn collect_errors(node: TsNode, out: &mut Vec<String>) {
 struct Builder<'a> {
     /// Source bytes, for extracting identifier text.
     src: &'a [u8],
+    /// Where the `#elif` / `#else` arms of the parsed source start.
+    arms: &'a Arms,
     /// Stack of node collectors. `stack.last_mut()` receives emitted nodes;
     /// structural nodes push a fresh collector for their body, then pop it.
     stack: Vec<Vec<Node>>,
 }
 
 impl<'a> Builder<'a> {
-    fn new(src: &'a [u8]) -> Self {
+    fn new(src: &'a [u8], arms: &'a Arms) -> Self {
         Self {
             src,
+            arms,
             stack: vec![Vec::new()], // module-level collector
         }
     }
@@ -200,9 +207,36 @@ impl<'a> Builder<'a> {
     /// comments). This is the "transparent" step shared by every arm that
     /// carries no score of its own.
     fn visit_named_children(&mut self, node: TsNode) {
-        let mut cursor = node.walk();
-        for child in node.named_children(&mut cursor) {
-            if !child.is_extra() {
+        self.visit_siblings(&named_children(node));
+    }
+
+    /// Visit consecutive siblings, folding each `#if` … `#endif` run among
+    /// them into one `Branch` chain. The grammar leaves the directives as
+    /// plain siblings of the code they enclose.
+    fn visit_siblings(&mut self, nodes: &[TsNode]) {
+        let mut i = 0;
+        while i < nodes.len() {
+            if let Some(len) = self.arms.chain_len(&nodes[i..])
+                && !wraps_only_attributes(&nodes[i..])
+            {
+                let endif = nodes[i + len];
+                let chain = self.lower_preproc(&nodes[i..i + len], endif.start_byte());
+                self.emit(chain);
+                i += len + 1;
+            } else if wraps_only_attributes(&nodes[i..]) {
+                i += 1; // the attributes themselves are visited as usual
+            } else {
+                self.visit(nodes[i]);
+                i += 1;
+            }
+        }
+    }
+
+    /// Visit the `#if`s directly under a node whose parts are lowered by
+    /// field, which would otherwise pass over them.
+    fn visit_directives(&mut self, node: TsNode) {
+        for child in named_children(node) {
+            if child.kind() == "preproc_if" {
                 self.visit(child);
             }
         }
@@ -291,8 +325,10 @@ impl<'a> Builder<'a> {
                 let branch = self.lower_if(node);
                 self.emit(branch);
             }
+            // An `#if` whose `#endif` is not a sibling (it splits a construct):
+            // the directive scores, its code runs at the surrounding level.
             "preproc_if" => {
-                let branch = self.lower_preproc(node);
+                let branch = self.lower_preproc(&[node], node.end_byte());
                 self.emit(branch);
             }
             "conditional_expression" => self.visit_ternary(node),
@@ -310,7 +346,9 @@ impl<'a> Builder<'a> {
                 self.emit(Node::Jump { labeled: true });
                 self.visit_named_children(node);
             }
-            "break_statement" | "continue_statement" => self.emit(Node::Jump { labeled: false }),
+            "break_statement" | "continue_statement" => self.emit(Node::Jump {
+                labeled: node.child_by_field_name("label").is_some(),
+            }),
 
             "binary_expression" | "and_pattern" | "or_pattern" => match logical_op_of(node) {
                 Some(op) => {
@@ -362,6 +400,7 @@ impl<'a> Builder<'a> {
     /// becomes a nested `Branch` and thus scores flat). Parts are addressed by
     /// field, not position, so interleaved comments cannot shift them.
     fn lower_if(&mut self, node: TsNode) -> Node {
+        self.visit_directives(node);
         let field = |name| node.child_by_field_name(name);
         let test = self.collect_opt(field("condition"));
         let then = self.collect_opt(field("consequence"));
@@ -379,32 +418,20 @@ impl<'a> Builder<'a> {
         }
     }
 
-    /// Build a `Branch` from `#if` / `#elif`: the directive's own body is the
-    /// `then`, and the `alternative` field chains — an `#elif` nests as another
-    /// `Branch` (scoring flat, like `else if`), an `#else` closes the chain as a
-    /// `Group`.
-    fn lower_preproc(&mut self, node: TsNode) -> Node {
-        let test = self.collect_opt(node.child_by_field_name("condition"));
-        let then = self.collect(|b| {
-            let mut cursor = node.walk();
-            if cursor.goto_first_child() {
-                loop {
-                    let child = cursor.node();
-                    let is_part = matches!(cursor.field_name(), Some("condition" | "alternative"));
-                    if child.is_named() && !child.is_extra() && !is_part {
-                        b.visit(child);
-                    }
-                    if !cursor.goto_next_sibling() {
-                        break;
-                    }
-                }
-            }
-        });
-        let alternate = node.child_by_field_name("alternative").map(|a| {
-            Box::new(match a.kind() {
-                "preproc_elif" => self.lower_preproc(a),
-                // preproc_else
-                _ => Node::Group(self.collect(|b| b.visit_named_children(a))),
+    /// Build a `Branch` from an `#if` / `#elif` directive (`nodes[0]`) and
+    /// the siblings up to its `#endif`, which starts at byte `end`. An `#elif`
+    /// nests as another `Branch` (scoring flat, like `else if`), an `#else`
+    /// closes the chain as a `Group`.
+    fn lower_preproc(&mut self, nodes: &[TsNode], end: usize) -> Node {
+        let test = self.collect_opt(nodes[0].child_by_field_name("condition"));
+        let next = self.arms.next_arm(nodes, end);
+        let (then, rest) = nodes.split_at(next.map_or(nodes.len(), |(at, _)| at));
+        let then = self.collect(|b| b.visit_siblings(&then[1..]));
+        let alternate = next.map(|(_, is_else)| {
+            Box::new(if is_else {
+                Node::Group(self.collect(|b| b.visit_siblings(rest)))
+            } else {
+                self.lower_preproc(rest, end)
             })
         });
         Node::Branch {
@@ -416,6 +443,7 @@ impl<'a> Builder<'a> {
 
     /// A ternary `cond ? a : b` becomes a `Conditional`.
     fn visit_ternary(&mut self, node: TsNode) {
+        self.visit_directives(node);
         let field = |name| node.child_by_field_name(name);
         let test = self.collect_opt(field("condition"));
         let then = self.collect_opt(field("consequence"));
@@ -473,6 +501,7 @@ impl<'a> Builder<'a> {
     /// `??`, or the `and` / `or` pattern combinators). A different operator
     /// nested inside starts a fresh `Logical`.
     fn lower_logical(&mut self, node: TsNode, op: LogicalOp) -> Node {
+        self.visit_directives(node);
         let mut operands = Vec::new();
         for side in operand_children(node) {
             self.collect_logical_side(side, op, &mut operands);
@@ -486,6 +515,7 @@ impl<'a> Builder<'a> {
         let side = unwrap_parens(side);
         match logical_op_of(side) {
             Some(side_op) if side_op == op => {
+                self.visit_directives(side);
                 for k in operand_children(side) {
                     self.collect_logical_side(k, op, operands);
                 }
@@ -561,6 +591,34 @@ fn named_children(node: TsNode) -> Vec<TsNode> {
     node.named_children(&mut cursor)
         .filter(|c| !c.is_extra())
         .collect()
+}
+
+/// True if `nodes` starts with an `#if` … `#endif` around nothing but attribute
+/// lists. It selects metadata, not code, so it adds nothing to the declaration.
+/// The first attribute list belongs to the declaration, so an `#if` above it
+/// precedes the declaration while its `#endif` is a child of it.
+fn wraps_only_attributes(nodes: &[TsNode]) -> bool {
+    let [directive, next, ..] = nodes else {
+        return false;
+    };
+    if directive.kind() != "preproc_if" {
+        return false;
+    }
+    let inner;
+    let run = if next.kind() == "attribute_list" {
+        &nodes[1..]
+    } else {
+        inner = named_children(*next);
+        &inner[..]
+    };
+    let attributes = run
+        .iter()
+        .take_while(|n| n.kind() == "attribute_list")
+        .count();
+    attributes > 0
+        && run
+            .get(attributes)
+            .is_some_and(|n| n.kind() == "preproc_endif")
 }
 
 /// The unit kind of an `accessor_declaration`, from its `get` / `set` / `init` /
@@ -955,11 +1013,81 @@ mod tests {
     }
 
     #[test]
-    fn preprocessor_around_case_labels_or_accessors_is_a_known_wart() {
-        // Every tree-sitter C# grammar (official included) only accepts `#if`
-        // where a statement or member may stand, so one wrapping a `case`
-        // label or an accessor surfaces as a parse warning. The rest of the
-        // file still lowers: both members remain units.
+    fn every_preprocessor_branch_is_measured() {
+        let src = r#"
+            class C {
+            #if A
+                void F() { }
+            #elif B
+                void G() { if (x) { } }
+            #else
+            #if D
+                void H() { }
+            #else
+                void I() { while (x) { } }
+            #endif
+            #endif
+            }
+        "#;
+        assert_eq!(units(src), ["F:method", "G:method", "H:method", "I:method"]);
+        assert_eq!(scores(src, "G"), (1, 2));
+        assert_eq!(scores(src, "I"), (1, 2));
+        let report = analyze(src);
+        assert_eq!(function(&report, "I").line, 11); // offsets are preserved
+    }
+
+    #[test]
+    fn preprocessor_branches_that_split_a_statement_keep_only_the_first() {
+        // Parsed one after the other, the two `if (…) {` would not balance.
+        // That chain stays opaque without hiding the well-formed one below.
+        let src = r#"
+            class C {
+                void F() {
+            #if NET
+                    if (a) {
+            #else
+                    if (b && c) {
+            #endif
+                        G();
+                    }
+                }
+                void H() {
+            #if NET
+                    G();
+            #else
+                    if (d) { }
+            #endif
+                }
+            }
+        "#;
+        // the `#if` directive +1, `if (a)` +1
+        assert_eq!(scores(src, "F"), (2, 3));
+        // #if +1, #else +1, the nested `if` +2
+        assert_eq!(scores(src, "H"), (4, 3));
+    }
+
+    #[test]
+    fn preprocessor_around_attributes_adds_nothing() {
+        let src = r#"
+            class C {
+                [Fact]
+            #if NET
+                [Obsolete]
+            #endif
+                void F() { }
+            #if NET
+                [Obsolete]
+            #endif
+                void G() { }
+            }
+        "#;
+        assert_eq!(scores(src, "F"), (0, 1));
+        assert_eq!(scores(src, "G"), (0, 1));
+        assert_eq!(analyze(src).cognitive, 0);
+    }
+
+    #[test]
+    fn preprocessor_around_case_labels_or_accessors_parses() {
         let src = r#"
             class C {
                 int F(int x) {
@@ -979,16 +1107,15 @@ mod tests {
                 }
             }
         "#;
-        assert!(!parse_errors(src).is_empty());
-        let names = units(src);
-        assert!(names.contains(&"F:method".to_string()), "{names:?}");
-        assert!(names.contains(&"P:getter".to_string()), "{names:?}");
+        // switch +1, #if +1; base 1 + two cases + #if
+        assert_eq!(scores(src, "F"), (2, 4));
+        assert_eq!(units(src), ["F:method", "P:getter", "P:setter"]);
     }
 
     #[test]
-    fn conditional_signature_with_shared_body_is_a_known_wart() {
-        // The grammar cannot parse `#if` between two alternative signatures
-        // that share one body, so it surfaces as a parse warning.
+    fn conditional_signature_with_shared_body_is_one_method() {
+        // Only the first signature is parsed; the `#if` precedes the method, so
+        // it scores at the module level and the body's `if` in the method.
         let src = r#"
             class C {
             #if NET
@@ -1002,7 +1129,7 @@ mod tests {
                 }
             }
         "#;
-        assert!(!parse_errors(src).is_empty());
+        assert_eq!(scores(src, "Pick"), (1, 2));
         assert_eq!(units(src), ["Pick:method"]);
     }
 
@@ -1145,16 +1272,13 @@ mod tests {
         let report = analyze_source(script, src);
         let f = function(&report, "F");
         assert_eq!((f.cognitive, f.line), (1, 6));
-        // The same directives are not C#: a `.cs` file reports them.
-        assert!(!parse_errors(src).is_empty());
     }
 
     #[test]
     fn hash_r_after_code_is_left_alone() {
-        // Directives are only legal before the first token; later `#r` is kept
-        // (and reported) rather than silently hidden.
+        // Directives are only legal before the first token.
         let src = "int x = 1;\n#r \"late.dll\"\n";
-        assert!(!to_ir(Path::new("T.csx"), src).1.is_empty());
+        assert_eq!(blank_script_directives(src).as_ref(), src);
         assert_eq!(blank_script_directives("int x;\n").as_ref(), "int x;\n");
     }
 
@@ -1169,6 +1293,7 @@ mod tests {
                     raw { text }
                     """;
                 public void M(Span<byte> s, Node? n) {
+                    Unsafe.Add(ref s[0], 1) = 2;
                     n?.Value = 3;
                     if (Xs is [1, .., var last]) { log.Log($"{last}"); }
                 }
@@ -1184,19 +1309,46 @@ mod tests {
     }
 
     #[test]
-    fn method_call_assignment_target_is_a_known_wart() {
-        // The grammar rejects a method call as an assignment target
-        // (`Unsafe.Add(ref r, 1) = v`, legal for a `ref` return); the
-        // statement becomes a parse warning, but the method is still a unit.
+    fn async_is_an_ordinary_identifier_outside_a_modifier() {
         let src = r#"
             class C {
-                void M(Span<byte> s) {
-                    Unsafe.Add(ref s[0], 1) = 2;
+                async Task M(bool async) {
+                    X = async;
+                    if (async && Ready) { await F(async); }
+                    var n = !async ? 1 : 2;
                 }
             }
         "#;
+        // if +1, `&&` +1, ternary +1
+        assert_eq!(scores(src, "M"), (3, 4));
+    }
+
+    #[test]
+    fn async_as_an_argument_name_is_a_known_wart() {
+        // `F(async: true)` is a parse warning, but the code around it scores.
+        let src = r#"
+            class C {
+                void M() { if (x) { F(async: true); } }
+                void N() { if (x) { } }
+            }
+        "#;
         assert!(!parse_errors(src).is_empty());
-        assert_eq!(units(src), ["M:method"]);
+        assert_eq!(units(src), ["M:method", "N:method"]);
+        let report = analyze(src);
+        assert_eq!(function(&report, "M").cognitive, 1);
+        assert_eq!(function(&report, "N").cognitive, 1);
+    }
+
+    #[test]
+    fn labeled_break_and_continue_are_jumps() {
+        let src = r#"
+            class C {
+                void F() {
+                    outer: while (a) { break outer; continue outer; }
+                }
+            }
+        "#;
+        assert_eq!(scores(src, "F").0, 3); // loop +1, two labeled jumps
     }
 
     #[test]
