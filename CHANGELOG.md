@@ -1,5 +1,38 @@
 # Changelog
 
+## [v1.11.0](https://github.com/moznion/cccc/compare/v1.10.3...v1.11.0) - 2026-12-27
+
+### New Language Support: Raku
+
+- feat: Raku support via mutsu-syntax by @kfly8 in https://github.com/moznion/cccc/pull/266
+- fix(raku): score the `when` arms of any block as one switch by @moznion in https://github.com/moznion/cccc/pull/280
+- fix(raku): score code in `token`, `rule` and `regex` declarations by @moznion in https://github.com/moznion/cccc/pull/281
+- docs(raku): describe how `use lib` affects the result by @moznion in https://github.com/moznion/cccc/pull/282
+
+### Behavioral (Score) Changes
+
+- build(cs): switch the C# grammar back to the official tree-sitter-c-sharp 0.25 by @moznion in https://github.com/moznion/cccc/pull/249
+  - This change switches the C# analyzer library, which may affect the resulting scores.
+
+### Maintenance
+
+- build(deps): bump taiki-e/install-action from 2.90.14 to 2.91.0 by @dependabot[bot] in https://github.com/moznion/cccc/pull/260
+- build(deps): bump the oxc group with 6 updates by @dependabot[bot] in https://github.com/moznion/cccc/pull/261
+- build(deps): bump ts-parser-perl from 2.1.2 to 2.1.3 by @dependabot[bot] in https://github.com/moznion/cccc/pull/262
+- build(deps): bump ignore from 0.4.33 to 0.4.35 by @dependabot[bot] in https://github.com/moznion/cccc/pull/263
+- build(deps): bump clap from 4.6.7 to 4.6.10 by @dependabot[bot] in https://github.com/moznion/cccc/pull/264
+- build(deps): bump taiki-e/install-action from 2.91.0 to 2.91.4 by @dependabot[bot] in https://github.com/moznion/cccc/pull/269
+- build(deps): bump ruby-prism from 2.1.0 to 2.3.0 by @dependabot[bot] in https://github.com/moznion/cccc/pull/274
+- build(deps): bump Songmu/tagpr from 1.22.0 to 1.22.1 by @dependabot[bot] in https://github.com/moznion/cccc/pull/271
+- build(deps): bump taiki-e/upload-rust-binary-action from a579b5a30da00a08463241be009664333f1150df to 65ac4638d8fc11a4a41e95fa01280518c70ceb78 by @dependabot[bot] in https://github.com/moznion/cccc/pull/272
+- build(deps): bump the oxc group with 6 updates by @dependabot[bot] in https://github.com/moznion/cccc/pull/273
+- build(deps): bump tree-sitter-scala from 0.26.14 to 0.26.15 by @dependabot[bot] in https://github.com/moznion/cccc/pull/277
+- build(deps): bump Swatinem/rust-cache from eedcf2fb1c22f010a0eb66b92f378c110977f266 to 770a4141d216c808f6a0edd5ce7e70f2a7731e2f by @dependabot[bot] in https://github.com/moznion/cccc/pull/270
+- build(deps): bump serde from 1.0.229 to 1.0.230 by @dependabot[bot] in https://github.com/moznion/cccc/pull/275
+- build: raise the minimum Rust version to 1.101 by @moznion in https://github.com/moznion/cccc/pull/279
+- test(es): skip fuzz inputs with many `async` until oxc fixes its hang by @moznion in https://github.com/moznion/cccc/pull/284
+- fix(sh): avoid an out-of-bounds read in the Bats scanner by @moznion in https://github.com/moznion/cccc/pull/283
+
 ## [v1.10.3](https://github.com/moznion/cccc/compare/v1.10.2...v1.10.3) - 2026-12-10
 
 - build(deps): bump taiki-e/install-action from 2.90.11 to 2.90.14 by @dependabot[bot] in https://github.com/moznion/cccc/pull/251
