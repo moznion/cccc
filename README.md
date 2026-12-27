@@ -828,13 +828,13 @@ its language onto the same IR, with the per-language differences below.
   conditions; `not` patterns add nothing, like `!`.
 - Preprocessor conditionals (`#if`, chained via `#elif`/`#else`) score as
   branches, like the C/C++ adapters, and the code in every branch is measured.
-  When the branches do not parse one after another (e.g. two alternative
-  signatures sharing one body), only the first is measured. `#if` around
-  attributes and `#region` add nothing.
+  A branch the parser cannot expose is reported as a parse warning. `#if`
+  around attributes and `#region` add nothing.
 - `base.M()` calls the overridden member, so it is not counted as recursion.
 - `.csx` `#r`/`#load` directives are skipped before parsing.
-- Known wart: `async` as an argument name (`F(async: true)`) surfaces as a
-  parse warning; the code around it still scores.
+- Known wart: when `#if` branches split a statement (`#if A` / `if (a) {` /
+  `#else` / `if (b) {` / `#endif`), a construct that does not end inside its
+  branch scores only for the first branch.
 
 ### Visual Basic .NET (`--lang vbnet`)
 - **Function-like units:** `Sub`s (`Sub New` is a `constructor`),
