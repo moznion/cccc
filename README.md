@@ -59,10 +59,9 @@
   - **Scala** (`--lang scala`), via the official
     [tree-sitter-scala](https://github.com/tree-sitter/tree-sitter-scala)
     grammar. Analyzes `.scala`, `.sc`.
-  - **C#** (`--lang csharp`), via the
-    [WillBooster/tree-sitter-c-sharp](https://github.com/WillBooster/tree-sitter-c-sharp)
-    grammar (a fork of the official tree-sitter-c-sharp). Analyzes `.cs`,
-    `.csx`.
+  - **C#** (`--lang csharp`), via the official
+    [tree-sitter-c-sharp](https://github.com/tree-sitter/tree-sitter-c-sharp)
+    grammar. Analyzes `.cs`, `.csx`.
   - **Visual Basic .NET** (`--lang vbnet`), via a purpose-built pure-Rust
     parser (no usable VB.NET grammar exists). Analyzes `.vb`.
   - **Shell** (`--lang shell`, aliases `sh`/`bash`/`bats`) — Bash, POSIX sh,
@@ -109,7 +108,7 @@ library and extended to other languages:
 | [`cccc-java`](crates/cccc-java) | Java adapter **library**: lowers the [tree-sitter-java-orchard](https://codeberg.org/grammar-orchard/tree-sitter-java-orchard) CST into `cccc-core`'s IR. Depends only on `cccc-core` + tree-sitter + the Java grammar — **no CLI dependencies**. Like `cccc-kt`/`cccc-py`, the grammar's C source is compiled by `cc`, so building needs a C compiler (no libclang). |
 | [`cccc-dart`](crates/cccc-dart) | Dart adapter **library**: lowers the [nielsenko/tree-sitter-dart](https://github.com/nielsenko/tree-sitter-dart) CST into `cccc-core`'s IR. Depends only on `cccc-core` + tree-sitter + the Dart grammar — **no CLI dependencies**. The grammar's C source is compiled by `cc`, so building needs a C compiler (no libclang). |
 | [`cccc-scala`](crates/cccc-scala) | Scala adapter **library**: lowers the official [tree-sitter-scala](https://github.com/tree-sitter/tree-sitter-scala) CST into `cccc-core`'s IR. Depends only on `cccc-core` + tree-sitter + the Scala grammar — **no CLI dependencies**. Like `cccc-kt`/`cccc-py`, the grammar's C source is compiled by `cc`, so building needs a C compiler (no libclang). |
-| [`cccc-cs`](crates/cccc-cs) | C# adapter **library**: lowers the [WillBooster/tree-sitter-c-sharp](https://github.com/WillBooster/tree-sitter-c-sharp) CST into `cccc-core`'s IR. Depends only on `cccc-core` + tree-sitter + the C# grammar — **no CLI dependencies**. Like `cccc-kt`/`cccc-py`, the grammar's C source is compiled by `cc`, so building needs a C compiler (no libclang). |
+| [`cccc-cs`](crates/cccc-cs) | C# adapter **library**: lowers the official [tree-sitter-c-sharp](https://github.com/tree-sitter/tree-sitter-c-sharp) CST into `cccc-core`'s IR. Depends only on `cccc-core` + tree-sitter + the C# grammar — **no CLI dependencies**. Like `cccc-kt`/`cccc-py`, the grammar's C source is compiled by `cc`, so building needs a C compiler (no libclang). |
 | [`cccc-vb`](crates/cccc-vb) | Visual Basic .NET adapter **library**: lowers source into `cccc-core`'s IR with its own pure-Rust lexer and recursive-descent parser (the available tree-sitter VB grammars fail on most real-world files). Depends only on `cccc-core` — **no CLI dependencies or C toolchain**. |
 | [`cccc-sh`](crates/cccc-sh) | Shell (Bash / POSIX sh / Bats) adapter **library**: lowers the [nertzy/tree-sitter-bats](https://github.com/nertzy/tree-sitter-bats) CST (a superset of the official tree-sitter-bash grammar) into `cccc-core`'s IR. Depends only on `cccc-core` + tree-sitter + the grammar — **no CLI dependencies**. Like `cccc-kt`/`cccc-py`, the grammar's C source is compiled by `cc`, so building needs a C compiler (no libclang). |
 | [`cccc-raku`](crates/cccc-raku) | Raku adapter **library** (experimental): lowers the RakuAST tree built by [mutsu-syntax](https://github.com/tokuhirom/mutsu/tree/main/crates/mutsu-syntax) (pure Rust) into `cccc-core`'s IR. Depends only on `cccc-core` + mutsu-syntax — **no CLI dependencies or C toolchain**. Experimental, so this crate is not published to crates.io; `cccc-cli` includes it only via its opt-in `raku` feature. |
@@ -837,21 +836,22 @@ its language onto the same IR, with the per-language differences below.
   stacked `case` label is its own cyclomatic point) and `switch` expressions
   (an unguarded discard `_` or `var` pattern arm is the default),
   `for`/`foreach`/`while`/`do`-`while`, each `catch` clause (an exception
-  filter `when (…)` scores inside it), `goto` (one flat cognitive point — like
-  a labelled jump), and `&&`/`||`.
+  filter `when (…)` scores inside it), `goto` and `break`/`continue` with a
+  label (one flat cognitive point each), and `&&`/`||`.
 - `??` and `??=` fold as coalescing runs. Each null-conditional access
   (`?.`, `?[]`) adds one cyclomatic path without adding cognitive complexity.
 - The pattern combinators `and`/`or` (`c is 'a' or 'b'`, `> 0 and < 10`) use
   the same logical-sequence rules as `&&`/`||`, since they replace them in
   conditions; `not` patterns add nothing, like `!`.
 - Preprocessor conditionals (`#if`, chained via `#elif`/`#else`) score as
-  branches, like the C/C++ adapters. `#region` adds nothing.
+  branches, like the C/C++ adapters, and the code in every branch is measured.
+  A branch the parser cannot expose is reported as a parse warning. `#if`
+  around attributes and `#region` add nothing.
 - `base.M()` calls the overridden member, so it is not counted as recursion.
 - `.csx` `#r`/`#load` directives are skipped before parsing.
-- Known wart of preprocessor-unaware parsing: `#if` blocks that split a
-  declaration (e.g. different base-type lists in each branch, sharing one
-  body) or that wrap a `case` label or a property accessor can surface as a
-  parse warning; the rest of the file still parses and scores.
+- Known wart: when `#if` branches split a statement (`#if A` / `if (a) {` /
+  `#else` / `if (b) {` / `#endif`), a construct that does not end inside its
+  branch scores only for the first branch.
 
 ### Visual Basic .NET (`--lang vbnet`)
 - **Function-like units:** `Sub`s (`Sub New` is a `constructor`),
