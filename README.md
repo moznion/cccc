@@ -919,10 +919,16 @@ its language onto the same IR, with the per-language differences below.
 
 ### Raku (`--lang raku`)
 - **Experimental**, behind the opt-in `raku` feature. Files are parsed by
-  mutsu-syntax without running code, so syntax a `use`d module adds is a
-  parse error. Parse errors are reported, and code around one may be scored
-  partially; a construct mutsu-syntax cannot build a RakuAST for is reported
-  and leaves the whole file unscored.
+  mutsu-syntax without running code, so syntax a `use`d module adds is
+  usually a parse error. Parse errors are reported, and code around one may be
+  scored partially; a construct mutsu-syntax cannot build a RakuAST for is
+  reported and leaves the whole file unscored.
+- **`use lib`:** when a file has a `use lib` with a literal path,
+  mutsu-syntax reads the modules it `use`s from that directory, without
+  running them, to learn the names and operators they export. A relative path
+  is taken from the current directory, not from the file, so the result can
+  depend on where `cccc` runs. The cache does not track these modules: after
+  changing one, or when running from another directory, pass `--no-cache`.
 - **Function-like units:** `sub`, `method`, `submethod`, each `multi`
   candidate, and a block or pointy block used as a value (`.map: -> $x { … }`,
   `my &f = { … }`, a returned block, a `whenever` body) as `<block>`. A
