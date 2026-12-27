@@ -934,9 +934,10 @@ its language onto the same IR, with the per-language differences below.
 - **Maps to the shared nodes:** `if`/`elsif`/`else`, `unless`,
   `with`/`orwith`/`without` (chains flat), statement modifiers, `?? !!`,
   loops, `given`/`when`/`default` (a switch; a `given` without `when` adds
-  nothing), one handler per `when`/`default` in `CATCH`/`CONTROL`, labelled
-  `next`/`last`/`redo`, and `&&`/`and`/`andthen`, `||`/`or`,
-  `//`/`orelse`/`notandthen`.
+  nothing, and the `when`s directly in any other block, such as a `for` or
+  `sub` body, are one switch too), one handler per `when`/`default` in
+  `CATCH`/`CONTROL`, labelled `next`/`last`/`redo`, and
+  `&&`/`and`/`andthen`, `||`/`or`, `//`/`orelse`/`notandthen`.
 - `.?method` (also `».?method`) adds one cyclomatic path.
 - **Recursion:** a call to the enclosing routine's name, of the same kind (a
   sub call in a sub, a method call in a method), including `samewith`,
