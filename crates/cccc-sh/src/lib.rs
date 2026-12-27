@@ -58,6 +58,8 @@
 //! [Bats]: https://github.com/bats-core/bats-core
 //! [tree-sitter]: https://tree-sitter.github.io/
 
+mod brace_guard;
+
 use std::path::Path;
 
 use cccc_core::guard;
@@ -88,7 +90,9 @@ pub fn to_ir(_path: &Path, source: &str) -> (Vec<Node>, Vec<String>) {
     {
         return (Vec::new(), vec!["failed to load shell grammar".to_string()]);
     }
-    let Some(tree) = parser.parse(source, None) else {
+    // Offsets are preserved, so node text is still read from `source`.
+    let parsed = brace_guard::mask_unsafe_chars(source);
+    let Some(tree) = parser.parse(parsed.as_ref(), None) else {
         return (Vec::new(), vec!["failed to parse shell source".to_string()]);
     };
 

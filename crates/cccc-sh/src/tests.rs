@@ -339,3 +339,13 @@ fn parse_error_is_reported() {
     let r = analyze("f() {\n  if a; then\n}\n");
     assert!(!r.parse_errors.is_empty());
 }
+
+#[test]
+fn non_latin1_after_brace_is_analyzed() {
+    // Fuzzer-found input: `isdigit` in the grammar's scanner read out of
+    // bounds on glibc (see `brace_guard`).
+    analyze("d{\u{1c78c}e 1 in1)");
+
+    let r = analyze("f() {\n  echo {日本 \"{1..語}\" && g\n}\n");
+    assert_eq!(find(&r.functions, "f").unwrap().cognitive, 1);
+}
