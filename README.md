@@ -927,9 +927,11 @@ its language onto the same IR, with the per-language differences below.
   candidate, and a block or pointy block used as a value (`.map: -> $x { … }`,
   `my &f = { … }`, a returned block, a `whenever` body) as `<block>`. A
   block that is a statement's body (`if`, `for`, a bare block, `try`), string
-  interpolation, and code in a regex literal score in place. Routines whose
-  whole body is a stub (`{ * }` without `returns Whatever`, `{ ... }`,
-  `{ !!! }`, `{ ??? }`) and `token`/`rule`/`regex` declarations are not
+  interpolation, and code in a regex literal score in place. A
+  `token`/`rule`/`regex` declaration is a unit when it holds Raku code
+  (`{ … }`, `<?{ … }>`, `:my $x = $a // $b;`); the pattern itself adds
+  nothing, nor does an empty `{}`. Routines whose whole body is a stub
+  (`{ * }` without `returns Whatever`, `{ ... }`, `{ !!! }`, `{ ??? }`) are not
   reported.
 - **Maps to the shared nodes:** `if`/`elsif`/`else`, `unless`,
   `with`/`orwith`/`without` (chains flat), statement modifiers, `?? !!`,
