@@ -82,7 +82,9 @@ jobs:
       # cccc-rb builds Ruby's Prism from vendored C via bindgen, which needs libclang.
       - name: Install libclang (for the ruby-prism / bindgen build)
         run: sudo apt-get update && sudo apt-get install -y libclang-dev
-      - name: Test cccc-cli without Kotlin
+      - name: Test cccc-cli without Kotlin (the crates.io feature set)
+        run: cargo test -p cccc-cli --no-default-features --features raku
+      - name: Test cccc-cli without Kotlin and Raku
         run: cargo test -p cccc-cli --no-default-features
       - name: Dry-run the crates.io publish
         run: .github/scripts/publish-crates.sh --dry-run

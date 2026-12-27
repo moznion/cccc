@@ -6,7 +6,7 @@ rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 homepage.workspace = true
-description = "The unified cccc binary: one CLI that measures cognitive/cyclomatic complexity across every bundled language (ECMAScript/TypeScript, Rust, Go, PHP, Ruby, Kotlin, Python, Perl, Zig, C, C++, Swift, Java, Dart, Scala, C#, Visual Basic .NET, Shell)"
+description = "The unified cccc binary: one CLI that measures cognitive/cyclomatic complexity across every bundled language (ECMAScript/TypeScript, Rust, Go, PHP, Ruby, Kotlin, Python, Perl, Zig, C, C++, Swift, Java, Dart, Scala, C#, Visual Basic .NET, Shell, Raku)"
 
 [[bin]]
 name = "cccc"
@@ -15,18 +15,18 @@ path = "src/main.rs"
 [features]
 # Kotlin support. On by default, but the crates.io release is published without
 # it: cccc-kt depends on a git-only grammar, so .github/scripts/publish-crates.sh
-# drops every line marked `crates.io: strip` before `cargo publish`. Kotlin is
-# available in the GitHub Releases binaries and in builds from this repository.
-default = ["kotlin"] # crates.io: strip
+# takes `"kotlin"` out of `default` and drops every line marked
+# `crates.io: strip` before `cargo publish`. Kotlin is available in the GitHub
+# Releases binaries and in builds from this repository.
+default = ["kotlin", "raku"]
 kotlin = ["dep:cccc-kt"] # crates.io: strip
-# Raku support (experimental, opt-in): cccc-raku is not published, so it is never
-# part of the crates.io release.
-raku = ["dep:cccc-raku"] # crates.io: strip
+# Raku support (experimental). On by default, in the crates.io release too.
+raku = ["dep:cccc-raku"]
 
 [lints.rust]
-# Keep `cfg(feature = "kotlin")` and `cfg(feature = "raku")` known after the
-# features are stripped for crates.io.
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(feature, values("kotlin", "raku"))'] }
+# Keep `cfg(feature = "kotlin")` known after the feature is stripped for
+# crates.io.
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(feature, values("kotlin"))'] }
 
 [dependencies]
 cccc-core = { workspace = true }
@@ -51,7 +51,7 @@ cccc-scala = { workspace = true }
 cccc-cs = { workspace = true }
 cccc-vb = { workspace = true }
 cccc-sh = { workspace = true }
-cccc-raku = { workspace = true, optional = true } # crates.io: strip
+cccc-raku = { workspace = true, optional = true }
 clap = { version = "4", features = ["derive"] }
 globset = "0.4"
 ignore = "0.4"

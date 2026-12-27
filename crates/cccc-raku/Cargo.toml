@@ -7,9 +7,6 @@ license.workspace = true
 repository.workspace = true
 homepage.workspace = true
 description = "Raku adapter that lowers source into the cccc-core complexity IR"
-# Experimental, so not published. cccc-cli pulls it in only via its opt-in `raku`
-# feature.
-publish = false
 
 [dependencies]
 cccc-core = { workspace = true }
