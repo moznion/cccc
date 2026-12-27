@@ -2,8 +2,7 @@
 name = "cccc-raku"
 version.workspace = true
 edition.workspace = true
-# mutsu-syntax needs a newer Rust than the workspace minimum.
-rust-version = "1.100.0"
+rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 homepage.workspace = true
