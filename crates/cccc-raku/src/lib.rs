@@ -857,37 +857,14 @@ impl Builder {
         let topic = self.collect_node(field_node(node, "source"));
         self.emit(Node::Group(topic));
         if let Some(body) = field_node(node, "body") {
-            self.given_body(body);
+            self.visit_body(body);
         }
     }
 
-    fn given_body(&mut self, body: &RakuAstNode) {
-        if let Some(signature) = field_node(body, "signature") {
-            self.visit(signature);
-        }
-        let stmts = statements(body);
-        self.in_block(|b| {
-            // Only a `when` makes a switch; a lone `default` always runs.
-            if !stmts.iter().any(|s| is_when(s)) {
-                for stmt in stmts {
-                    b.visit(stmt);
-                }
-                return;
-            }
-            let mut cases = Vec::new();
-            for stmt in stmts {
-                cases.push(SwitchCase {
-                    is_default: !is_when(stmt),
-                    body: b.collect(|b| b.visit_arm(stmt)),
-                });
-            }
-            b.emit(Node::Switch { cases });
-        });
-    }
-
-    /// `when` works in any block that has a topic (a `for` or routine body, a
-    /// `.map` block), so the arms of one block are one switch, as in a `given`.
-    /// Its other statements are not arms and score at the block's own level.
+    /// `when` works in any block that has a topic (a `given`, `for` or routine
+    /// body, a `.map` block), so the arms of one block are one switch. A lone
+    /// `default` always runs, so it makes none. The block's other statements are
+    /// not arms and score at the block's own level.
     fn when_block(&mut self, list: &RakuAstNode) {
         let mut cases = Vec::new();
         let mut rest = Vec::new();
@@ -964,26 +941,20 @@ impl Builder {
         let runs_pointy = modifiers
             .iter()
             .any(|(kind, _)| is_branch_modifier(kind) || *kind == "For");
-        // `({ 1 })` is a value, not the statement's body.
+        // `({ 1 })` is a value, not the statement's body; `({ 1 } given $x)`
+        // runs.
+        let given = modifiers.iter().any(|(kind, _)| *kind == "Given");
         let in_parens = matches!(parent, Parent::Node(n) if class(n) == "SemiList");
         let context = if runs_pointy {
             Parent::Body
-        } else if in_parens {
+        } else if in_parens && !given {
             Parent::None
         } else {
             Parent::Node(node)
         };
-        let given = modifiers.iter().any(|(kind, _)| *kind == "Given");
         let expression = self.collect(|b| {
             for item in &rest {
-                if given
-                    && let Some(block) = item.node_of()
-                    && class(block) == "Block"
-                {
-                    b.given_body(block);
-                } else {
-                    b.visit_item(item, context);
-                }
+                b.visit_item(item, context);
             }
         });
         // Modifiers apply innermost-first: `EXPR if COND for LIST`.
@@ -1414,9 +1385,19 @@ sub get-words($number) {
     }
 
     #[test]
-    fn given_nests_direct_statements() {
+    fn given_scores_other_statements_at_its_own_level() {
         let src = r#"sub f($x) { given $x { if $_ < 0 { say "n" }; when 1 { say "one" }; default { say "o" } } }"#;
-        assert_eq!(scores(src, "f"), (3, 3));
+        assert_eq!(scores(src, "f"), (2, 3));
+        // The same with a `given` modifier, also in parentheses.
+        let block = r#"{ if $_ < 0 { say "n" }; when 1 { say "one" } }"#;
+        assert_eq!(
+            scores(&format!("sub f($x) {{ {block} given $x }}"), "f"),
+            (2, 3)
+        );
+        assert_eq!(
+            scores(&format!("sub f($x) {{ my $y = ({block} given $x) }}"), "f"),
+            (2, 3)
+        );
     }
 
     #[test]
