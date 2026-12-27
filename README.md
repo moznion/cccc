@@ -930,8 +930,9 @@ its language onto the same IR, with the per-language differences below.
   interpolation, and code in a regex literal score in place. A
   `token`/`rule`/`regex` declaration is a unit when it holds Raku code
   (`{ … }`, `<?{ … }>`, `:my $x = $a // $b;`); the pattern itself adds
-  nothing. Routines whose whole body is a stub (`{ * }` without
-  `returns Whatever`, `{ ... }`, `{ !!! }`, `{ ??? }`) are not reported.
+  nothing, nor does an empty `{}`. Routines whose whole body is a stub
+  (`{ * }` without `returns Whatever`, `{ ... }`, `{ !!! }`, `{ ??? }`) are not
+  reported.
 - **Maps to the shared nodes:** `if`/`elsif`/`else`, `unless`,
   `with`/`orwith`/`without` (chains flat), statement modifiers, `?? !!`,
   loops, `given`/`when`/`default` (a switch; a `given` without `when` adds

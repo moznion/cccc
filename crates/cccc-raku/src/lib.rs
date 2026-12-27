@@ -804,7 +804,10 @@ impl Builder {
             .and_then(name_text)
             .unwrap_or_else(|| "<anon>".into());
         let mut has_block = false;
-        mutsu_syntax::walk(node, &mut |n, _| has_block |= class(n) == "Blockoid");
+        // An empty `{}` only makes `$/` up to date for what follows it.
+        mutsu_syntax::walk(node, &mut |n, _| {
+            has_block |= class(n) == "Blockoid" && !statements(n).is_empty();
+        });
         for unit in self.collect(|b| b.unit(name, kind, node)) {
             // Code can also stand outside a block: `<x($a || $b)>`, `:my $x = …;`.
             if has_block || matches!(&unit, Node::Function { body, .. } if !body.is_empty()) {
@@ -1273,6 +1276,7 @@ mod tests {
             regex v { :my $x = 1 // 2; a }
             token act { \\d+ { make 1 } }
             token plain { \\d+ || <alpha> }
+            token sync { <a> {} <b($<a>)> }
             proto token p {*}
         }";
         let r = clean_report(src);
