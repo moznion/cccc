@@ -1,7 +1,7 @@
 {
   "repository": "moznion/cccc",
   "ref": "refs/heads/main",
-  "commit": "7f23b1dd3f94a33138297572c10d58e43016df59",
+  "commit": "28ad321948bb3522f54484486cfdceaefe759290",
   "base_ref": "refs/heads/main",
   "coverage": {
     "type": "loc",
@@ -8680,8 +8680,8 @@
             "type": "loc",
             "start_line": 401,
             "end_line": 401,
-            "count": 831,
-            "count_u64": 831
+            "count": 776,
+            "count_u64": 776
           },
           {
             "type": "loc",
@@ -10996,8 +10996,8 @@
             "type": "loc",
             "start_line": 13,
             "end_line": 13,
-            "count": 13303,
-            "count_u64": 13303
+            "count": 14573,
+            "count_u64": 14573
           },
           {
             "type": "loc",
@@ -132202,6 +132202,6 @@
       }
     ]
   },
-  "test_execution_time": 20000000000,
-  "timestamp": "2026-12-27T04:06:20.931800952Z"
+  "test_execution_time": 19000000000,
+  "timestamp": "2026-12-27T04:28:34.653060473Z"
 }
