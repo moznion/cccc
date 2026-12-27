@@ -406,7 +406,7 @@ const KOTLIN: &str = if cfg!(feature = "kotlin") {
     ""
 };
 
-/// Raku's entry in such a list: it is only compiled in with the (opt-in)
+/// Raku's entry in such a list: it is only compiled in with the (default)
 /// `raku` feature.
 const RAKU: &str = if cfg!(feature = "raku") { ",raku" } else { "" };
 
