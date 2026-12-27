@@ -111,7 +111,7 @@ library and extended to other languages:
 | [`cccc-cs`](crates/cccc-cs) | C# adapter **library**: lowers the official [tree-sitter-c-sharp](https://github.com/tree-sitter/tree-sitter-c-sharp) CST into `cccc-core`'s IR. Depends only on `cccc-core` + tree-sitter + the C# grammar — **no CLI dependencies**. Like `cccc-kt`/`cccc-py`, the grammar's C source is compiled by `cc`, so building needs a C compiler (no libclang). |
 | [`cccc-vb`](crates/cccc-vb) | Visual Basic .NET adapter **library**: lowers source into `cccc-core`'s IR with its own pure-Rust lexer and recursive-descent parser (the available tree-sitter VB grammars fail on most real-world files). Depends only on `cccc-core` — **no CLI dependencies or C toolchain**. |
 | [`cccc-sh`](crates/cccc-sh) | Shell (Bash / POSIX sh / Bats) adapter **library**: lowers the [nertzy/tree-sitter-bats](https://github.com/nertzy/tree-sitter-bats) CST (a superset of the official tree-sitter-bash grammar) into `cccc-core`'s IR. Depends only on `cccc-core` + tree-sitter + the grammar — **no CLI dependencies**. Like `cccc-kt`/`cccc-py`, the grammar's C source is compiled by `cc`, so building needs a C compiler (no libclang). |
-| [`cccc-raku`](crates/cccc-raku) | Raku adapter **library** (experimental): lowers the RakuAST tree built by [mutsu-syntax](https://github.com/tokuhirom/mutsu/tree/main/crates/mutsu-syntax) (pure Rust) into `cccc-core`'s IR. Depends only on `cccc-core` + mutsu-syntax — **no CLI dependencies or C toolchain**. Experimental, so this crate is not published to crates.io; `cccc-cli` includes it only via its opt-in `raku` feature. |
+| [`cccc-raku`](crates/cccc-raku) | Raku adapter **library** (experimental): lowers the RakuAST tree built by [mutsu-syntax](https://github.com/tokuhirom/mutsu/tree/main/crates/mutsu-syntax) (pure Rust) into `cccc-core`'s IR. Depends only on `cccc-core` + mutsu-syntax — **no CLI dependencies or C toolchain**. `cccc-cli` includes it only via its opt-in `raku` feature. |
 
 Each adapter is a standalone library so that a consumer who only wants the
 metrics pulls in just that adapter (+ `cccc-core` + its parser), never clap /
@@ -179,11 +179,12 @@ cargo install cccc-cli
 > repository to analyze Kotlin.
 
 > [!NOTE]
-> Raku support is experimental and off by default: build from this repository
-> with the `raku` feature to analyze Raku. It is in neither the crates.io build
-> nor the GitHub Release binaries.
+> Raku support is experimental and off by default: enable the `raku` feature to
+> analyze Raku. The GitHub Release binaries do not include it.
 >
 > ```sh
+> cargo install cccc-cli --features raku
+> # or, from this repository:
 > cargo build --release --features raku
 > ```
 

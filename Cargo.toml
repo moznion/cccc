@@ -62,7 +62,7 @@ cccc-scala = { path = "crates/cccc-scala", version = "1.11.0" }
 cccc-cs = { path = "crates/cccc-cs", version = "1.11.0" }
 cccc-vb = { path = "crates/cccc-vb", version = "1.11.0" }
 cccc-sh = { path = "crates/cccc-sh", version = "1.11.0" }
-cccc-raku = { path = "crates/cccc-raku" }
+cccc-raku = { path = "crates/cccc-raku", version = "1.11.0" }
 serde = { version = "1", features = ["derive"] }
 
 [profile.release]

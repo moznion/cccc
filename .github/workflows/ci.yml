@@ -84,5 +84,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libclang-dev
       - name: Test cccc-cli without Kotlin
         run: cargo test -p cccc-cli --no-default-features
+      - name: Test cccc-cli without Kotlin, with Raku
+        run: cargo test -p cccc-cli --no-default-features --features raku
       - name: Dry-run the crates.io publish
         run: .github/scripts/publish-crates.sh --dry-run
