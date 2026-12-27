@@ -81,7 +81,7 @@ jobs:
       # rust-toolchain.toml stays the default for everything else.
       - name: Install Rust toolchain
         run: rustup toolchain install nightly --profile minimal
-      - uses: Swatinem/rust-cache@eedcf2fb1c22f010a0eb66b92f378c110977f266 # v2
+      - uses: Swatinem/rust-cache@770a4141d216c808f6a0edd5ce7e70f2a7731e2f # v2
         with:
           workspaces: ${{ env.FUZZ_DIR }} -> target
           cache-bin: "true"
