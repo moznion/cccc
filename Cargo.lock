@@ -689,9 +689,9 @@ checksum = "88904434abc2901f197fe8cc55f0445e7ded921dba5911dad2e2b39b48e663c4"
 
 [[package]]
 name = "mutsu-syntax"
-version = "2.0.0"
+version = "2.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a68452af05b4627a1fa1bf92fb37feb9e453662876ef9cb01d6ca06fedfe17f4"
+checksum = "98c2966e2a58a983f1ce6c1b6c88e1f15fa67d5558b7798abdffdc81846d16e4"
 dependencies = [
  "bincode 2.0.1",
  "foldhash",

@@ -17,4 +17,4 @@ cccc-core = { workspace = true }
 # The Raku parser crate split out of mutsu (ADR-21905): source text to RakuAST,
 # without the interpreter.
 # `native` arms the parser's stack guard with `stacker`.
-mutsu-syntax = { version = "2.0.0", features = ["native"] }
+mutsu-syntax = { version = "2.1.0", features = ["native"] }
