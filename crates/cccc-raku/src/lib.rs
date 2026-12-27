@@ -626,7 +626,9 @@ impl Builder {
             "Sub" | "Method" | "Submethod" => self.routine(node),
             "Block" | "PointyBlock" if is_body_parent(parent, node) => self.visit_body(node),
             "Block" | "PointyBlock" => self.unit("<block>".into(), "block", node),
-            "TokenDeclaration" | "RuleDeclaration" | "RegexDeclaration" => {}
+            "TokenDeclaration" => self.regex_declaration("token", node),
+            "RuleDeclaration" => self.regex_declaration("rule", node),
+            "RegexDeclaration" => self.regex_declaration("regex", node),
             "Statement::If" | "Statement::Unless" | "Statement::With" | "Statement::Without" => {
                 self.branch(node);
             }
@@ -793,6 +795,22 @@ impl Builder {
             _ => "sub",
         };
         self.unit(name, kind, node);
+    }
+
+    /// A regex declaration is a unit only when it holds Raku code; a plain
+    /// pattern has nothing to score.
+    fn regex_declaration(&mut self, kind: &'static str, node: &RakuAstNode) {
+        let name = field_node(node, "name")
+            .and_then(name_text)
+            .unwrap_or_else(|| "<anon>".into());
+        let mut has_block = false;
+        mutsu_syntax::walk(node, &mut |n, _| has_block |= class(n) == "Blockoid");
+        for unit in self.collect(|b| b.unit(name, kind, node)) {
+            // Code can also stand outside a block: `<x($a || $b)>`, `:my $x = …;`.
+            if has_block || matches!(&unit, Node::Function { body, .. } if !body.is_empty()) {
+                self.emit(unit);
+            }
+        }
     }
 
     fn unit(&mut self, name: String, kind: &'static str, node: &RakuAstNode) {
@@ -1242,8 +1260,38 @@ mod tests {
         let src = r#"my regex r { \d+ { say $/ ?? 1 !! 0 } }; sub f($s) { $s ~~ / (\d+) { say $0 ?? 1 !! 0 } <?{ $0 > 1 && $0 < 9 }> / }"#;
         let r = clean_report(src);
         assert_eq!(score(&r, "f"), (2, 3));
-        assert_eq!(r.functions.len(), 1);
-        assert!(r.functions[0].children.is_empty());
+        assert_eq!(score(&r, "r"), (1, 2));
+        assert_eq!(r.functions.len(), 2);
+        assert!(r.functions.iter().all(|f| f.children.is_empty()));
+    }
+
+    #[test]
+    fn regex_declarations_with_code_are_units() {
+        let src = "grammar G {
+            token t:sym<a> { \\d+ { if $/ { 1 } } <?{ $/ > 1 && $/ < 5 }> }
+            rule q($n) { <x($n || 1)> }
+            regex v { :my $x = 1 // 2; a }
+            token act { \\d+ { make 1 } }
+            token plain { \\d+ || <alpha> }
+            proto token p {*}
+        }";
+        let r = clean_report(src);
+        assert_eq!(score(&r, "t:sym<a>"), (2, 3));
+        assert_eq!(score(&r, "q"), (1, 2));
+        assert_eq!(score(&r, "v"), (1, 2));
+        assert_eq!(score(&r, "act"), (0, 1));
+        let units: Vec<_> = r
+            .functions
+            .iter()
+            .map(|f| (f.kind.as_str(), f.line))
+            .collect();
+        assert_eq!(
+            units,
+            [("token", 2), ("rule", 3), ("regex", 4), ("token", 5)]
+        );
+        assert!(r.functions.iter().all(|f| f.children.is_empty()));
+        let r = clean_report("my $a = token { x { 1 if 2 } }");
+        assert_eq!(score(&r, "<anon>"), (1, 2));
     }
 
     #[test]
