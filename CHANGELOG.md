@@ -1,5 +1,9 @@
 # Changelog
 
+## [v1.11.1](https://github.com/moznion/cccc/compare/v1.11.0...v1.11.1) - 2026-12-27
+
+- feat(raku): publish cccc-raku to crates.io and enable Raku by default by @moznion in https://github.com/moznion/cccc/pull/285
+
 ## [v1.11.0](https://github.com/moznion/cccc/compare/v1.10.3...v1.11.0) - 2026-12-27
 
 ### New Language Support: Raku
