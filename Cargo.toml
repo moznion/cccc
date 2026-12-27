@@ -25,6 +25,7 @@ members = [
     "crates/cccc-cs",
     "crates/cccc-vb",
     "crates/cccc-sh",
+    "crates/cccc-raku",
 ]
 resolver = "2"
 
@@ -61,6 +62,7 @@ cccc-scala = { path = "crates/cccc-scala", version = "1.10.3" }
 cccc-cs = { path = "crates/cccc-cs", version = "1.10.3" }
 cccc-vb = { path = "crates/cccc-vb", version = "1.10.3" }
 cccc-sh = { path = "crates/cccc-sh", version = "1.10.3" }
+cccc-raku = { path = "crates/cccc-raku" }
 serde = { version = "1", features = ["derive"] }
 
 [profile.release]

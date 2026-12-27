@@ -81,6 +81,12 @@ fn kotlin_fixture_dispatches() {
     assert_sum_of_primes("sample.kt", "sumOfPrimes");
 }
 
+#[cfg(feature = "raku")]
+#[test]
+fn raku_fixture_dispatches() {
+    assert_sum_of_primes("sample.raku", "sum-of-primes");
+}
+
 #[test]
 fn python_fixture_dispatches() {
     assert_sum_of_primes("sample.py", "sum_of_primes");

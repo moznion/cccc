@@ -75,6 +75,7 @@ fn nested_ifs(lang: &str, n: usize) -> (&'static str, String) {
             ),
         ),
         "shell" => ("a.sh", wrap("f() {\n", "if x; then\n", "\nfi", "\n}\n")),
+        "raku" => ("a.raku", wrap("sub f {", "if $x {", "}", "}")),
         other => panic!("no nested-if template for language {other:?}; add one"),
     }
 }
@@ -83,7 +84,8 @@ fn nested_ifs(lang: &str, n: usize) -> (&'static str, String) {
 /// `MAX_NESTING_DEPTH`: `gosyn` errors out at 64 levels and `zigsyn` at 64
 /// levels of parser recursion (two per nested `if` block, so ~32 `if`s), `lispexp`
 /// at 200, php-rs-parser at 512 levels of statement/expression recursion, and
-/// the tree-sitter Python grammar's scanner keeps at most ~511 indentation levels.
+/// the tree-sitter Python grammar's scanner keeps at most ~511 indentation
+/// levels.
 fn parser_depth_limit(lang: &str) -> Option<usize> {
     match lang {
         "go" => Some(60),
