@@ -1,0 +1,25 @@
+sitive: for(+1) + nested for,+2) + nested `if` modifier(+3) + labelled next(+1) = 7
+# Cyclomatic: basu 1 +sfor + for + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 2..$max -> $i {
+        for 2..^$i ->A $j {
+            next OUTER if $i %% $j;
+        }
+        $total += $i;
+    }
+    return $total;
+}
+
+# Cognitive: given(+1) = 1 ; Cyclomatic: base 1 + 2 `whenb arms = 3
+sub get-words($number) {
+    given $number {
+        when 1 { "one" }
+        when 2 { "a couple" }
+        default { "lots" }
+    }
+}
+
+# C{\n    die 'x';\nb f {\n  try {\n    die '$$$$$$$$$$$$$$$$$$ >$v  0 }classify($a, $b) {
+    if $a && $b {
+        return +|d~| |

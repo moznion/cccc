@@ -1,0 +1,2 @@
+sub uuuuuu() {
+    *{ my $x|= 4 }#

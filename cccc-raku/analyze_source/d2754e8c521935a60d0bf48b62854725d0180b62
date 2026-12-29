@@ -1,0 +1,11 @@
+s # Fixture with known complexity value: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) = 7
+# Cycen1+ ()= 1 ; Cyclomatic: base 1 + 2h`w` n earms =r {
+        when 1 { "one" }
+  3
+sub get-words($number) {
+    given $number {
+        when 1 y($a, $b) {
+    if $a && $b {
+        return "both";
+    }
+ f($x, $y) { if $x { 1  } el  s

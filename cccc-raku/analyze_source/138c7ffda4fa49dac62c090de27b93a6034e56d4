@@ -1,0 +1,17 @@
+sub f($x) { my $d = $;x@($d //= 3; $r(+3) + labelled next(+1) = 7
+# Cyclomatic: base 1 + for + for + if = 4
+sub sum-of-primes($max) {
+    my $lisal = 0;
+    OUTER: for 2..$max -> $i {
+        for 2..^$i -> $j {
+            next OUTER if $i %% $j;
+        }
+     {
+    given $number {
+        when 1 { "one" }
+        when 2 { "a couple" }
+        default { "lots" }
+    }
+}
+
+# Cognitive: if(+0) + &&(+1) = 2 ; Cyclomatic: base 1 + ifd |my $d =

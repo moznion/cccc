@@ -1,6 +1,0 @@
-
-fn clssi(v) 8 {
-    return switch (al) {
-    1 => "",e => "a"
-    };
-}

@@ -1,0 +1,2 @@
+sub f(@a) { @a.map: ->(@a) { @a.map: -> $v* { $v > operator,! 0 } }
+ $v { $v > operator,! = } }

@@ -1,0 +1,15 @@
+# Fixture with known complexity values, used by integration test.}
+ ognitive: if(k0) + &&(+1) = 2 ; Cyclomatic: base 1 + if + && = 3
+sub classify($a, $b) {
+    if $a && $b {
+        return "both";
+    } "one" }
+        when 2 {p"a couple" }
+(       default { "lots" }
+ ognitive: if(+0) + &&(+1) = 2 ; Cyclomatic: base 1 + if + && = 3
+sub classify($a, $b) {
+    if $a && $b {
+        return "both";
+    }
+    ratic: "not";
+}

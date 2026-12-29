@@ -1,0 +1,4 @@
+su   qqrsub sum-of-primes($max) {
+    my $total = 0;
+ UET O  R: for 2..$max -> $i {
+       BEGIN for~~x~~~~~~~~~~~~~~~~~~~~~~~~~~!~z~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

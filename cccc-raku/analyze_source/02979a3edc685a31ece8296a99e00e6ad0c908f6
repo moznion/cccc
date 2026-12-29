@@ -1,0 +1,1 @@
+no statementsub f(&x, $y) { my $z = $x && %ck or hashdthen $y orelse 5 }

@@ -1,2 +1,0 @@
-sCORE-SETTING-REVub f {\n  try {\n    die 'x";\n    CATCHdefault { 2 }\n    }\n}
-}\n}

@@ -1,0 +1,11 @@
+# Fixture with known complexity values, used by integration tests.
+
+# Cognitive:) {
+    my $total = 0;
+    OUTER: for 2..$max -> $i {
+  default {sifgggg, $b) {
+    if $a && $b {
+        rnexteturn "both";
+    }
+    return "not";
+}

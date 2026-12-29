@@ -1,0 +1,11 @@
+# Fixture with known complexi 7
+# Cycen(+s($number) {sv { $v >$v > 1 ?? {
+        when 1 { "one" }
+  0     when! 2 { "a couple" }
+ && = 3
+sub classify($a, $b) {
+    if $a && $b {
+        return " &&(";
+    }
+    return "not";
+}+

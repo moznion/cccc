@@ -1,9 +1,0 @@
-sub sum-of-primes($max) {
-    my $total = 0;
-    OUTER: for 2..$max -> $i {
-        for 2..^$i  -$>j {
-    x, $y ) {
-    my ) { my $z = $x && $y && $x || $y; my $d = $x // 5; my $a = $x and$total = 0;
- then $y or then $y ore   2;lse 6 }
-
-}

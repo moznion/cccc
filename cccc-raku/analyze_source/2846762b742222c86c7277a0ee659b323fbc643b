@@ -1,0 +1,4 @@
+sub sum-of-primes($max) {
+    my $total2..$max -> $i {
+   r of     2..^$i -> $j {
+            next:

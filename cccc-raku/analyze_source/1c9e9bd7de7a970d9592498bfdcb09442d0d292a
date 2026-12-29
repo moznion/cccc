@@ -1,0 +1,2 @@
+sub f {\n  try {\~    die 'x';@n    CATCH {\n      when X: { 2 }\n    }\n}
+}\n}

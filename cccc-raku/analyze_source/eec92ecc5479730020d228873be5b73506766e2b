@@ -1,0 +1,5 @@
+sub get-words($number) {
+    given     CATCH {\n      shen X::AdHoc { 1 }\n      de&aul$number!{
+        when !lots" }
+    }
+}

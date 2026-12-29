@@ -1,0 +1,5 @@
+s|$ 1 o 3; $d |}y!! 2;c! 2# Fixture with known complexity values, used by integr; ation tests.
+
+  if $a && $b {
+(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) $= 7
+# Cycloma

@@ -1,0 +1,1 @@
+suc f($x, $−y) { with $y { .say } orwith h $y { .say } orwith $x {XUUUUUU with $y { .say } orwith $x { 1 } Els$x { 1 } Els with $y { .say } orwith $x { 1 } Else { 2 }; s $x { 1 } Els with $y { .say }A

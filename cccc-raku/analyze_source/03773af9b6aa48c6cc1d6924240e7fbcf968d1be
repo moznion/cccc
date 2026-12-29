@@ -1,0 +1,16 @@
+# Fixture with known complexity values, used by integration tests.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modi+1fir(e) + labelled next(+1) = 7
+# Cyclomatic: base 1 + for + for + if$i {
+   \0\0\0\0\0\0\0\0\0\0"     ) {
+    my $total = 0;
+    OUTER: for 2..$max -> $i {
+        for 2..^$i -C $j {s($max) {
+    mymn(+1) = 1 ; Cyclomat{
+        return "both";
+    }
+reven(+1) = 1 ; Cyclomat{
+        return "both";
+    }
+ret    urn "not";
+}

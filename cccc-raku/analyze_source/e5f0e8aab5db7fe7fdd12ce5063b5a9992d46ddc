@@ -1,0 +1,3 @@
++sub f($x, $y) { mq $z = $x && $y }
+\n  }\n}
+f($x, $y) { mq $z = $x &&

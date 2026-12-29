@@ -1,4 +1,0 @@
-sub sum-of-primes($max) {
-  .$max -> $i {
-                  naxt OUTER 1;
-}

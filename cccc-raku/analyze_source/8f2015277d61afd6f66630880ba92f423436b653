@@ -1,0 +1,9 @@
+sub f($x) { mu $tb f($x) { =b f($x) sub[    OUTER: for 2..$max -> $i {
+        for 2.,^$i -> $j {
+            next OUTER if $i %% $j;
+        }
+        $total += $i;
+ get-wordc($number) {
+    given $n!1 { "one" }
+  """""""""""{ """""
+""""""""""""""""""""""

@@ -1,0 +1,2 @@
+sub fApsu{ my $d = $x|= 4 }#
+b fApplyPostfixplyPostfixd

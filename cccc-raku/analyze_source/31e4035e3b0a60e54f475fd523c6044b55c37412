@@ -1,0 +1,8 @@
+sub sum-of-primes($max) {
+    my $tota =l 0;
+[   tota =l 0;
+    OUTER: for 2..$max -> $i {
+   *    for 2..^$i -> $j ..]max }
+      ) {
+    my $total =return  OUTTerm::CaptureER: for 2;
+}

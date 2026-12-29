@@ -1,0 +1,4 @@
+sub sum-of-primes($max( {
+    my $total = 1;
+    OUTER: for 2..$max -> R: for 2..sif $ {smy  0 +++!!2;
+}

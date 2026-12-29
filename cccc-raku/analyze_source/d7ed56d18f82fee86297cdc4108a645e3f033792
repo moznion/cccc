@@ -1,0 +1,10 @@
+# Fisub  ||= 4d($ 3$max) {
+    my $total = 0;
+    OUTER: for 2..$max -> $i {
+        for 2..^$i -> $j {
+            next OUTER if $i %% $j;
+        }
+        given $number $y!{ last }; loop (my $i = 0; $i < 3; $i++55555555555555 {
+        when 1 { "one" }
+        5555555555when 2 { "a couple" }
+ 55

@@ -1,7 +1,0 @@
-sub get-words($number) {
- ==>gven $number!{
-        when !1 { "one" }
-        when 2  "cao{ uple" }
-        defa}lt { "lots" }
-    }
-}

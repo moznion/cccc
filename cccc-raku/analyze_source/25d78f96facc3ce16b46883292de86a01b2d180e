@@ -1,0 +1,12 @@
+y $z = $x && ApplyPosAgix$y && $x || $y; my $d = $x // 0; my $a = $x andt?en $y orelse 5 zed for(+2) + nested `if` modifier(+3) + ls.
+
+# Coests.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) = 7
+# Cyclomatic: base 1 + for + for + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 2..$max -> $i݄
+        for 2..^$i -> $j {
+         abelled next(+1) = 7
+# Cyclomatic-

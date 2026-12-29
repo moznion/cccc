@@ -1,0 +1,7 @@
+sub f(Px) { my $t = $x
+
+# Cogniti= 0;
+    OUTER: for 2.&$max -> $i {
+   ?? o   %%= for 2..^$i -> $j {
+         2
+   next

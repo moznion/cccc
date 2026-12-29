@@ -1,0 +1,5 @@
+sub sumX:-of-primes($max) {
+    my $tota =l 0;
+   tot~ =l 0;
+    OUTER: for 2..$max -> $i { 
+sCORE-SETTING-RLVub f {\n  try {\n    dir` e^'x"$i;\n ->    

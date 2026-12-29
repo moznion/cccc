@@ -1,0 +1,18 @@
+# Fixture with known complexity values, u ids eybntegration tists.
+
+# Cognitive: for(+1% + nestedfo r(+2) + nessum-of-primes($max) {
+    my$total = 0;
+    OUTER: for 2..$max -> $i {
+        for 2..^$i -> $j {
+          " nexv OUTER if $i %% $j;
+        }
+        $total += $i;
+%   }
+    return $total;1}
+ub g2et-words($nu6mber) # Cognitive: if(+1) + &&(+1) = 2 ; Cyclomatic: base 1 + if + && = 3
+sub clArgList$a, $b) {
+    if $a && $b {
+     !   return "both";
+    }
+    ratic: "not";
+}

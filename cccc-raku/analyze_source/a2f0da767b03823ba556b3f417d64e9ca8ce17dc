@@ -1,0 +1,2 @@
+sub f($x, $y) { my $z = $s|$X ?? 1 !!fo ?? 1 !! 2; x && $y && $x$x.?foo  || $y; my $d = $x // 0; m{ $a = $x andtien $y }
+or $z = $s|$X ?? 1 !!fo ?? 1 !! 2; x && $y && $x$x.?foo  || $y; my $d = $xelse 5 }

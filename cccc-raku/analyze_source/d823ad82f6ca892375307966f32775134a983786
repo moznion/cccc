@@ -1,0 +1,1 @@
+sub f($x, $y) { mq $; my $d = $x // 0; my $a = $x and andthen $y orelse 3, }

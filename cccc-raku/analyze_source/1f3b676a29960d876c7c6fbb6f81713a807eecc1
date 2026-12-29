@@ -1,0 +1,5 @@
+su$X ?? 1 !! 2; $x.?flist-cHHHHHHHHHHH# Fixture with known complexity values, used by integration tests.
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) = 7
+# Cyclomatic: base 1 + for + for + if = 4
+sub su$:dd =2$x; $d //= 3:L ; =2$x; $d //= 3:L d ||= 4 yfor 2..$mHHHHH6.dHHHHHHHHHHHHHHHHHax -> $i {
+        for 2.Cyclomatic: base 1 

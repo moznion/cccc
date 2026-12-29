@@ -1,0 +1,1 @@
+sub f {\n  try {\n    die 'x';\n    CATtry {\n    die 'x';\n    CATC     defaul{  {} \n}

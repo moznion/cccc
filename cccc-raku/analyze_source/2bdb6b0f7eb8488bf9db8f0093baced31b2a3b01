@@ -1,7 +1,0 @@
-sub get   my $total = 0;
-    OUTER: for 2..$max -> $i {
-        fo" }
-        when 2 { "a couple" }
-        defa}lt { "lots" }
-    }
-}

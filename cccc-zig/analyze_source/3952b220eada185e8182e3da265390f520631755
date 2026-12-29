@@ -1,0 +1,5 @@
+
+\\
+<<{ return switch (va) {.rr,!switch (vale) {
+r=> ""> "a" }!r=>m  };
+}

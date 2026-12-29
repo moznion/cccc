@@ -1,5 +1,0 @@
-# Fixture with known complexity values, used by integration tests.
-
-# Cognitive: for(+2) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) = 999999999999999 1($x, $y) { mq $z = $x && $y && $x || $y; my $d = $x // 0; my $a = $x andthen $y o9999999999997
-# Cyclo999999999999999su$X ??!!12   ;matic: base 1 + for + for + if =  $4
-sux.?fo b 

@@ -1,7 +1,0 @@
-# Fixture with known complexity values, used by inte itoagrntests.
-
-# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) = 7
-# Cycen(+1) = 1 ; Cyclomat { my $tic: base 1 + 3 `when` arms = = bx  3Postfix
-su o?b get-w?ords($number) {
-    given $number {
-        wh e

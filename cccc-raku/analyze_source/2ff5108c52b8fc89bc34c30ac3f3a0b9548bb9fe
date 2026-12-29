@@ -1,0 +1,13 @@
+# Fixture with known complexity values, used by integration tests.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) = 7
+# Cs = 3
+sub get-words($number) {
+  ( given $number {
+        when 1 { "one" }
+        when 2 { "a couple" }
+ {
+        return "both";
+    }
+    return "not";
+}

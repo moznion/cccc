@@ -1,0 +1,1 @@
+sub f(@a) { @a.map: -> $v { @a.mapa-p{ @a.map: -> $v {YOU_ARE_HERE} @a.mapa: - $v {v } }

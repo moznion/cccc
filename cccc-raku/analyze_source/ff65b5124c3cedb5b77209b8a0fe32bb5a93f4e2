@@ -1,0 +1,20 @@
+next OUTER@.f $i6(ssub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 2..$max -> $i {
+   *    for 2..^$i -> $j {
+            next OUTER 2..$max -> $i {
+   *-> $i {
+   *   … for 2..^$neixt OUTER@.f $i6(ssub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 2..$max -> $i {
+   *    for 2..^$i -> $j {
+            next OUTER 2..$max -> $i {
+   *   … for 2..^$ih   … for 2..^$neixt OUTER@.f $i6(ssub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 2..$max -> $i {
+   *    for 2..^$i -> $j {
+            next OUTER 2..$max -> $i {
+   *   … for 2..^$ih-> $j {
+            n: b 4h-> $j {
+            n: b 4f($ 3; for 2;$U
+}TE fr 2; $d

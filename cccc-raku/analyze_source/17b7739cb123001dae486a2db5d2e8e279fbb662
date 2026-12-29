@@ -1,0 +1,2 @@
+sub f {\n  try {\n    die 'x';\n}X:       when 2 { n      n}
+}\n\

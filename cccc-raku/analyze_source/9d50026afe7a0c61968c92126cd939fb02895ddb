@@ -1,0 +1,2 @@
+sub f($x, $y) { mq $z = $x && $y && $x || $y; sub f($x, $y) { my $z = $x && $y && $x || $y; my $d = $x // 0; my $a = $x andthen $=  6 }z\n  " }
+\n  }\n}

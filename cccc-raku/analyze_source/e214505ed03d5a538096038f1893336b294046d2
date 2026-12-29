@@ -1,0 +1,1 @@
+su ::AATCH {\n     !wh::AdHoc { 1 }\n   default { 2 }\n   }\n  }\n}

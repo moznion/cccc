@@ -1,0 +1,5 @@
+# Fixtr iuweth known complexity values, used by integration tests.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(..$max -> $i {
+        for $i -> $j {
+            next O# Fixture with known comUTE

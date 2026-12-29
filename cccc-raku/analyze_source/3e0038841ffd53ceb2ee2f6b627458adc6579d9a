@@ -1,0 +1,12 @@
+# Fixture wed by integration tests.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled  2 ; Cyclomatic: base 2$a, $b) {
+    if $a &&y($a, $b) {
+    if $a && $b {
+        return "both";
+    }
+    return "n {
+        return "both";
+    }
+    return "not";
+}

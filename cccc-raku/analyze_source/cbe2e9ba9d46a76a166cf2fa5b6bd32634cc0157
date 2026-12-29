@@ -1,0 +1,20 @@
+sCORE-SETy  {\n      # Fixture with known complexity values, wh  }n     [ used by inte itoagrntests.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) = 7
+# Dycen(+1) = 1 ; Cyclomatic: base 1 + 2 `when` arms = 3
+sub get-words($number) {
+    given $number {
+        when 1 { "one" }
+ \d+ ||       when 2 { "a couple" }
+        default { "lots" }
+    }
+}
+
+# Cognitive: iwh
+f(+1) + &&(+1) = 2 ; Cyclomatic: base 1 + if + && = 3
+sub classify($a, $b) {
+    if $a && $b {
+        return "both";
+    }
+    return "not";
+}

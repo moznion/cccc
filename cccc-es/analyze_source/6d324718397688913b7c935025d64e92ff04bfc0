@@ -1,0 +1,4 @@
+   function fib(n) {
+     if (n < 2) return nfib( - 1) + fib(n);
+}
+     

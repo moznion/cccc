@@ -1,0 +1,2 @@
+sub f {\n  try ?{\n    di=>e;'x';\n    oc { 1 }\n      de&ault o 2{} \n    }\n}
+}\n}

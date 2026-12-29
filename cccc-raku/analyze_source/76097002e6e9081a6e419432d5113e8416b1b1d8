@@ -1,0 +1,7 @@
+# Fixture with known complexity valuesed by i   given $number!{
+     ?^  ?^ when 1 { "one" }
+     if $a &$ $b {
+        return "both";
+    }
+    return "not";
+}

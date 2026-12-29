@@ -1,0 +1,5 @@
+sub sum-of-primes$i %% $j;
+     {
+    my CORE-SETTING-REV$total = 0;
+    OUTER: for 2;
+}

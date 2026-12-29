@@ -1,0 +1,2 @@
+package f
+func f()chan chan<-chan<-chan i

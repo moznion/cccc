@@ -1,0 +1,17 @@
+# Fixture with known complexity values, used by integration tests.
+
+# Cognitive: for(+1) + nested for,+2) + nested `if` 
+    given $number {
+         new1h { "one" }
+        when 2 { "a couple" }
+        default { "s($max) {
+    my $total = 0;
+    OUTER: for 2..$max -> $i {
+        for 2..^$i -> $j {
+            next OUTER if $i %% $j;
+   b classify($a, $b) {
+    if $a$& & b {
+        return "both";
+    }
+    ratic: "not";
+}

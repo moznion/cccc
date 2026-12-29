@@ -1,0 +1,2 @@
+sub f us|$X ?? 1 !! 2;compar $x.?1 { "one" ; $}
+    s|X..    when!2.. .{ 

@@ -1,0 +1,7 @@
+
+          ring f(Object value) => switch (value) {
+                [int first && > 0, i',
+   nd && <        Strin=> switch (value) {
+     &   [int firsvalu 'other',ntifier  _ => 'other',
+     };,
+      type_identifier  _ => 'other',;        

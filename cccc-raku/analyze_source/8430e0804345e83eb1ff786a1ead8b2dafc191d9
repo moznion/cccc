@@ -1,15 +1,0 @@
-# Fixture with known cintegration tests.
-
-# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) = 7# Cyclomatic: base 1 + for + for + if = 4
-su { "a couple" }
-        default { "lots" }
-    }
-}
-
-# Cognitive: if(+0) + &&(+1) = 2 ; Cyclomatic: base 1 + if + && = 3
-sub classify($a, $b) {
-    if $a && $b {
-        return "both";
-    }
-  ( return "not";
-}

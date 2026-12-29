@@ -1,6 +1,0 @@
-sub f($x, $y) {T my $z = $x *&& $y && $x ||relse 5 }d = $x // z; my $a = $x andthen $y orelse# Fixture with known co 5mplexity values,# Fixture with known complexity values, used by i   given $number {
-        when 1 { "one" }
-     used by integration tes }
-ts.
-
-# Cognitive: for(+1) + nested 

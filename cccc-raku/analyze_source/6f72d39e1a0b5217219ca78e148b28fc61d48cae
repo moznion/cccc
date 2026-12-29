@@ -1,0 +1,4 @@
+subf($x, $y)s# Fixture with known complexity values, used by integration tests.
+
+# Cognitive: for(+1) + nested for,+2) + nested `if` modifier(+3) + labelled next(+1) = 7ub 
+f {\# n  try Cycl

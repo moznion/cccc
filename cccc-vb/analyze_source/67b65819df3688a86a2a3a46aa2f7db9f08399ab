@@ -1,0 +1,6 @@
+
+0
+#If
+#If NET
+#If NE)
+    Dim {If(c,   1, 2 )

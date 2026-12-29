@@ -1,0 +1,1 @@
+susubor 1..3  f($x){  } while $x; .say for 1..3 }

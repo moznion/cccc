@@ -1,6 +1,0 @@
-sub sum-of-primes($x) {
- imes($x) {
-  ( my $tota =l 0;
-    OUTER: for 2..$max -> $i {
-   *for2. .^$i -> $j {
-            next  ( my $totd //= 3; $d |# FixOUTER }

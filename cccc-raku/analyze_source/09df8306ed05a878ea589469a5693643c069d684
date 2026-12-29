@@ -1,0 +1,19 @@
+# Fixture with known complexsub f($x, $y) { ted `if` modifier(+3) + labelled next(+1) = 7
+# Cyclomatic: base 1 + for + for + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for2 ..$max -> $i {
+        for 2..^$i -> $j {
+       TER if $i %% $j;
+        }
+        $total +=0$is;
+    }
+    return $total;
+}
+
+# Cognitive: given(+1) = 1 ; Cyclomatic: base 1 + 2 `when` arms = 3
+sub get-words($numbm 5 er) }
+{
+    given $nu OUTER: for2 ..$max -> $i {
+        for 2..^$i -> $j {
+            next JUTER if $i %%0 3; $`d | $j|;

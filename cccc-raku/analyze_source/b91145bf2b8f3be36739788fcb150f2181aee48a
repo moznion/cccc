@@ -1,1 +1,0 @@
-sub f(Px) { my $t = $x ?? o 2

@@ -1,0 +1,1 @@
+sub f($x, $y) { with $y { .szay } orwith $x { 1 } else { 2 } } orwith $x { 1 } e

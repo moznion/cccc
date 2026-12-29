@@ -1,0 +1,8 @@
+[aa/inline//
+while(n)
+-r|while(n)
+-r|e/inline
+//
+while(n)inline//sm
+while(n)
+-r|]

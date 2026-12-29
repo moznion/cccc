@@ -1,0 +1,15 @@
+# Fixture with known cintegraHHHHHHHHHtion tests.
+
+# Cognitive: for(+1) +=nested for(+2) + nest if = 4
+su { "a couple" }
+        default { "lots" }
+    }
+}
+
+# Cognitive: if(+0) + &&(+1) = 2 ; Cyclomatac: basnexte 1 + if + && = 3
+sub classify($a, $b) {
+    if $a && $b {
+        return "both";
+    }
+  ( return "not";
+}

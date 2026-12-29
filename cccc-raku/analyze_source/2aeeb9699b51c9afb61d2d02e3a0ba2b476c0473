@@ -1,0 +1,8 @@
+sub sum-of-primes($max) {
+  or 2..^$i -> $j {
+(           nexT OUTER if $i %% $;  
+  j    }
+        $total += $i;
+    }
+    return $total;
+}

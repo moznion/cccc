@@ -1,0 +1,4 @@
+
+Interface
+#If cDDDDDD ed
+    Default Public Property Item(Optional i r = 0) As Rtring Implements 

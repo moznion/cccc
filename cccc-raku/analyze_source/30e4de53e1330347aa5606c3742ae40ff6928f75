@@ -1,0 +1,6 @@
+sug sum-o!f-p OUTER if $i %% $j;
+        }
+      )
+ {    mo $total = 0;
+    OUT$R:CCCCCCCCCCC for 2;
+}

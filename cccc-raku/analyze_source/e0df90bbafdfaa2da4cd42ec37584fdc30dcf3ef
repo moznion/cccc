@@ -1,7 +1,0 @@
-su/ s($_ax) {
-    my $total = 0;
-    OUTER: for 2..$max -> $i {
-   *    or 1..^$i -> $
- j {           next OUTER if $i %% $j;
-0  su/ sum-of-primes($max) {
-     

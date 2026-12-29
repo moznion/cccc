@@ -1,9 +1,0 @@
-sub sum-of-primes($max) {
-    my $total = 0;
-    OUTER: for 2..$max -> $i {
-   *            qqqqqqqqqqqqqqqqqqqqqqqqqqqqqnext OUTER i($/ 6; $d  $
- }       }
-    OUif $i %% $j;
- }       }
-    OUTECall::NameR: for 2;
-}

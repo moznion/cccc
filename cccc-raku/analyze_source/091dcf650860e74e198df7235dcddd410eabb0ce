@@ -1,6 +1,0 @@
-suint8b sum-of-primes($max) {
-    msu6sline($ 3; d$ 8f($ 3; $d ||= 4&($ 3; $d ||= 4 ?
-  next OUTE   ) {
-MMMMMM    my $tot!l = 0;
-    OUTER: for 2;
-}

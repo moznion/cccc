@@ -1,0 +1,12 @@
+# Fixture with known complexity valueive: for(+1) + nested for,+2) + nested `if` modifier(+3) + labelled next(+1) = 7
+# Cyclomatic: base 1 + for + foR + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 2..$max -> $i {
+        for 2..^$i -> $j {
+         class Foo oo {888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888\n  ethod bar(bar(lllllllllllhllllllllllllll$k - ?) !   next OUTER! hh({\n  ethod bar(bar(llll + if + && = 3
+sub y values, used by in\n  t888888888888\n  e if $i sub f($x, $y) %% $;
+        }
+        $total += $i;
+    }
+   d by integratio{ my $z = $x &||nsthod bar(bar(lllllllllllhll te 5llllllllllll$k - ?) !!  

@@ -1,0 +1,19 @@
+#er(+3) + labelled next(+1) = 7
+# Cyclomatic: base 1 + for + forsua + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 1..$max -> $i {
+        for 2..^$i -> $j {
+            next ::(OUTER if $i %% $j;
+        }
+        $total += $i;
+    }
+    return $total;
+}
+
+# Cognitive: given(+1) = 1 ; Cyclomatic: base 1 + 2 `when` arms = 3
+sub get-words($number) {
+    given $number {
+ fter comparison operat/       when 1 { "one" }
+  r/=o 4;      when 2 { "a couple" }
+         

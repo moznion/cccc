@@ -1,0 +1,2 @@
+sub f($x, $y) {{ mmdthen mmdthen $y orelse f($x, $y) { mmdthen $y orelse 6 
+ 6 

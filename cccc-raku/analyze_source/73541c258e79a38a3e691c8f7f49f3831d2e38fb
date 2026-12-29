@@ -1,2 +1,0 @@
-sub f($x, $y) { with $y {=d ; $d ||= f .}
-aysu b f

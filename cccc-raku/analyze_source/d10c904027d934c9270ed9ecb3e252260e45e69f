@@ -1,9 +1,0 @@
-# Fixture with ksify($a, $b) {int8 if $a && $b {
-        return sub classify($a, $b) {int8 if $a && $b {
-        returnif + && = 3
-sub classify($a, $b) {int8 if $a && $b {
-        return sub classify($a, $b) {int8 if $a && $b {
-        return "both";
-    }
-    return "not";
-}

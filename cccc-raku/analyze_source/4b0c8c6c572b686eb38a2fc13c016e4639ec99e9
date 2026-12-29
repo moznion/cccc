@@ -1,0 +1,2 @@
+sub f {\k  t  die 'x';\n   ( CATCH {\n    lt { 2 }\n    }\z}\
+}}n

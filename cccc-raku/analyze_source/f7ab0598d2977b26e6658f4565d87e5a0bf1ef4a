@@ -1,1 +1,0 @@
-sub f($x, $y) { if $x { 1 } else 5;- { 2 } else { 3 } }
