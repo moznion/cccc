@@ -1,13 +1,13 @@
 {
   "repository": "moznion/cccc",
   "ref": "refs/heads/main",
-  "commit": "6a48a33155f860b37fd812bf5a08f1f23316e8f7",
+  "commit": "56ec1ecac0cb62293e8da7bad9d80649d2bf20cb",
   "base_ref": "refs/heads/main",
   "coverage": {
     "type": "loc",
     "format": "LCOV",
     "total": 18844,
-    "covered": 17933,
+    "covered": 17935,
     "files": [
       {
         "type": "loc",
@@ -2067,7 +2067,7 @@
         "file": "/home/runner/work/cccc/cccc/crates/cccc-cli/src/cache.rs",
         "normalized_path": "crates/cccc-cli/src/cache.rs",
         "total": 476,
-        "covered": 459,
+        "covered": 461,
         "blocks": [
           {
             "type": "loc",
@@ -2353,29 +2353,29 @@
             "type": "loc",
             "start_line": 178,
             "end_line": 178,
-            "count": 6,
-            "count_u64": 6
+            "count": 7,
+            "count_u64": 7
           },
           {
             "type": "loc",
             "start_line": 179,
             "end_line": 179,
-            "count": 6,
-            "count_u64": 6
+            "count": 7,
+            "count_u64": 7
           },
           {
             "type": "loc",
             "start_line": 180,
             "end_line": 180,
-            "count": 6,
-            "count_u64": 6
+            "count": 7,
+            "count_u64": 7
           },
           {
             "type": "loc",
             "start_line": 181,
             "end_line": 181,
-            "count": 14,
-            "count_u64": 14
+            "count": 15,
+            "count_u64": 15
           },
           {
             "type": "loc",
@@ -2458,64 +2458,64 @@
             "type": "loc",
             "start_line": 201,
             "end_line": 201,
-            "count": 6,
-            "count_u64": 6
+            "count": 7,
+            "count_u64": 7
           },
           {
             "type": "loc",
             "start_line": 202,
             "end_line": 202,
-            "count": 6,
-            "count_u64": 6
+            "count": 7,
+            "count_u64": 7
           },
           {
             "type": "loc",
             "start_line": 203,
             "end_line": 203,
-            "count": 6,
-            "count_u64": 6
+            "count": 7,
+            "count_u64": 7
           },
           {
             "type": "loc",
             "start_line": 204,
             "end_line": 204,
-            "count": 6,
-            "count_u64": 6
+            "count": 7,
+            "count_u64": 7
           },
           {
             "type": "loc",
             "start_line": 205,
             "end_line": 205,
-            "count": 6,
-            "count_u64": 6
+            "count": 7,
+            "count_u64": 7
           },
           {
             "type": "loc",
             "start_line": 206,
             "end_line": 206,
-            "count": 6,
-            "count_u64": 6
+            "count": 8,
+            "count_u64": 8
           },
           {
             "type": "loc",
             "start_line": 208,
             "end_line": 208,
-            "count": 0,
-            "count_u64": 0
+            "count": 1,
+            "count_u64": 1
           },
           {
             "type": "loc",
             "start_line": 209,
             "end_line": 209,
-            "count": 0,
-            "count_u64": 0
+            "count": 1,
+            "count_u64": 1
           },
           {
             "type": "loc",
             "start_line": 211,
             "end_line": 211,
-            "count": 6,
-            "count_u64": 6
+            "count": 7,
+            "count_u64": 7
           },
           {
             "type": "loc",
@@ -2528,92 +2528,92 @@
             "type": "loc",
             "start_line": 215,
             "end_line": 215,
-            "count": 26,
-            "count_u64": 26
+            "count": 28,
+            "count_u64": 28
           },
           {
             "type": "loc",
             "start_line": 216,
             "end_line": 216,
-            "count": 26,
-            "count_u64": 26
+            "count": 28,
+            "count_u64": 28
           },
           {
             "type": "loc",
             "start_line": 217,
             "end_line": 217,
-            "count": 26,
-            "count_u64": 26
+            "count": 28,
+            "count_u64": 28
           },
           {
             "type": "loc",
             "start_line": 218,
             "end_line": 218,
-            "count": 26,
-            "count_u64": 26
+            "count": 28,
+            "count_u64": 28
           },
           {
             "type": "loc",
             "start_line": 219,
             "end_line": 219,
-            "count": 26,
-            "count_u64": 26
+            "count": 28,
+            "count_u64": 28
           },
           {
             "type": "loc",
             "start_line": 220,
             "end_line": 220,
-            "count": 26,
-            "count_u64": 26
+            "count": 28,
+            "count_u64": 28
           },
           {
             "type": "loc",
             "start_line": 221,
             "end_line": 221,
-            "count": 26,
-            "count_u64": 26
+            "count": 28,
+            "count_u64": 28
           },
           {
             "type": "loc",
             "start_line": 222,
             "end_line": 222,
-            "count": 26,
-            "count_u64": 26
+            "count": 28,
+            "count_u64": 28
           },
           {
             "type": "loc",
             "start_line": 223,
             "end_line": 223,
-            "count": 26,
-            "count_u64": 26
+            "count": 28,
+            "count_u64": 28
           },
           {
             "type": "loc",
             "start_line": 224,
             "end_line": 224,
-            "count": 8,
-            "count_u64": 8
+            "count": 7,
+            "count_u64": 7
           },
           {
             "type": "loc",
             "start_line": 225,
             "end_line": 225,
-            "count": 18,
-            "count_u64": 18
+            "count": 21,
+            "count_u64": 21
           },
           {
             "type": "loc",
             "start_line": 226,
             "end_line": 226,
-            "count": 18,
-            "count_u64": 18
+            "count": 21,
+            "count_u64": 21
           },
           {
             "type": "loc",
             "start_line": 227,
             "end_line": 227,
-            "count": 26,
-            "count_u64": 26
+            "count": 28,
+            "count_u64": 28
           },
           {
             "type": "loc",
@@ -8715,8 +8715,8 @@
             "type": "loc",
             "start_line": 414,
             "end_line": 414,
-            "count": 767,
-            "count_u64": 767
+            "count": 784,
+            "count_u64": 784
           },
           {
             "type": "loc",
@@ -11031,8 +11031,8 @@
             "type": "loc",
             "start_line": 13,
             "end_line": 13,
-            "count": 13652,
-            "count_u64": 13652
+            "count": 13664,
+            "count_u64": 13664
           },
           {
             "type": "loc",
@@ -132279,6 +132279,6 @@
       }
     ]
   },
-  "test_execution_time": 21000000000,
-  "timestamp": "2026-12-30T01:53:18.920822119Z"
+  "test_execution_time": 14000000000,
+  "timestamp": "2026-12-30T02:08:53.133675096Z"
 }
