@@ -93,7 +93,7 @@ jobs:
       # Build and archive only (dry-run): uploading to the release is left to
       # the caller, so this job needs no write token.
       - id: build
-        uses: taiki-e/upload-rust-binary-action@65ac4638d8fc11a4a41e95fa01280518c70ceb78
+        uses: taiki-e/upload-rust-binary-action@9c415d4c67bf4e6c1b9887d871740f1a1414200d
         with:
           bin: cccc
           target: ${{ matrix.target }}
