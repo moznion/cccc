@@ -130,11 +130,12 @@ enum GitIndexSource {
 impl LazyGitIndex {
     /// Prepare to read the git index of the worktree containing `root`.
     pub fn new(root: PathBuf) -> Self {
-        let source = if std::env::var("CI").is_ok_and(|v| !v.is_empty() && v != "false") {
-            GitIndexSource::Running(std::thread::spawn(move || git_index(&root)))
-        } else {
-            GitIndexSource::Pending(root)
-        };
+        let source =
+            if crate::THREADS && std::env::var("CI").is_ok_and(|v| !v.is_empty() && v != "false") {
+                GitIndexSource::Running(std::thread::spawn(move || git_index(&root)))
+            } else {
+                GitIndexSource::Pending(root)
+            };
         Self {
             index: std::sync::OnceLock::new(),
             source: std::sync::Mutex::new(Some(source)),

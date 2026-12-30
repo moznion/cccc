@@ -21,3 +21,8 @@ updates:
     directory: '/'
     schedule:
       interval: 'weekly'
+  # wasi-sdk, pinned as a container image in .github/wasi-sdk/Dockerfile.
+  - package-ecosystem: 'docker'
+    directory: '/.github/wasi-sdk'
+    schedule:
+      interval: 'weekly'

@@ -145,7 +145,8 @@ assert_eq!(report.functions[0].cognitive, 1);  // one `if`
 
 ## Install / build
 
-Prebuilt binaries for Linux, macOS, and Windows are attached to each
+Prebuilt binaries for Linux, macOS, Windows, and [WebAssembly](#webassembly)
+are attached to each
 [GitHub Release](https://github.com/moznion/cccc/releases). They are built on
 GitHub Actions with signed build provenance, and releases are immutable, so you
 can check that an archive was built from this repository's release workflow:
@@ -176,6 +177,41 @@ cargo install cccc-cli
 > dependencies, so `cccc-kt` is not published and `cccc-cli` is published without
 > its (default) `kotlin` feature. Use a GitHub Release binary or build from this
 > repository to analyze Kotlin.
+
+### WebAssembly
+
+Each release also carries `cccc-<tag>-wasm32-wasip1.tar.gz`: the same CLI as a
+single WASI (preview 1) module, `cccc.wasm`, for any runtime that implements
+WASI. With [wasmtime](https://wasmtime.dev/):
+
+```sh
+# --dir grants the module access to the directory it analyzes
+wasmtime run --dir . cccc.wasm src/
+```
+
+It takes the same arguments, reads the same `cccc.toml` and supports every
+language of the native binary, with these differences:
+
+- It only sees the directories the runtime grants it (`--dir` in wasmtime),
+  under the names they are granted as. With `--dir .`, pass paths relative to
+  the current directory: an absolute path, or one outside that directory, is
+  reported as `path does not exist`.
+- WASI has no threads, so files are analyzed one at a time and `--jobs` has no
+  effect.
+- It cannot run `git`, so the [results cache](#results-cache) validates files
+  by modification time and content only.
+- How deeply code may nest is bounded by the runtime's call stack. If a deeply
+  nested file stops the run with `call stack exhausted`, raise that limit
+  (wasmtime: `-W max-wasm-stack=8388608`).
+
+To build it from source, unpack a
+[wasi-sdk](https://github.com/WebAssembly/wasi-sdk/releases) release (the C
+toolchain for the bundled grammars) and run:
+
+```sh
+WASI_SDK_PATH=/path/to/wasi-sdk .github/scripts/build-wasm.sh
+# module at ./target/wasm32-wasip1/release/cccc.wasm
+```
 
 ## Usage
 

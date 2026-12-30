@@ -100,3 +100,48 @@ jobs:
         if: matrix.target == 'x86_64-pc-windows-msvc'
         run: |
           & "target/${{ matrix.target }}/release/cccc.exe" --lang ruby --format table crates/cccc-cli/tests/fixtures/sample.rb
+
+  # The WebAssembly build (wasm32-wasip1): wasi-sdk supplies the C compiler and
+  # libc for the vendored grammar and Prism sources.
+  wasm:
+    runs-on: ubuntu-latest
+    env:
+      WASI_SDK_PATH: ${{ github.workspace }}/.wasi-sdk
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Installs the toolchain pinned in rust-toolchain.toml.
+      - name: Install Rust toolchain
+        run: rustup toolchain install
+
+      - uses: Swatinem/rust-cache@770a4141d216c808f6a0edd5ce7e70f2a7731e2f # v2
+        with:
+          key: wasm32-wasip1
+
+      - name: Install libclang (bindgen)
+        run: sudo apt-get update && sudo apt-get install -y libclang-dev
+
+      - name: Install wasi-sdk
+        run: .github/scripts/install-wasi-sdk.sh "$WASI_SDK_PATH"
+
+      - name: Build
+        run: .github/scripts/build-wasm.sh
+
+      - name: Install wasmtime
+        uses: taiki-e/install-action@17db32337b3715288dea8304bf85edea507ed2df # v2.91.4
+        with:
+          tool: wasmtime
+
+      - name: Build the native binary to compare against
+        run: cargo build --release --locked -p cccc-cli
+
+      # The wasm module must score every source file in this repository (each
+      # bundled language's fixtures and fuzz seeds included) exactly as the
+      # native binary does.
+      - name: Compare the wasm binary's report with the native one
+        run: |
+          wasmtime run --dir . target/wasm32-wasip1/release/cccc.wasm \
+            --format json crates > wasm.json
+          target/release/cccc --format json crates > native.json
+          jq -e '.summary.file_count > 0' wasm.json
+          cmp wasm.json native.json
