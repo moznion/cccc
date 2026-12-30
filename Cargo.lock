@@ -594,11 +594,12 @@ dependencies = [
 
 [[package]]
 name = "gosyn"
-version = "0.2.16"
+version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "350e29fa9fb4759668da89361c310417de0757b8152bf7a5e6da2210a72d97b8"
+checksum = "615d32c4747ae6af49a124408c80b60639f5de3c3df8499a22390c278c521595"
 dependencies = [
  "anyhow",
+ "memchr",
  "strum",
  "thiserror",
  "unic-ucd-category",

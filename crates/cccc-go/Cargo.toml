@@ -11,4 +11,4 @@ description = "Go (gosyn) adapter that lowers source into the cccc-core complexi
 [dependencies]
 cccc-core = { workspace = true }
 # Pure-Rust Go syntax parser (no C toolchain), so cross-compilation stays clean.
-gosyn = "0.2.10"
+gosyn = "0.3.0"
