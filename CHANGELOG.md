@@ -1,5 +1,24 @@
 # Changelog
 
+## [v1.12.0](https://github.com/moznion/cccc/compare/v1.11.1...v1.12.0) - 2026-12-30
+
+- build(deps): bump Swatinem/rust-cache from 770a4141d216c808f6a0edd5ce7e70f2a7731e2f to 40880b8e0c0c94957362ab1608d2c2b424e2f026 by @dependabot[bot] in https://github.com/moznion/cccc/pull/287
+- build(deps): bump the oxc group with 6 updates by @dependabot[bot] in https://github.com/moznion/cccc/pull/289
+- build(deps): bump ts-parser-perl from 2.1.3 to 2.1.4 by @dependabot[bot] in https://github.com/moznion/cccc/pull/290
+- build(deps): bump tree-sitter-python-orchard from 0.6.1 to 0.6.2 by @dependabot[bot] in https://github.com/moznion/cccc/pull/291
+- build(deps): bump tree-sitter from 0.27.2 to 0.27.3 by @dependabot[bot] in https://github.com/moznion/cccc/pull/292
+- build(deps): bump proc-macro2 from 1.0.107 to 1.0.109 by @dependabot[bot] in https://github.com/moznion/cccc/pull/293
+- build(deps): bump taiki-e/install-action from 2.91.4 to 2.91.10 by @dependabot[bot] in https://github.com/moznion/cccc/pull/288
+- feat: build and run cccc as WebAssembly (wasm32-wasip1) by @moznion in https://github.com/moznion/cccc/pull/294
+- build(deps): update Swatinem/rust-cache requirement to 40880b8e0c0c94957362ab1608d2c2b424e2f026 by @dependabot[bot] in https://github.com/moznion/cccc/pull/297
+- build(deps): bump taiki-e/install-action from 2.91.4 to 2.91.10 by @dependabot[bot] in https://github.com/moznion/cccc/pull/296
+- build(deps): bump taiki-e/upload-rust-binary-action from 65ac4638d8fc11a4a41e95fa01280518c70ceb78 to 9c415d4c67bf4e6c1b9887d871740f1a1414200d by @dependabot[bot] in https://github.com/moznion/cccc/pull/298
+- build(deps): bump proc-macro2 from 1.0.109 to 1.0.112 by @dependabot[bot] in https://github.com/moznion/cccc/pull/299
+- build(deps): bump gosyn from 0.2.16 to 0.3.0 by @dependabot[bot] in https://github.com/moznion/cccc/pull/300
+- build(deps): bump serde_json from 1.0.154 to 1.0.157 by @dependabot[bot] in https://github.com/moznion/cccc/pull/301
+- build(deps): bump toml from 1.2.2+spec-1.1.0 to 1.2.3+spec-1.1.0 by @dependabot[bot] in https://github.com/moznion/cccc/pull/302
+- build: revert the workspace version to 1.11.1 by @moznion in https://github.com/moznion/cccc/pull/304
+
 ## [v1.11.1](https://github.com/moznion/cccc/compare/v1.11.0...v1.11.1) - 2026-12-27
 
 - feat(raku): publish cccc-raku to crates.io and enable Raku by default by @moznion in https://github.com/moznion/cccc/pull/285
