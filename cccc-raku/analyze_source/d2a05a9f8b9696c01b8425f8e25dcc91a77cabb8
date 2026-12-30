@@ -1,0 +1,8 @@
+#ues, used by integraor(+1) + nested for(+2) + nested `if` modifier(+2) + labelled ne]xtr 7
+# Cyognitive: given(+0) = + for + for + if = 4
+sub  {
+    if $a && $b {
+        return "both";
+    }
+    return "not";
+}

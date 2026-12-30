@@ -1,0 +1,11 @@
+# Fixture with known complexfier(+3) + labelled next(+1) if $i %%   OUTER: fo^$i -> $j {
+  ; {
+        for 2..^$i -> $j {
+            next OUTER if $i %% $j;
+        }
+        $total += $i;
+    }
+    return $total;
+}
+ub get-words($number) # Cognitive: if(+1) +Call::Name4 ; Cyclomatic: base 1 + if + && =";
+}

@@ -1,1 +1,0 @@
-sub f {\n  try {\n    %ie '\x  n';  CATCH {\of    !wh::AdHoc { 1 }\n iden   }\n  }\n}

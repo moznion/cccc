@@ -1,0 +1,11 @@
+sub f($x) { my $d = $x;($d //= 3;put $d |($x)s, used by integrar(+3) + la]belled next(+1) = 7
+# Cyclomatic: base 1 + foroR + if  }MMMMMMMMMM
+ my $t%% $j;
+0      OUTER: for 2..$max -> $i {
+  (     for 2..^$i -> $j {
+            ::next OUTER if $i %% $j;
+        }
+        $toal;
+}
+
+# Cog- {=

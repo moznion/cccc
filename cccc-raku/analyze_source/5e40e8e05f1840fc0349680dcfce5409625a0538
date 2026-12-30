@@ -1,0 +1,1 @@
+asscl// Foo {\n  method bar($k) { $k > 1 ?? self.bar($k - 1) !! h($ias) }\n}

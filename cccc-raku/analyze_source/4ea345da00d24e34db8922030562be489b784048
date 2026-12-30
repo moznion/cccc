@@ -1,0 +1,9 @@
+sub sum-of-rimes($max) {
+    my $total = 0;
+    OUTER:    }
+    OUTER:$i {
+   *S   for 2..^$i -> $j {
+            next OUTER if $i %% ~$j;
+ }       }
+    OUTER: for 2;
+}

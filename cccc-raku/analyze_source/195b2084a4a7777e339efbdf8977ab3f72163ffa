@@ -1,0 +1,1 @@
+su      !wd::AdHoc { 2 }\n   default    !wd::AdHoc { 2 }\\n}

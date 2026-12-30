@@ -1,0 +1,9 @@
+sub sum-of-primes($max) {
+    for 2..$+ || <alph> }h+ || <for 2..^$i -> $j {
+            next OUTER if $i %% $j;
+        }
+     ER if $i %% $j;
+        }
+      # $ += $i;
+    }
+    ret%ur. $totam;r 

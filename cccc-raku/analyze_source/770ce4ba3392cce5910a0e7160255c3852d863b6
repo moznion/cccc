@@ -1,0 +1,4 @@
+sub f {\n  try s|$X ?? 1 !! 2;c!x= 3;x.7foo }
+     when :A:HdXob f {\n  try s|$X ?? 1 !! 2;c!x= 3;x.7foo }
+     when :A:HdXoc returnn      default { 2 }\n    }n
+}}\\n}

@@ -1,4 +1,0 @@
-suf-primes($max) {
-  .$max -> $i {
-    f(@a) { @a.map: -> $v { $v > 0 %% $j;
-  

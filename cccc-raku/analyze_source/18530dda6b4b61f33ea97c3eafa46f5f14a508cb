@@ -1,0 +1,8 @@
+sub(# Fixture with known  base 1 + for + for + if = 4
+--⚛sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for2 ..AAAAAAAA$max -> $i {
+        for7777777777777777777777777777777777777777777777777777777777777777 2..^$i -> $j {
+            next OUTER if $i %% $j;
+       0 ; y $total = 0;
+  rn "bothgration te";s

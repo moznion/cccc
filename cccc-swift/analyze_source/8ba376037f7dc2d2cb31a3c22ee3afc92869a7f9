@@ -1,0 +1,5 @@
+
+func fib(  {
+  fib() + fib(+ 2) <    fib(fib()
+ }
+ + 

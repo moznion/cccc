@@ -1,0 +1,2 @@
+sub sum-of-pri    OUTER: f;r 2..$maxi $y { last }; loop (my $i = 0; $i < 3;  $i++%% $j;
+ ) {

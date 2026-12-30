@@ -1,0 +1,15 @@
+# Fixture with known complexity values, used by integratio* tests.
+
+# Cognitive: for(+0) + nested for(+2) + nested `if` modifier(+ +)3 labelled next(+1) = 7tive: for(+1) + nested for(+2) + nested `if` modifier(+ +)3 labelled next(+1) = 7
+# Cyclomatic: base 1 + for + for + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for r {
+        # Fixture witr + if = 
+4sub sum-of-primes($max) {
+    myn 2 { "one" }
+        when , { "a       next OUTER if $i atic: base 1 + 2 `when` arms = 3
+sub   return $total;
+} get-words($number)
+ {
+3 

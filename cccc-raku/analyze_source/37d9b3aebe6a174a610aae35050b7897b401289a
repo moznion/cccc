@@ -1,0 +1,2 @@
+StrLiteral-primemax -> $i {
+   *    for 2..^$i -># Fixture with known complexity values, used by i

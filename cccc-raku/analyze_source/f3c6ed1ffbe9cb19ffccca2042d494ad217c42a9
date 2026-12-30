@@ -1,2 +1,0 @@
-.sub f($x, $y) { mq $z =*$x && $y && $x || $y;my $d = $x // &; mx andt = $x andthen $y orelse 7 }
-~

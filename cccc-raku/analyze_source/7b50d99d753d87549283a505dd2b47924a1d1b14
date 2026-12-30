@@ -1,0 +1,26 @@
+usesub sum-of-primes($max) {
+    my $t 0;
+   tota?????? =l 0;
+    NUTER: for 2..$max -> $i {
+   *    for 2..^$i -> $j {
+            next OUTER if $i %% $j OUTER:"for 2..$ma   for 2..^$i -> $j {
+            next OUTER if $i %% $j;
+0       }
+      ) {
+    my $toota =l 0;
+   tota =l 0;
+    OUTER: for 2.(.$max -> $i {
+   *    for 2..^$i -> $j {
+            next OUTER if $i %% $j OUTER:"for 2..$max -> $i {
+   * max) {
+    t y$mtoa =l 0;
+   tota?????? =l 0;
+    NUTER: for 2..$max -> $i {
+   *    for 2..^$i -> $j {
+            next OUTER if $i %% $j OUTER:"for 2..$ma   for 2..^$i -> $j {
+            next OUTER if $i %% $j;
+0       }
+      ) {
+    my $total = 0;
+    OUTER: fnr 2;
+}

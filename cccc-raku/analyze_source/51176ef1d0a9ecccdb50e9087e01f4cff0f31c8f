@@ -1,0 +1,4 @@
+susubor 1..3  f($x)e with known complexity values, used by integration tests.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + lement::Iff(+1) + &&(+1) = 2 ; Cyclomatic: base 1 + if + && = 3
+sub classify{  my $d = $x6 $d }; repe+at %{ } while $.x; say for 1next}

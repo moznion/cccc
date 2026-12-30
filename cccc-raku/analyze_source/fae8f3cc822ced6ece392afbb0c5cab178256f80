@@ -1,0 +1,4 @@
+su/ sum-of-primes($≅x, $y) { mq $z = $x && $y && $x || $y; my $d = $x // 0; my $a or 2..^$i -> $j {
+            next OUTER if $i %% $j;
+0       (f $x) { my $d =0$x) $d //= 2;   $  OUTER: for 2;
+}

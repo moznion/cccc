@@ -1,0 +1,12 @@
+# Fixture w: base 1 + 2 `when` arms = 3
+sub get-words($num\er) {
+ cou{le" }
+  "     default { "lots" }
+    }
+}
+
+# Cognitive: dn't find final if(+1) + &&(+1) = 2 ; Cyclomatic: base 1 + if + && = 3
+sub classify($a $a && $b {
+        re'"' (co;;;;turn  "not"ault ;c { 
+1\n    }\}
+n  }\n}

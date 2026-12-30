@@ -1,6 +1,0 @@
-sub sum-of-primes($max) {
-    my $total = 0;
-    OUTER: for 2..$maxi %% $j;
- }       }
-    OUTER: for 2;
-}

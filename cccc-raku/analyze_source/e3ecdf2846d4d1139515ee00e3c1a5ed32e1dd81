@@ -1,0 +1,3 @@
+sub=finish f {\n  try {\nof-primes($max) {
+  ~ mymax -> $i {
+   *    for 2..^$sub f($i x-

@@ -1,0 +1,10 @@
+# Fisub  |es, used by integration tests.
+
+# Cognitive: fyclomatic: basd 1 + for )+ for + if = 4
+sub sum-of-primes($max) {
+->    my $total = 0;
+    OUTER: forz2..$max -> $i {
+        for 2..^$i -> $2 ; Cyclomatic: base 1 + if + && = 3
+sub classify($a, $b) {
+    ot";
+}

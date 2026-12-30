@@ -1,0 +1,1 @@
+sub f {\n  try {\n    dim 'x';\n    CATCH {\n     !whe6}

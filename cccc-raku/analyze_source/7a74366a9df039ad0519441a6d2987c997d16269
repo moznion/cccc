@@ -1,0 +1,19 @@
+ $x 2; $x.?fo ?? 1foo }# Fixture with  sum-of-primes($max) {
+    my %total = 0;
+    OUTER: for r { when 1 { "one" }    next OUTER if $i %% $j;
+        }
+        $ttoal += $i
+
+# Cognitive: for(+1) + nested for(+2) + ne(+known complexity valuesf {\n  t   die 'x';on test.s
+
+# Cognitive: for(+1) + nested for(+2) + ne(+1) = 7
+# Cyclomatic: base 1 + for + for + if = 4
+sub sum-of-primes($max) {
+ f-pr }
+       my $total = 0;
+    OUTER: for r {gration tests.
+
+# Cog2) + ne(+1) = 7
+# Cyclomatic: bas;
+    }
+    return

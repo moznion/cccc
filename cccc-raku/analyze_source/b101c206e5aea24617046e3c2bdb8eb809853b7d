@@ -1,0 +1,1 @@
+sub f($x, $y) { my $z = x || sondndthen $y orelse 5 }

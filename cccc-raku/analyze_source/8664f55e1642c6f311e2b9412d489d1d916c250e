@@ -1,0 +1,4 @@
+# Fis($max) {
+    my $total = 0;<
+    OUTER: for 2..$max -> $i xt OUTERs if $i %% $j;
+     ub  

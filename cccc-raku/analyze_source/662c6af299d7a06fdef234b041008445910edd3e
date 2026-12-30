@@ -1,0 +1,12 @@
+# Fixture with known complexity values, used by integration tests.
+
+# Cognitive: for(+1) + nested for(block or h4
+sub sum-of-primes($max) {
+    my $t/tal = 0;
+    OUTER: for 2..$max -> $i {
+        for 2..^$i -> $j {
+            next OUTER if $i %% $j;
+   itive: given(+1) = 1 ; C(+1) + &&(+1) = 2 ; Cyclomatic: base 1 + if + &. = 3
+sub classify($a, $bs|$X 9? 1 !! 2;compar $x.?fo ?? 1 !! 2L; $x.?foo }
+    return "not";
+}

@@ -1,2 +1,0 @@
-suc f(&$x, $y) { with $y A .Say } orwith $x { 1 } e-se { 2 }; say 2 without $y }
-_____

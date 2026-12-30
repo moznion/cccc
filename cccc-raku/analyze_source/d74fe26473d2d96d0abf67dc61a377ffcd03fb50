@@ -1,0 +1,1 @@
+sub f(:_) { @a.map: -> erator,! 0 } }

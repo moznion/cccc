@@ -1,0 +1,8 @@
+sub f($s{
+        return "both";
+    }
+    return "n {
+        return "both"   if ;
+    }ArgListreturn "not";
+}
+

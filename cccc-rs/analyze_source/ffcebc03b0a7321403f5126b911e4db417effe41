@@ -1,0 +1,6 @@
+         fn f() {    fn f() {
+   ||||||||||||||||f()|||| |||||||yyyyyyyyyyyyyyyyyyyyyyyyqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqyyyyyyyyyy||||||||||||||yyyyyyyyyyyyyyyyyyyy||||||||f|()||R||| x    |||||||||||||||||breac|N|()||R|||||f|N|()||R|||| x    ||||||f||||| |||||||||||||||||break|N|()||R|||||f|N|()||R|||| x    ||||||f||||||f()|||| ||||||yyy||||||||||||||break|N|()|yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy||||||||||||||yyyyyyyyyyyy|(f())||(f())||R|yyyyyyyy||| |||||yyyyyyyy  ||||||f||||||f()|||| ||||||||||||f()|||| |||||||||||||||||||||||||||f()||f()|||| ||||||||||||||||||f|()||R|    ! ||| |||||R||| x    |
+   (n - 0)
+      }
+}
+           

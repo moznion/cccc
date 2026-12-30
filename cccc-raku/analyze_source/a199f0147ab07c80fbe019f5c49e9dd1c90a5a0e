@@ -1,0 +1,6 @@
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 2..$max -> $i {
+      (y $d = $x // 1; my P$aelse 3 }ost
+fixd  for 2..^$i -> $t for(+1) + nested fory $d //} 3;stb f $d($x) //= 3c/} 3;stb f | { ym $total;
+}

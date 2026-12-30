@@ -1,0 +1,11 @@
+# Fixture wed by integration tests.
+
+# 
+    if $a && $b {
+        return "both";
+    }
+    return "n {
+        return "both";
+    }
+    return "not";
+}

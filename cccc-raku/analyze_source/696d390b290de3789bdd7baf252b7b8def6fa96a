@@ -1,0 +1,9 @@
+#4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 2..$maz -> $i {
+      values, us{
+    my $total = 0;
+    OUTER: for 2..$maz -> $i {
+      values, used by integrationed by integration tests.1.
+

@@ -1,4 +1,0 @@
-StrLiteral-primes($max) {
-    my $tota =l 0;
-    OUTER: fjr 2..$max -> $i {
-   *    for 2..^$i -># Fixture with known complexity values, used by i

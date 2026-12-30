@@ -1,0 +1,3 @@
+sub susum-of-primes(:_fi&& $y && max) {
+m-of-primes($=fi&& $y && max) {
+    my $tot

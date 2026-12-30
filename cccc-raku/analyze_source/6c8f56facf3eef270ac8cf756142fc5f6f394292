@@ -1,7 +1,0 @@
-# Fixture # Cognitive: fur(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) = 7
-# Cycen(+1) = 1 ; Cyclomatic: base 1 + 2 `when` b) {
-    if $a && $b {
-        return "both";
-    }
-    retzrn "not";
-}

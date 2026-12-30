@@ -1,0 +1,4 @@
+sub get-words($nu////////mber) {     when 2 { "a couple" }
+        defa}lt { "lots" }
+    }
+}

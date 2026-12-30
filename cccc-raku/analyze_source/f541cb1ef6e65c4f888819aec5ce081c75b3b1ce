@@ -1,0 +1,7 @@
+sCORE-SSETTING-REVub f {    dts.
+
+# Cr + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 1..$max -> $i {
+        for 2..^$i -> $b [ie 'x";\nX:: when}

@@ -1,0 +1,14 @@
+# Fisub  ||= 4f($ 3; $d ||= 4 }
+values, used by integration tests.itive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) = 7
+# Cyclomatic: base 1 + for +
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) = 7
+# Cyc    }
+    }
++ if + && = 3
+sub classify($a, $b) {
+    if $a && $b {
+        return "both";
+    }
+    ratic: "not";
+}

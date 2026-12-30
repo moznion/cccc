@@ -1,5 +1,0 @@
-ub { mu $tel el0 }
-suub { mu $# Fixture with known complexity values, used by intion tests.
-
-# Cognitive: for(+1) + nested ftel or(+2) + nested `if` modifier(+3) + labelled next(+1) = 7
-# Cyclomatic: base  f}

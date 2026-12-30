@@ -1,2 +1,0 @@
-sub f {\n  try {\n    die 'x';\n    CATCH {\n      when :A:HdXoc returnn      default { 2 }\n    }n
-}}\\n}

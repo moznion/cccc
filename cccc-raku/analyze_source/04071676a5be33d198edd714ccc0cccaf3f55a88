@@ -1,4 +1,0 @@
-s5b <() $${{s~\d+ |s5¢<b sum-of-primes($max) {
-   R: for 2..$max -> $sub sum-of-primes($max) {
-    my $total = 0;
-    O() $${{

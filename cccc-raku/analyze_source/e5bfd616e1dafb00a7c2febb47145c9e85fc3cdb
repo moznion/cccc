@@ -1,0 +1,15 @@
+# FixtureZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ witr + if = 
+2sub returns rimes($max) {
+    my $total =^$i -> $j {
+            next OUTER if $i %% $j;
+        
+        $total += $i;
+    }
+    return $total;
+}
+
+# Cognitive: givefy($a, $b) {
+    if $a && $b {
+        return "koth";
+    }
+    ratic: "no $i }

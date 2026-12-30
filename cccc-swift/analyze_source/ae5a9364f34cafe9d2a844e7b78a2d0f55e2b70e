@@ -1,0 +1,99 @@
+
+            func f(a: Bool) {
+         outer: while a {
+        r
+                }
+                while a {
+                    break
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  }
+                  }
+                while a {
+                break
+                  }
+             func f(a: Bo     uter: while a {
+                    break outer
+                }
+     while a {
+                                while a {
+                  r: while a {
+                }
+         reak outer
+                }
+                while a {
+           break
+       er
+       reak
+           }
+                  }
+                while a {
+                break
+                  }
+             func f(a: Bo     uter: while a {
+                    break outer
+                }
+     while a {
+                                while a {
+                  r: while a {
+                }
+         reak outer
+                }
+                while a {
+           break
+       er
+                }
+                while a {
+                    break
+           }
+                  }
+                while a {
+                           while a {
+                    break
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  }
+                  }
+                while a {
+                break
+                  }
+             func f(a: Bo     uter: while a {
+                    break outer
+                }
+     while a {
+                                while a {
+               }
+                while a {
+           break
+       er
+       reak
+           }
+                  }
+                while a {
+                break
+                  }
+             func f(a: Bo     uter: while a {
+                    break outer
+                }
+     while a {
+                                while a {
+                  r: while a {
+                }
+         reak outer
+                }
+                while a {
+           break
+       er
+                    r: while a {
+                }
+         reak outer
+  while a {
+               }
+         reak outer
+                }
+                while a {
+           break
+          }
+      while stouter: while a {
+                    outer
+                }
+             }
+                   break
+hi var name = ""
+ l     e  

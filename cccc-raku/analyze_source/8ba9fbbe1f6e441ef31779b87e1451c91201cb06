@@ -1,2 +1,0 @@
-sub f {\n  try {\n    die 'x";\n    CATCH {\n      when X::AdHoc return {\n  try {\n    die 'x";\n    CATCH {\n      when X::AdHoc returnn      defaunt { 2 }\n   n      defaunt { 2 }\n    }\n}
-}\n}

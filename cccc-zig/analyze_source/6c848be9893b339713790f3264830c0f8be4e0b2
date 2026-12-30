@@ -1,6 +1,0 @@
-
-fn cify(v8) o{return switch (e) {
-   1 => "to",else => "any",
-     1 => "two",else => "many",
-   };
-}

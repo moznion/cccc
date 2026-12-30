@@ -1,0 +1,8 @@
+
+Module P
+  Sub M()
+#If DE!Xged
+    Default Public Property Iteg("a")
+#ElTa(
+#Else
+nle

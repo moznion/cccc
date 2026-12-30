@@ -1,0 +1,5 @@
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 2..$max -> $i {
+        fod($x) //= 3c/} 3;stb f | { ym $total;
+}

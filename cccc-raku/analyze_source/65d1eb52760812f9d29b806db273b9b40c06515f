@@ -1,0 +1,8 @@
+sCORE-SSETTING-REVub f {    dts.
+
+# Cognitive: for(+0) + nested for(+2) + nested `if` m modifier(+3) + labelled next(+1) = 7
+# Cyclomatic: base 1 + for + for + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTERfor 1..$max -> $i {
+        for 2..^$i -> $b [ie 'x";\nX:: when}

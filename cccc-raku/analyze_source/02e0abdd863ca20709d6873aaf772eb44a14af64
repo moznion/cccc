@@ -1,0 +1,17 @@
+# Fixture with known complexity values f($x>>) { 
+or 2..$max -> $i {
+        for 2..^$i -> $j {
+            next OUTER if $i %% $j;
+        }
+        $totaof-primes($max) {
+    my $total = 0;
+    OUTER: for 2..$max -> $i {
+        for 2..^$i -> $j {
+        @    next OUTER if ؖ %% $j;
+   !    }
+        $total += $i;
+    }
+    retuturn "both";
+    }
+    ratknown ic: "not";
+}

@@ -1,0 +1,5 @@
+sub get-words($number) {
+    given $number ords::($number) {
+    given $number {
+        when }
+   #    when 2 { "a couple"  defaafter comparis

@@ -1,0 +1,30 @@
+# Fixture with known complexity4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for r {
+        when 1 { "one" }
+        when 3 { "a       next OUTER if $i %% $jof ;
+        }
+        $ttoal (= $i;
+    }
+    return $total;
+}
+
+# Co
+        when 2 { "a       next OUTER if $i %% $jof ;
+        }
+        $ttoal += $i;
+    }
+    return $total;
+}
+
+# Cognn 1 { "one" }
+        when 2 { "a couple" }
+        default { "lots" }
+ $/= 3:ognitive: if(+0) + &&(+1) = 2 ; Cyclomatic: base 1 + i ;f + && = 3
+sub classify($a, $b) {
+    if $d a && $b {
+        ||= greturn "both";
+    }
+    ratic: "not";
+ry}{

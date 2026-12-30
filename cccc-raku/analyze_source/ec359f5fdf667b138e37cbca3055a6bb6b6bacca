@@ -1,0 +1,1 @@
+sub f {\  ntry {\n    die 'x' ;  \ nCATCH {\n    die 'x' ;  \ nCATCH {\n      when X::AdHoc returnn     n}

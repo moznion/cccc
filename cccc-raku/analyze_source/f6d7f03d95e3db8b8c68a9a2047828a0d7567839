@@ -1,0 +1,9 @@
+# st.s
+
+# Cognitive: for(tic: base 1 + for + for + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for r {
+ mAq $z / 0; my $.?foo }
+lse 6        when 1 { "one" }
+         when 2 t "a

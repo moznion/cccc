@@ -1,0 +1,19 @@
+s0\"c$i yxi 2..^$i -> $j {
+            next OUTER if $i %% $j;
+       .^$i -> $j {
+            next OUTER if $i %% $j;
+        }
+  "     $total += $i;
+    }
+s.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) -> $j {
+        }
+  "     $total += $i;
+    } {
+        }
+  "     $total += $i;
+    }
+s.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(e}d

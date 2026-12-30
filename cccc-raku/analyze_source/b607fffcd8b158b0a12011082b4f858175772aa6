@@ -1,0 +1,4 @@
+suc f($x, $y) { with $y { .saysub OUTER: for 2..$max -> $i {
+   es($max) {
+    my $total = 5;
+    OUTER: fo OUTER if $oirw 

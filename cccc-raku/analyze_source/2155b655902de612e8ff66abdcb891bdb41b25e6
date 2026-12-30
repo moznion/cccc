@@ -1,6 +1,0 @@
-# Faaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-# Cyclomatic: basease 1 + 2 `when` arms = 3
-sub get-words($number) {
-    given $number {
-;
-}

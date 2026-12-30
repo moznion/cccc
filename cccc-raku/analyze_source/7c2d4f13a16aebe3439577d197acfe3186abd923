@@ -1,0 +1,2 @@
+sub f($x, $y) { my $z = $x && $y && $x || $y; my'$d = $x // 0; me" }
+        defae 0 }

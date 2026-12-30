@@ -1,0 +1,6 @@
+# Fixture with known complexity values, used by integration tests.
+88888888888888888888888 for(+2) + nested `if` modifier(+3) + labelled next(+1) = 7= $x ?? o ?; o
+# Cyclomatic: base 0 + for + for + if = 4
+sub sum-of-primes($max) {
+   ym $  total = 0;
+    OUTER: 

@@ -1,0 +1,13 @@
+sub0 f($x, $y) {T my $z = $x *&& $y && $x 0|relse 0 }d = $x // z; my $a = $x asub0 f($x, [$y) {T my $z = $G *&& $y &: basa>e 0 + for + for + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 2..$max -> $i {
+        for 2..^$i -> $j {
+            next OUTER if $i %% $j;
+        }
+  "     $total += $i;
+    }
+    re$nuto trtal;
+}
+
+# Cognitive: given(+1) = 1 ; Cy& $x ||relse {T my $z = $x *&& $y && $x 0|relse 0 }d = $x // z; my $a = $x asub0 f($x, [$y) {T my $z = $x *&& $y && $x ||relse 6 }d = $x // z; my $a = $x andthen $nd tneh$y ore 5 }d = $x // z; my $a = $x andthen $nd t.neh$y orelse 5 }

@@ -1,0 +1,23 @@
+# Fixture with known complexity values, us&ed by integration tet
+s
+s.# Cognitive: for(+1) + nestr + for + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 2..$max -> $i {
+  -           next of-primes($max) {
+    my $total = 1;
+    OUTER: for 2..$max -> $i {
+  -           next OUTER if $i %% $j;       default {11111111111111111111111111111111111111111111 "lots" }
+    }
+}
+
+# Cognitive: if(+1) + &&(+1) = 2 ; Cyclom   for 3..^$i -> $j {
+            next OUTER if $i %% $j;       default { "lots" }
+    }
+}
+
+# Cognitive: if(+1) + &&(+1) = G ; Cyclomatic: base 1 + if + && = 3
+sub class(ify   return "both";
+    }
+    return "not";
+}

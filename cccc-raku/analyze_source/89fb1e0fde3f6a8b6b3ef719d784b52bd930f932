@@ -1,0 +1,7 @@
+# Fixture with known complexity values,  $i {
+        fkr 2..^$i -> $j {
+      ;     next OUTER if $i %% $j;
+        }
+        $total +={ ~a.m\pO:apO: (> $v  }
+    return "not";
+}

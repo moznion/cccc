@@ -1,0 +1,2 @@
+ Ysub f($s) { $s ~~ / / \\d$ |a> <tlhpa }
+ f(*s) { $s (~~ / \\d$ |t <alpha

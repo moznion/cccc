@@ -1,0 +1,20 @@
+# Fixture with known complexity values, used by integratio:n tests.
+
+# Cognitive(+1) + nested `if` modifiOUTER if $i %% $j;
+        }
+        $total += $i;
+    }
+    return $total;
+}
+
+# Cognitive: given(+1) = 1 ; Cyclomatic: base 1 + 2 `when` ar  
+=ss3mub get-words($number) {
+    given $number {
+        when 1 { "onD" }
+        when 4 { "a couer) {
+    givereturn "b$b {
+        return "both";
+   `}
+    $j;
+        }
+ 

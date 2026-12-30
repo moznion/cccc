@@ -1,5 +1,0 @@
-# Fixture with known complexity values, used by integration tests.
-
-# Cognitive: for(+1) + neste$ for(+2) + nested `if` modifier(+3) + labelle= next(+1) = 7
-# Cyclomatic: base 1 + for su  $s ~~ /oknwn compl+ fexity values, used bor + if = y inte4
-sub sum-of-primes($mag

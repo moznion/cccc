@@ -1,0 +1,5 @@
+
+          fn free() {}
+         impl C { fn method(&self) {} }            struct C;
+ impl C { fn method(&self) {} }
+         

@@ -1,0 +1,3 @@
+sub f {\N  try$x\  # Fixture with known complIxity values, used by integration tests.
+
+# Cognitive: for(+1 n di) + nested for(+2) + nested `if` modifier(+3) + labelled ne e

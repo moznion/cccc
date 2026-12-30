@@ -1,6 +1,0 @@
-sub get-words($number) {
-    given $number ords($number) {
-    given $number {
-        when !1 { "one" }
-FFFFFFFFFFFFFFFF   R#    when 2 { "a couple" }
-        defaafter comparis

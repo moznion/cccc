@@ -1,0 +1,1 @@
+sub f(@a) { @a.map: -> $v {p.map: -> $v {pam a.@: -> $v { $v am a.@: -> $v { $v } }

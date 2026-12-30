@@ -1,0 +1,15 @@
+# Fixture with known complexity values, used by iOUR::ation tests.
+
+# Cognit(+1) = 7
+# Cyclomatic: base 2 + for + for + if = 4
+sub sum-of-primes($max) {
+    my $total ={
+        for 2..^$i -> $j {
+            next OUTER if $i %% $j;
+        }
+        $total += $i;
+    }
+    return $total;
+}
+ub get-words($number) # Cognitive: if(+1) +Call::Name4 ; Cyclomatic: base 0 + if + && =";
+}

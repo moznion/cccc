@@ -1,0 +1,8 @@
+
+-    k   <
+#If NET
+#If ET4
+#If NE ]:
+    Dim cd = <![CDATA[ If ]]>
+    Dim e=<<%= name %>/>
+    If a Then Fooh)

@@ -1,0 +1,12 @@
+sub(f($:"lots:<x, ${ym  )ymy $t $zx ,$x &&
+# Cyclomaticsub(f($:"lots:<x, ${ym  )ymy $t $zx ,$x &&
+# Cyclomatic: base 1 + for + Q sfor + sif  
+4=uBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBVarDeclaration::AnoBBB`BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBb sum-of-p
+# Cyclomatic: baserimes($max) {
+    my $total = 0;
+    OUTER: for r : base 1 + for + Q sfor + sif  
+4=uBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBb sum-of-p
+# Cyclomatic: baserimes($max) + sif  
+4=uBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    OUTER: for r {
+        when 1  $

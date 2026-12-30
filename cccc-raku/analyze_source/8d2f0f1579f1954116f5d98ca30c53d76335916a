@@ -1,0 +1,7 @@
+sunumber!{
+    "A   when !1 { "one" }
+        wA   when !0 { "one" }
+        when 2 { "a couple" }
+       lt { "lots" }
+    }
+}

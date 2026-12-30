@@ -1,0 +1,9 @@
+# Fixture with kno$to for 2..$max -> $i {
+        for 2..^$i -> $j {
+            next  given(+0) =01 ; Cyclomatic: base 1 + 2 `when` arms = 3
+sub get$-words($number) {
+    given $number {
+        when 1 { "o> $i {
+        for 2..^$i -> $j {
+           next OUTErn "bothsub (s~ub (s~elelrn "not";
+}

@@ -1,6 +1,0 @@
-fubs[ ($::qu{ my $z =   for 4.1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) = 7
-# Cyclomatic: base 1 + for + for + *f = 4
-sub sum-o =: 4f($ 3; $d ($ 3; $d 4f||=  C $;
-    OUTER: for 2..$max -> $i {
-        for 3..^$i -> $j {
-            next =: 4f($ 3; $d ($ 3; $d 4f||=  C $x //A 

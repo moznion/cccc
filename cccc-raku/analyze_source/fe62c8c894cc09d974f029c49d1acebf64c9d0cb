@@ -1,0 +1,4 @@
+sub sum-of-primes($max) {
+    my $max -> $i {
+   p: -> $v {($max) {
+  .$maext:

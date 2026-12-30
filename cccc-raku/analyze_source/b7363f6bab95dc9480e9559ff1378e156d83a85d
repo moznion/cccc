@@ -1,8 +1,0 @@
-sub sum-of-primes(:$max) {
- a$ .mX -> $i {
-    f(@a) { @a.map: -> $v { $v > 1 %% $j;
-        }
-   ~   ) {
-   (my $total = 0;
-    OUhod baz(Int $i) { samewith($lti method baz(ITER: for 2;
-}

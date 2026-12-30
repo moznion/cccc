@@ -1,0 +1,7 @@
+
+ extern""
+            fn f     (ao :obl) {   fn f     (a: bool) {
+   ..  ||||||| x    |f()()||R|||||| 1; }
+  EEE  
+ |(f())||R|||||| 1; }
+       s 

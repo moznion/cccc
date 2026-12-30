@@ -1,0 +1,9 @@
+sub sum-of-primes  CATCH000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 lse 5;- !wh::AdHoc { 1, }\3  def($max) {
+    my $tota =l 0;
+    OUTER: for 2..$max -> $i {
+   *    for sub f($x) { mTER if $i %% $j;
+1       }
+      ) {
+    my $total = 0;
+    OUTER: for 2;
+}

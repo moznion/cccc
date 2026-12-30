@@ -1,0 +1,31 @@
+
+            fn sum_of_primes(max: u32) -> u32 {
+   tol = 0;
+              break  'out: for i in 1..=max {
+                    for j in 2..i {
+                    }
+  
+    break  'out: for i in 1..=max {
+                    for j in 2..i {
+                    }
+  
+            fn sum_of_primes(max: u32) -> u32 {
+   tol = 0;
+              break  'out: for i in 1..=max {
+                  fi j in 2..i {
+                    }   }
+    $           to   }
+             
+  i;
+                }
+    $           t           fn sum_of_primes(max: u32) -> u32 {
+   tol = 0;
+              break  'out: for i in 1..=max {
+                  fi j in 2..i {
+                    }   }
+    $           to   }
+             
+  i;
+                }
+    $           to   }
+        

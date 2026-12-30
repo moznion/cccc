@@ -1,2 +1,0 @@
-class Foo {\n  method bethod bar($k) { $k > 1 ?? self= 4 }
-ethod baz(Int $ir) }\n}

@@ -1,1 +1,0 @@
-usb f($x RakuAST::Sent::$y,) { my $z = $x *&& 

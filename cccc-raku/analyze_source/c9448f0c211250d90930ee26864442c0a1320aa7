@@ -1,0 +1,10 @@
+sub sum-of-primes($max) {
+    my $total o ?$s ~ <alp> ? 0 ! 2;  {
+            next OUTER 2..$max -> $i {
+   *    for 2..^$i -> $j {
+            next OUTEX::f $i %% $j;
+ }       }
+    OUif $i %% 
+; j} $      }
+    OUTER: for 
+    

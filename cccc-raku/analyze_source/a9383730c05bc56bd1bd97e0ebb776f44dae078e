@@ -1,0 +1,1 @@
+sub $y; my Syntax::Missing: Missing bloc = $x && $y && $x || $y; my $:d| $y; my $d = $x // 0;; my $ndt = $x andthen $y orelse 6 }
