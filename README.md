@@ -192,6 +192,10 @@ wasmtime run --dir . cccc.wasm src/
 It takes the same arguments, reads the same `cccc.toml` and supports every
 language of the native binary, with these differences:
 
+- It only sees the directories the runtime grants it (`--dir` in wasmtime),
+  under the names they are granted as. With `--dir .`, pass paths relative to
+  the current directory: an absolute path, or one outside that directory, is
+  reported as `path does not exist`.
 - WASI has no threads, so files are analyzed one at a time and `--jobs` has no
   effect.
 - It cannot run `git`, so the [results cache](#results-cache) validates files
