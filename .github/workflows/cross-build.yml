@@ -132,9 +132,16 @@ jobs:
         with:
           tool: wasmtime
 
-      # Every bundled language, analyzed from a directory walk.
-      - name: Smoke-test the wasm binary
+      - name: Build the native binary to compare against
+        run: cargo build --release --locked -p cccc-cli
+
+      # The wasm module must score every source file in this repository (each
+      # bundled language's fixtures and fuzz seeds included) exactly as the
+      # native binary does.
+      - name: Compare the wasm binary's report with the native one
         run: |
           wasmtime run --dir . target/wasm32-wasip1/release/cccc.wasm \
-            --format json crates/cccc-cli/tests/fixtures > report.json
-          jq -e '.summary.file_count > 0 and .summary.parse_error_count == 0' report.json
+            --format json crates > wasm.json
+          target/release/cccc --format json crates > native.json
+          jq -e '.summary.file_count > 0' wasm.json
+          cmp wasm.json native.json
