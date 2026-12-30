@@ -35,11 +35,13 @@ pub fn analyze_source(path: &Path, source: &str) -> FileReport {
 // parse error, not a stack overflow
 // (https://github.com/tokuhirom/mutsu/issues/22627). 512 MiB scores a
 // 300,000-term infix chain in a release build on arm64 macOS.
+#[cfg(not(target_family = "wasm"))]
 const PARSE_STACK: usize = 512 << 20;
 
 /// Parse `source` and lower it to the complexity IR, returning the unit-level
 /// nodes plus any parse-error messages. When mutsu cannot parse a statement it
 /// skips it and the rest is still lowered.
+#[cfg(not(target_family = "wasm"))]
 pub fn to_ir(_path: &Path, source: &str) -> (Vec<Node>, Vec<String>) {
     std::thread::scope(|scope| {
         match std::thread::Builder::new()
@@ -54,6 +56,15 @@ pub fn to_ir(_path: &Path, source: &str) -> (Vec<Node>, Vec<String>) {
             Err(err) => (Vec::new(), vec![format!("cannot start Raku parser: {err}")]),
         }
     })
+}
+
+/// WebAssembly has no threads to give a dedicated stack to, so the parse runs
+/// in place, on the [`guard::STACK_SIZE`] stack [`guard::analyze`] has just
+/// switched to there.
+#[cfg(target_family = "wasm")]
+pub fn to_ir(_path: &Path, source: &str) -> (Vec<Node>, Vec<String>) {
+    mutsu_syntax::arm_stack_guard(guard::STACK_SIZE - (8 << 20));
+    parse_to_ir(source)
 }
 
 fn parse_to_ir(source: &str) -> (Vec<Node>, Vec<String>) {

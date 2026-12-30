@@ -59,8 +59,16 @@ pub type AnalyzeFn = fn(&Path, &str) -> FileReport;
 /// committed: idle threads cost address space, not memory.
 const STACK_SIZE: usize = cccc_core::guard::STACK_SIZE + (64 << 20);
 
+/// Whether this build can spawn threads. WebAssembly (`wasm32-wasip1`) has
+/// none: there everything runs on the one thread the runtime starts, whose
+/// stack the linker sizes (see `.github/scripts/build-wasm.sh`).
+pub(crate) const THREADS: bool = cfg!(not(target_family = "wasm"));
+
 /// Run the CLI end to end and return a process exit code.
 pub fn run() -> i32 {
+    if !THREADS {
+        return run_on_current_thread();
+    }
     std::thread::Builder::new()
         .name("cccc".into())
         .stack_size(STACK_SIZE)
@@ -267,11 +275,16 @@ fn run_on_current_thread() -> i32 {
     // `--jobs` caps the worker count; without it we fall back to the number of
     // logical CPUs (1 if that can't be determined). Resolved before discovery
     // because the directory walk fans out across the same worker count.
-    let jobs = jobs_opt.map(|j| j as usize).unwrap_or_else(|| {
-        std::thread::available_parallelism()
-            .map(|n| n.get())
-            .unwrap_or(1)
-    });
+    // A build without threads always runs with one job.
+    let jobs = if !THREADS {
+        1
+    } else {
+        jobs_opt.map(|j| j as usize).unwrap_or_else(|| {
+            std::thread::available_parallelism()
+                .map(|n| n.get())
+                .unwrap_or(1)
+        })
+    };
 
     // Let cache validation ask git which files are clean and what their blob
     // SHAs are, so it can skip reading files whose mtime moved but whose

@@ -88,19 +88,31 @@ pub fn collect_files(
             .threads(threads)
             .filter_entry(|entry| entry.file_name() != "node_modules");
 
+        let wanted = |entry: &ignore::DirEntry| {
+            // The walker already knows the entry's type; `Path::is_file`
+            // would stat every entry a second time.
+            entry.file_type().is_some_and(|ft| ft.is_file())
+                && has_ext(entry.path(), exts)
+                && !is_excluded(entry.path(), Some(root), exclude)
+        };
+
+        // The parallel walker spawns its workers even for one thread, so a
+        // single-threaded walk (the only kind a build without threads has)
+        // uses the sequential one.
+        if threads <= 1 {
+            for entry in builder.build().flatten().filter(|e| wanted(e)) {
+                push_unique(entry.path(), dedup, &mut out, &mut seen);
+            }
+            continue;
+        }
+
         let collected: Mutex<Vec<PathBuf>> = Mutex::new(Vec::new());
         builder.build_parallel().run(|| {
             Box::new(|result| {
-                let Ok(entry) = result else {
-                    return WalkState::Continue;
-                };
-                // The walker already knows the entry's type; `Path::is_file`
-                // would stat every entry a second time.
-                if entry.file_type().is_some_and(|ft| ft.is_file()) {
-                    let path = entry.path();
-                    if has_ext(path, exts) && !is_excluded(path, Some(root), exclude) {
-                        collected.lock().unwrap().push(path.to_path_buf());
-                    }
+                if let Ok(entry) = result
+                    && wanted(&entry)
+                {
+                    collected.lock().unwrap().push(entry.path().to_path_buf());
                 }
                 WalkState::Continue
             })
