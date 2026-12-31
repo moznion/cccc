@@ -19,13 +19,29 @@ sysroot="$WASI_SDK_PATH/share/wasi-sysroot"
 # targets (STACK_SIZE in crates/cccc-cli/src/lib.rs).
 stack_size=$((64 * 1024 * 1024))
 
+# wasi-sdk's clang finds its own sysroot; bindgen runs the host's libclang,
+# which has to be told.
 export CC_wasm32_wasip1="$WASI_SDK_PATH/bin/clang"
 export AR_wasm32_wasip1="$WASI_SDK_PATH/bin/llvm-ar"
-export CFLAGS_wasm32_wasip1="--sysroot=$sysroot"
-export BINDGEN_EXTRA_CLANG_ARGS_wasm32_wasip1="--sysroot=$sysroot -fvisibility=default"
+export BINDGEN_EXTRA_CLANG_ARGS_wasm32_wasip1="'--sysroot=$sysroot' -fvisibility=default"
+
+# The linker flags go in CARGO_ENCODED_RUSTFLAGS, which separates flags with
+# 0x1f, so a WASI_SDK_PATH with spaces stays in one piece. Cargo reads it
+# instead of every other source of flags, so the caller's RUSTFLAGS are
+# carried over into it.
+sep="$(printf '\037')"
+flags="${CARGO_ENCODED_RUSTFLAGS:-}"
+if [ -z "$flags" ]; then
+    for flag in ${RUSTFLAGS:-}; do
+        flags="${flags:+$flags$sep}$flag"
+    done
+fi
 # ruby-prism-sys looks for wasi-libc's libwasi-emulated-mman under the library
 # directory name of older wasi-sdk releases; point the linker at the current one.
-export CARGO_TARGET_WASM32_WASIP1_RUSTFLAGS="-L native=$sysroot/lib/wasm32-wasip1 -C link-arg=-zstack-size=$stack_size"
+for flag in -L "native=$sysroot/lib/wasm32-wasip1" -C "link-arg=-zstack-size=$stack_size"; do
+    flags="${flags:+$flags$sep}$flag"
+done
+export CARGO_ENCODED_RUSTFLAGS="$flags"
 
 rustup target add wasm32-wasip1
 exec cargo build --release --locked --target wasm32-wasip1 -p cccc-cli "$@"

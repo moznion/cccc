@@ -203,6 +203,9 @@ language of the native binary, with these differences:
 - How deeply code may nest is bounded by the runtime's call stack. If a deeply
   nested file stops the run with `call stack exhausted`, raise that limit
   (wasmtime: `-W max-wasm-stack=8388608`).
+- Raku: an operator chain (`$a && $b && ...`) of about 1,000 terms or more is
+  reported as a parse error (`Too deep recursion`), where the native binary
+  scores far longer ones.
 
 To build it from source, unpack a
 [wasi-sdk](https://github.com/WebAssembly/wasi-sdk/releases) release (the C
