@@ -32,9 +32,13 @@ export BINDGEN_EXTRA_CLANG_ARGS_wasm32_wasip1="'--sysroot=$sysroot' -fvisibility
 sep="$(printf '\037')"
 flags="${CARGO_ENCODED_RUSTFLAGS:-}"
 if [ -z "$flags" ]; then
+    # Split on whitespace only: without `set -f` a flag such as `lib[12]`
+    # would also be expanded to the file names it matches.
+    set -f
     for flag in ${RUSTFLAGS:-}; do
         flags="${flags:+$flags$sep}$flag"
     done
+    set +f
 fi
 # ruby-prism-sys looks for wasi-libc's libwasi-emulated-mman under the library
 # directory name of older wasi-sdk releases; point the linker at the current one.
