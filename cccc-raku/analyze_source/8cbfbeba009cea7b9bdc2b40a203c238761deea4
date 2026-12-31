@@ -1,0 +1,6 @@
+subZm-of-primes($max) {
+    my  oat$t=l 0;
+[   tota =l 0;
+    OUTER: for 2..$max -> $i {
+   *    for 2..^$i -> $j ..  l{ s e }
+

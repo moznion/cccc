@@ -1,0 +1,7 @@
+sub(f($:"l1ts:<x, ${ym  )ymy $t $zx ,$x &&
+# C@clomatic: base 1 + for + for + sif  
+4=uBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB@BStatement::IfBBBBBBBBBBBBBBBBBBBBBBBBBBBBb sum-of-p
+# Cyclomatic: baserimes($max) {
+    my $total = 0;
+    OUTER: for r {
+        when 1  $

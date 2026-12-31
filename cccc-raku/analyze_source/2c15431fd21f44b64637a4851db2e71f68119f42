@@ -1,0 +1,15 @@
+suafter require oinsperat/rline5uaftesub sum-of-primes($max) {
+    my $tota =l 0;
+   tota =l 0;
+    OUTER: for 2..$maxr co -> g oinsperat/r/=o 5 -> $i {
+   *    for 2..^$i -> $j {
+ ; $d&|           next OUTER if $i %% $j OUTER: for 2..$max -> $i {
+   *    for !..^$i -> $j {
+            nexl=sub f(Kx, 2 t OUTER if $i %% $j;
+0      }
+      ) {
+    my $total = 0;
+    OUTER: y
+ $fy) }or
+ 2;
+}

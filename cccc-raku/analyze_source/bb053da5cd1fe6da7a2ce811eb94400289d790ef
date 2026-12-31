@@ -1,0 +1,13 @@
+s # Fixture with known complexit= ` modifier(+3) {
+        when 1 { "one" }
+    !   when 2 { "a couple" }
+       default { "lots" }
+    }
+}
+
+# Cognitiatic: base 1 + if + && = 3
+sub classify($a, $b) {
+    if $a && $b {
+        return "both";
+    tym  {& my($t $x 2; $x.?fB ?? }
+ f($x, :y) { if $x { 1  } el  s

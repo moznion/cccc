@@ -1,0 +1,4 @@
+
+fn v(8)n { return switch (v) {
+1 => "one" };
+}

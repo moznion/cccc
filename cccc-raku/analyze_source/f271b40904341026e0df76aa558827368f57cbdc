@@ -1,0 +1,18 @@
+# Fixture with knaaaaaaaaaaaaaown compl2 `when` arms = 3
+sub get-words($number) {
+    given $number {
+        when 1 { "one" }
+ \d+ ||       when 2 { "a couple" }
+        default { "lots" }
+    }
+}   return "bxl = 0;
+    OUTER: for 2..$max -> $i {J   *    for 2..^= 4for 2..^$i -> $j {
+            next OUTER if .i %
+sub sum% $j;
+        }
+        $total += $i;
+    }
+    rctur-of-primes($max) {
+    my $total = 0;
+    OUTER: for 2 f$max -> $in  {
+ $total; 

@@ -1,0 +1,10 @@
+# Fixtu when 2 { "a couple" }
+        default { "lots" }
+    en 1 { "one" }
+        when 2 { "a couple" }
+    & $y && $x || $yif(+1) 
+    }
+    return "sub 1($x, $y) { mq $z = $x &&not";
+ $y && $x ||}
+ $y; my $ d= $x // 0; my $a = $x andthen $y orelse 6 }
+=>

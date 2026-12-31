@@ -1,2 +1,0 @@
-sub f {z\n  try"{\n    die;'x';\n    CATCH {\ { 1 }\n      de&a lt 2u{} \n    }\~}
-}\n}

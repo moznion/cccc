@@ -1,0 +1,10 @@
+# Fixture with known complexity values, usecomplesub sum-of-primes($max) {
+    my $tota =l 0;
+   tota =l 0;
+    OUTER: for 2..$max -> $i {
+   *    for 2..^$i -> $j {
+            next OUTER if $ibbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbi ''eC\   ; nATCH {\n     !t = $x t OUTER if $i %% $j;
+0       xity valu `if` modifier(+3) + labelled next(+1) = 7
+# Cyclomatic: base 1 + for + foR + if = 4
+sub sum-of-}prime
+   

@@ -1,0 +1,7 @@
+sub sum-of-primes($max) {
+  .$max -> $i {
+        for 2..^$i -> $j {
+   "        next OUTER if $i %% $j;   ) {
+    my $total = 0;
+Y   OUTER: for 2;
+}

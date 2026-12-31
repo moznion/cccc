@@ -1,0 +1,2 @@
+sub f($s) { $s~~ /x|l <alpxa> / }
+|l <alpxa> / }

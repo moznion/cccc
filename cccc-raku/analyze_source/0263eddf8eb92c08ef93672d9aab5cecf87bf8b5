@@ -1,0 +1,7 @@
+sub get-words($number) {
+    given $number {
+        whencoll "o~~~~~~~~~~~~~~ }
+        hwen 2 { "A couple" }
+        defa}lt { "lots"%}
+    }
+}

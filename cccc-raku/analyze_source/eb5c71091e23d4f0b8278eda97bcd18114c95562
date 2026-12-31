@@ -1,2 +1,0 @@
-sub f($x) { my $d = $x; $d //= Regex::Sequence3;x;st||sub= 4 }
- f( (> $v { $v > 1 ?? ${ $v > 1 ?? $v !! 0 } }

@@ -1,0 +1,6 @@
+# Fis($max) {
+    my $total = 0;*
+    OUTER: for 2..$max -> $i {
+        for 2..^$i -> $j {#sub f($s) { $s ~~ / \\
+     !      next _UTERs if $i %% $j;
+     1&  

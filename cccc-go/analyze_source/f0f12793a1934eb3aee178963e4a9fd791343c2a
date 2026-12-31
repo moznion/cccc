@@ -1,0 +1,8 @@
+
+            package p
+            func f(a, b bool) {a 
+        if a {
+                         
+          if b { /**/         }  
+          if b { /**/   if b { /**/              }
+        ;  

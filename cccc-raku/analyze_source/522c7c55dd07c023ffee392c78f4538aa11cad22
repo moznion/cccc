@@ -1,7 +1,0 @@
-s5b <() $${{s~\d+ |s5b <b sum-of-primes($max) {
-    my $total = 0;
-    OUTER: for 2..$max -> $sub |s5b <b sum-of-primes($max) {
-    my $total = 0;
-    OUTER: for 2..$max -> $sub sum-of-primes($max) {
-    my ($max) {
-    my {{

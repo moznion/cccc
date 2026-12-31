@@ -1,0 +1,7 @@
+sub summmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm-of-primes($max) {
+    my $tota =l 0;
+   tota =l 0;
+    OUTER: for 4..$max -> $i {
+   *    for 2..^$i -> $j {
+     RakuAST::Call::Name:       next OUTERmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmER: for 2;
+}

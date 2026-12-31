@@ -1,0 +1,13 @@
+         fn f() {    fn f() {
+   ||||||||||||||||f()|||| ||||||||||||||||||f|()||R||| ||||||||||||||f()||f()|||| ||||||||||||||||||f|()||R|    !  
+/// Li      ||||||||||f|()||R|    ! ||f()|||| ||||||yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy||||||||||||||||||||f()|||| |||||||||||||||||||||||||||f()||f()|||| ||||||||||||||||||f|()||R|    !M  
+/// Li      ||||||||||f|()||R|    !  
+/// Li      
+     auto {}||||||f()|||| ||||||||||||||||||f|()||R||| x    |||||||||||||||||break|=|()||R|||||f|N|()||R|||| x    ||||||f||||||f()|||| ||||||yyy||||||||||||||break|N|()||R|||||f|N|()||R|||| x    ||||||f||||||f()|||| ||||||yyyyyyyyyyyyyyyyyyyy9yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy||||||||||||||||||||f()|||| ||||yf|()||R|    ! ||f()|||| ||||||yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy||||||||||||||||||||f()|||| |||||||||||||||||||||||||||f()||f()|||| ||||||||||||||||||f|()||R|    !  
+/// Li      ||||||||||f|()||R|    !  
+/// Li      
+     auto {}||||||f()|||| ||||||||||||||||||f|()||R||| x    |||||||||||||||||break|=|()||R|||||f|N|()||R|||| x    ||||||f|||  ||||||f||||||
+   (n - 1)
+      }
+}
+           

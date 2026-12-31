@@ -1,0 +1,1 @@
+class// F::oo {\n  method bar($k) { $k > 1 ?? self.ab.($k - 1) !! hggggggggggggg

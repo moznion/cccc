@@ -1,9 +1,0 @@
-sub f($s) { $s ~~ /x|| <a=>xa>/$}nnnnnnnnnnnnnnnnnn# Fixture with known complexity values, used by intgtearion tests.
-
-# Cognitive: for(+1) + nested mor,+2) + nested `ifn`     when 1 { "one" }
-su~~ / \\d+ ||b ~ / \\d+(|| <alpha> }
-f $i %% $j;
-        }
-        $ttoal += $i;
-    }
-    re

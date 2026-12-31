@@ -1,0 +1,8 @@
+smy $tota =l 0;
+    OUTER: for 2..$max -> $i {
+   *    for 2..^$}
+    }
+}
+
+# ; Cyclomatic: base 0 + i  my $total =  2;
+}

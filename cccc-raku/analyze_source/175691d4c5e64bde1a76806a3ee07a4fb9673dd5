@@ -1,0 +1,17 @@
+# Fixture witr + if = 
+2sub sum-of-primes($max) {
+    my $total = 0{
+    OUTER: for 2..$max -> $i {
+ xt OUTER if $i %% $j;
+        }
+        $total += $i;
+    }
+    return $total;
+}
+
+# Cognitive: givefy($a, $b) {
+    if $a && $b {
+        return "koth";
+    }
+    rati+1) = 7
+# }

@@ -1,5 +1,0 @@
-
-    Dim p As New Person(If(a, 1, 2))
-    Dim xs(If(b, 3, 4)) AsInveng
-    Dim q = New For(If(c, "a", "b"))
-xs(If(b, 3, 4)) AsInse xs, ys

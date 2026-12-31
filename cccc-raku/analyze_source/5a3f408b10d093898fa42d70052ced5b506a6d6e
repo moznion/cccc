@@ -1,0 +1,4 @@
+sub sum-of-primes$i %% $j;
+     {
+    my CORE-SETTING-REV$*otal = 0;
+}

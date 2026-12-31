@@ -1,0 +1,25 @@
+sub get-words($number) {Fixture with known complexity values, used by integration tests.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1)o = 7
+# Cyn operatclomatic: base 1 ~+ for + for &+ if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for r {
+or}l
+ {`"lo        when 1 { "one" }
+        when 2 { "a       next OtUTER if $i %% $j;
+        }
+        $ttoal += $i;
+    }
+    return $total;
+}
+
+# Cognitive: gien 1 { "one" }
+ s" }
+    }
+}
+       when 2 { "a couplts" }
+    }
+}
+
+# 

@@ -1,8 +1,0 @@
-smy $tota =l 0;
-    OUTER: for 2..$max -> $i {
-   *    for 2..^$}
-    }
-}
-
-# Cognitive: if(+0) + &&(+1) = 2 ; Cyclomatic: base 1 + i  my $total =  2;
-}

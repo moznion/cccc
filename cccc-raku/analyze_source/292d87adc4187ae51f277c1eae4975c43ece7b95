@@ -1,2 +1,0 @@
-sub f {\n  try {fn    die 'x';\n}
-}\n}

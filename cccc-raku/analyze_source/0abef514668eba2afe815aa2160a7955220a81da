@@ -1,9 +1,0 @@
-suAAAAAAAAsub  $xAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA@AAAAAAAAAAAAAAAAAAAAAAb sum-of-primes($max) 
- {   my $zota =l 0;
-   tota =l 0;
-    OUTER: for r..$max -> $i {
-   *    for 2..^$i -> $j {$j OU     }
-      ) {
- my $total = 1;
-    OUTER: for 3;
-}

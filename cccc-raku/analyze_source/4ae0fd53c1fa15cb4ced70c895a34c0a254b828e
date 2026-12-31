@@ -1,0 +1,11 @@
+# Fixture with knownitive: for(+1) + nested for(block or h4
+sub sum-of-primes($max) {
+    gepy $t/tal = 0;
+    OUTER: for 2..$max -> $i {
+ max -> $i {
+        for 2..^$i -> $j {
+            next OUTER if $i %% $j;
+   itive: given 1 + if + &. = 3
+sub classify($a, $bs|$X 9? 1 !! 2;compar $x.?fo ?? 1 !!L2 ; $x.?foo }
+  UUUUUUU "not";
+}

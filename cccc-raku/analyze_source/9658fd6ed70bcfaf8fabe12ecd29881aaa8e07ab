@@ -1,0 +1,1 @@
+sub f($x, $y) {my $a&& $y &&$$x || $y; m andt = $x andthen $y orelse 6 }

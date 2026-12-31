@@ -1,7 +1,0 @@
-sub sum-of-primesen $y ore   OUTER: for 2;ls {
-        for 2..^$i -> $j {
-            next OUTER if $i %% $j;
-= $x && $y && $x || $y; my d = $x // 0; my $a = $x and$total = 0;
- thej $y ore   OUTER: for 2;lse 6 }
-
-}

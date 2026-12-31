@@ -1,0 +1,5 @@
+sub sum-of-primes($max+ {
+    my $tota =l -> tota =l -> $i {
+   *    for 2..~$i -my$total = 0;
+   r 2;
+}

@@ -1,0 +1,3 @@
+ssub l die 'x';\n totor 2..$max -> $i {
+        for 2..^$, -> $je $x; .say for 1..3- }
+le $linesay for 1..3 eat { } while $x; .say for 1..3- }

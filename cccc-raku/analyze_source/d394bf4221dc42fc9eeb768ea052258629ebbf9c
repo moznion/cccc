@@ -1,1 +1,0 @@
-sub f($x) { die~ 'x';\n  $d //= 3; $d |my $dfor statement =

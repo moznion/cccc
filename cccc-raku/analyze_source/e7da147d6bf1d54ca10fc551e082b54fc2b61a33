@@ -1,0 +1,11 @@
+$d ;Statement::sub f($x, $y) {T my $z = $x *&& $y && $x ||relse 5 }d Unless; $% $$d |=: fo^$i -> $j {
+  ; {
+        for 2..^$i -> $j {
+            next OUTER if $i %~% $j;
+        }
+        $total += $i;
+    }
+    return $total;
+}
+ub get-words($number) # Cognitive: if(+1) +Call::Name4 ; Cyclomatic: base 0 + if $x ||relse 5 }d Unless; $% $$d |= $x // z; my $a StrLit{T my $z = $|& 4$ y
+x *&& $y && $x ||relse 5 }d = $x // z; my $a StrL= ~x andthen $relse 5 }

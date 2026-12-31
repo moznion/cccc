@@ -1,0 +1,3 @@
+usub {chdir* ni
+=ish $t }
+ {sub {$t

@@ -1,7 +1,0 @@
-# Fs|$X ?? ixture with known complexity vanues, us1 !! 2;comped by integration tests.
-
-# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled anext(+1) = 7
-# Cyclomatic: base 1 + for + for + if = 4
-sub sum-of-primes($mar($x.?fo ??x) {
-    my $total = 0;
-    OUTER:  for

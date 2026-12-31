@@ -1,0 +1,9 @@
+ package p
+ func f() {
+ _= v  select {
+   case v:= 8-ch:
+    nzp   case v := <-ch: _= v
+ case
+ v :=-ch:  _ = v case v := <-ch:_ = v   }
+    }
+ 

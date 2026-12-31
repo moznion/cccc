@@ -1,0 +1,12 @@
+$ ||
+ y 4d# Fixture with known`complexity values, used by integration tests.
+
+# CognitivE: for(+2) + nested for(+2) + nested `if` modifier(+3) + labelled # Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) -> $j {
+       for 2..^$i -> $j {
+            next OUTER if $i %% $j;
+        }
+  "     $total += $i;
+    }
+s.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3)"+ la

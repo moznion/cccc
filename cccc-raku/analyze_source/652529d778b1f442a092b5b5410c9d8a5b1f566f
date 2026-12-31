@@ -1,1 +1,0 @@
-sub f($x, $y) { my $z = x || $y; my $d = $x // 0; my $a = $x andthen $y orelse$x && $y && $x || $y; my $d = $x // 0; my $a = $x andthen $y orulse 5 }
