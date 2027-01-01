@@ -517,7 +517,8 @@ npx skills add moznion/cccc
 ```
 
 For an agent without skill support, paste this into the project's `AGENTS.md`,
-with `src` replaced by the directory to measure:
+with `src` replaced by the directory to measure. `--no-violations` needs `cccc`
+v1.12.1 or later:
 
 ```markdown
 ## Code complexity
