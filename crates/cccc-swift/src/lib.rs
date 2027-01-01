@@ -740,11 +740,8 @@ mod tests {
     // `open` is a contextual keyword (access modifier) but valid as a method
     // name; a guard with a conditional cast nests inside the switch case.
     //
-    // Known grammar bug (tree-sitter-swift <= 0.7.4): inside a switch case, a
-    // call `open(..)` on a line after another statement is misread as the
-    // `open` visibility modifier of the next switch entry, producing a syntax
-    // error. Scores are unaffected here. When the grammar is fixed, this
-    // assertion fails; flip it to `is_empty()`.
+    // tree-sitter-swift <= 0.7.4 misread the `open(..)` call here as the `open`
+    // visibility modifier of the next switch entry and reported a syntax error.
     #[test]
     fn guard_with_conditional_cast_in_switch_case() {
         let src = r#"
@@ -760,7 +757,7 @@ mod tests {
                 }
             }
         "#;
-        assert_eq!(parse_errors(src), vec!["syntax error at line 8"]);
+        assert!(parse_errors(src).is_empty());
         assert_eq!(cognitive_of(src, "open"), 0);
         assert_eq!(cyclomatic_of(src, "open"), 1);
         // switch(+1) + guard nested in case(+2) = 3
