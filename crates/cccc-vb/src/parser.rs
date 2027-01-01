@@ -579,6 +579,13 @@ impl<'a> Parser<'a> {
         hit
     }
 
+    /// Eat `kw` as an optional clause of the current statement (`Loop While`,
+    /// a single-line `If`'s `Else`): on the next line it starts a statement or
+    /// belongs to an enclosing block.
+    fn eat_clause_kw(&mut self, kw: &str) -> bool {
+        !self.at_line_end() && self.eat_kw(kw)
+    }
+
     fn eat_punct(&mut self, p: &str) -> bool {
         let hit = self.at_punct(p);
         if hit {
@@ -1163,7 +1170,7 @@ impl<'a> Parser<'a> {
         }
         if has_then && !self.at_line_end() {
             let then = self.parse_inline_statements();
-            let alternate = if self.eat_kw("else") {
+            let alternate = if self.eat_clause_kw("else") {
                 Some(self.parse_inline_statements())
             } else {
                 None
@@ -1317,13 +1324,13 @@ impl<'a> Parser<'a> {
     fn parse_do(&mut self, out: &mut Vec<Node>) {
         self.bump();
         let mut body = Vec::new();
-        if self.eat_kw("while") || self.eat_kw("until") {
+        if self.eat_clause_kw("while") || self.eat_clause_kw("until") {
             body.extend(self.parse_expr());
         }
         self.within(Block::Do, |p| {
             body.extend(p.parse_block());
             if p.eat_kw("loop") {
-                if p.eat_kw("while") || p.eat_kw("until") {
+                if p.eat_clause_kw("while") || p.eat_clause_kw("until") {
                     body.extend(p.parse_expr());
                 }
             } else {
@@ -1705,7 +1712,8 @@ impl<'a> Parser<'a> {
                     self.bump();
                 }
                 self.skip_type_args();
-                if self.at_punct(".") {
+                // A `.` on the next line is a `With` member statement.
+                if self.at_punct(".") && !self.line_breaks_here() {
                     self.bump();
                 } else {
                     break;

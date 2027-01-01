@@ -304,6 +304,66 @@ End Module
     }
 
     #[test]
+    fn loop_condition_must_be_on_the_loop_line() {
+        // `Loop` / `Do` end at the line break: the next line is a statement.
+        for body in [
+            "Do\nx = x + 1\nLoop\nWhile a\ny = y + 1\nEnd While",
+            "Do\nLoop\nWhile a\nEnd While",
+            "Do\nLoop ' comment\n\nWhile a\nEnd While",
+            "Do\nLoop : While a\nEnd While",
+            "Do While b\nLoop\nDo Until a\nLoop",
+        ] {
+            assert_eq!(body_scores(body), (2, 3), "{body}");
+        }
+        // Do(+1) While(+2)
+        for body in [
+            "Do\nWhile a\nEnd While\nLoop",
+            "Do : While a\nEnd While : Loop",
+        ] {
+            assert_eq!(body_scores(body), (3, 3), "{body}");
+        }
+        // `Until` is not reserved, so it can name a variable: the ternary is
+        // outside the loop.
+        assert_eq!(body_scores("Do\nLoop\nuntil = If(a, 1, 2)"), (2, 3));
+    }
+
+    #[test]
+    fn loop_condition_on_the_same_logical_line() {
+        // The ternary in the condition nests in the loop: Do(+1) If(+2).
+        for body in [
+            "Do\nLoop While If(a, 1, 2)",
+            "Do\nLoop Until If(a, 1, 2)",
+            "Do While If(a, 1, 2)\nLoop",
+            "Do Until If(a, 1, 2)\nLoop",
+            "Do\nLoop _\n  While If(a, 1, 2)",
+            "Do _\n  Until If(a, 1, 2)\nLoop",
+            "Do\nLoop While b =\n  If(a, 1, 2)",
+        ] {
+            assert_eq!(body_scores(body), (3, 3), "{body}");
+        }
+    }
+
+    #[test]
+    fn single_line_if_does_not_take_else_from_the_next_line() {
+        let src = "Module M\nSub F(a, b)\nIf a Then\nDim g = Sub() If b Then H()\nElse\nH()\nEnd If\nEnd Sub\nEnd Module\n";
+        // The `Else` belongs to the block `If` of `F`, not to the lambda.
+        assert_eq!(scores(src, "F"), (2, 2));
+        assert_eq!(scores(src, "<lambda>"), (1, 2));
+        assert_eq!(body_scores("If a Then H() _\n  Else H()"), (2, 2));
+    }
+
+    #[test]
+    fn with_member_on_the_line_after_a_type_is_a_statement() {
+        for ty in ["Integer", "A.B", "A.\nB", "List(Of T)"] {
+            let body = format!("With a\nDim n As {ty}\n.Foo(If(b, 1, 2))\nEnd With");
+            assert_eq!(body_scores(&body), (1, 2), "{body}");
+        }
+        let body = "With a\nTry\nCatch ex As Exception\n.Foo(If(b, 1, 2))\nEnd Try\nEnd With";
+        // Catch(+1) If(+2)
+        assert_eq!(body_scores(body), (3, 3));
+    }
+
+    #[test]
     fn catch_clauses_score_try_and_finally_do_not() {
         let body = r#"
     Try
