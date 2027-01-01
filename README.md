@@ -265,6 +265,7 @@ or an artifact store; `--pretty` prints the same document indented.
 | `--max-cyclomatic N` | Exit non-zero if any function's cyclomatic complexity exceeds N |
 | `--min N` | Only report functions with complexity >= N (with `--format table`, files left with no functions are omitted; JSON keeps them) |
 | `--violations` | Only report functions over `--max-cognitive` / `--max-cyclomatic`, in any format; files without one are omitted. Needs a threshold; not combinable with `--min` / `--top-*` |
+| `--no-violations` | Do not narrow the report to the violations, even if the config file enables it; thresholds still decide the exit code |
 | `--top-cognitive N` | Show only the N most cognitively-complex functions, as a flat cross-file ranking |
 | `--top-cyclomatic N` | Show only the N most cyclomatically-complex functions, as a flat cross-file ranking |
 | `--no-ignore` | Do not respect `.gitignore` / `.ignore` files when walking directories |
@@ -295,7 +296,7 @@ format        = "json"              # json | table | simple (wins over `table`)
 max-cognitive = 15
 max-cyclomatic = 10
 min           = 1                   # ignored when `violations` is on
-violations    = false               # same as --violations
+violations    = false               # same as --violations; --no-violations turns it off
 no-ignore     = false
 jobs          = 8
 pretty        = false               # indented JSON instead of the compact default
@@ -476,6 +477,14 @@ cccc: 2 functions over the limits in 2 files
 The exit code is the usual `1` when anything is over. `--violations` requires
 at least one threshold (flag or config), and `--min` / `--top-*` cannot be
 combined with it (exit `2`); a `min` set in `cccc.toml` is ignored.
+
+When `cccc.toml` sets `violations = true`, pass `--no-violations` to use `--min`
+or `--top-*`, or to see every function. A `min` set in `cccc.toml` then applies
+again, and the exit code is still `1` when a function is over a threshold:
+
+```sh
+cccc --no-violations --top-cognitive 10 src/
+```
 
 Files are analyzed in parallel. The worker count defaults to the number of
 logical CPUs and can be capped with `-j/--jobs`; the output is identical
