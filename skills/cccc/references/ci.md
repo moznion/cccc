@@ -114,8 +114,12 @@ octocov skips it without failing the job, and the figures are still in the job
 summary. Storing a report does fail without write access, so it is limited to
 pushes: a fork's pull request can come from a branch named like the default one.
 
-The workflow writes to the repository, so tell the user before adding it. cccc's
-own repository has a complete example: its
+octocov does not create the `octocov` branch, and the job fails on the default
+branch while it is missing. Create it once, for example from the current commit:
+`git push origin HEAD:refs/heads/octocov`.
+
+The workflow writes to the repository, so ask the user before adding it or
+creating the branch. cccc's own repository has a complete example: its
 [workflow](https://github.com/moznion/cccc/blob/main/.github/workflows/complexity.yml)
 and [octocov configuration](https://github.com/moznion/cccc/blob/main/.octocov.complexity.yml).
 

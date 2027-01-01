@@ -86,7 +86,7 @@ jq -e '.metrics | length > 0 and all(.value | type == "number")' \
 
 # The commands for AGENTS.md must work whatever cccc.toml sets.
 echo "check: README.md"
-printf 'max-cognitive = 100\nviolations = true\n' >cccc.toml
+printf 'max-cognitive = 100\nviolations = true\nmin = 50\n' >cccc.toml
 # shellcheck disable=SC2016 # The backticks are Markdown.
 commands=$(sed -n '/^## Agent skill$/,/^## GitHub Action$/p' "$readme" |
     grep -oE '`cccc [^`]+`' | tr -d '`' | sed 's,src/changed-file.ts,src/example.ts,')

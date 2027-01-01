@@ -28,8 +28,8 @@ directory the project measures (look at its CI and scripts), or `.`.
 - **Exit codes:** `0` is success, `1` means that a function is over a threshold
   (the report is complete; this is not a crash), and `2` is a usage or
   configuration error, explained on stderr.
-- **`cccc.toml`** in the current directory or above it applies to every run, so
-  thresholds, excludes and the output format may come from there.
+- **`cccc.toml`** (or `.cccc.toml`) in the current directory or above it applies
+  to every run, so thresholds, excludes and the output format may come from there.
 - **Nested functions** have their own score, which is not part of the outer
   function's. In the JSON they are under `children`, so walk them recursively:
   `.files[].functions[] | recurse(.children[]?)`.
@@ -80,7 +80,9 @@ cccc --format simple --violations --max-cognitive 15 --max-cyclomatic 20 src
 Propose either a limit near the current `max`, which passes today and stops
 further growth, or a lower one (15 is a common cognitive limit) together with
 the functions to fix first. Show the user the numbers and the functions over the
-limit, and **write `cccc.toml` only after they agree**:
+limit, and **write them to the config file only after they agree**. Add them to
+the `cccc.toml` or `.cccc.toml` that applies, because a new file would replace its
+settings; create `cccc.toml` only if there is none:
 
 ```toml
 max-cognitive = 15
