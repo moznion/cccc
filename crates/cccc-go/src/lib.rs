@@ -1,11 +1,11 @@
 //! Go adapter: parses source with [gosyn](https://docs.rs/gosyn) and lowers the
 //! AST into the language-agnostic [`cccc_core::ir`].
 //!
-//! This is a pure library — it depends only on `cccc-core` and `gosyn` (itself a
-//! pure-Rust Go parser, so there is no C toolchain and cross-compilation stays
-//! clean), with no CLI machinery. The unified `cccc` binary (the `cccc-cli`
-//! crate) registers this adapter's [`analyze_source`]/[`DEFAULT_EXTS`] in its
-//! language registry and dispatches `.go` files to it.
+//! This is a pure library — it depends only on `cccc-core` and `gosyn` (itself
+//! a pure-Rust Go parser, so there is no C grammar to compile), with no CLI
+//! machinery. The unified `cccc` binary (the `cccc-cli` crate) registers this
+//! adapter's [`analyze_source`]/[`DEFAULT_EXTS`] in its language registry and
+//! dispatches `.go` files to it.
 //!
 //! This crate contains **no scoring logic** — it only recognizes the constructs
 //! the engine cares about (functions/methods/closures, `if`/`else`, `switch`/

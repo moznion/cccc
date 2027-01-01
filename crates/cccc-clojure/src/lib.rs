@@ -3,7 +3,7 @@
 //! language-agnostic [`cccc_core::ir`](https://docs.rs/cccc-core).
 //!
 //! This is a pure library — it depends only on `cccc-lisp-kit` (which re-exports
-//! `cccc-core`'s IR and the pure-Rust `lispexp` reader), no C toolchain, no CLI
+//! `cccc-core`'s IR and the pure-Rust `lispexp` reader), no C grammar, no CLI
 //! machinery. The unified `cccc` binary registers this adapter's
 //! [`analyze_source`]/[`DEFAULT_EXTS`] and dispatches `.clj`/`.cljs`/`.cljc`
 //! files to it.

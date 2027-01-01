@@ -11,7 +11,7 @@ use serde::Serialize;
 #[derive(Debug, Clone, Serialize)]
 pub struct FunctionReport {
     pub name: String,
-    /// "function" | "method" | "arrow" | "getter" | "setter" | "constructor"
+    /// Label chosen by the adapter, e.g. "function", "method", "arrow", "getter".
     pub kind: String,
     /// 1-based line where the function starts.
     pub line: u32,

@@ -10,7 +10,7 @@
 //! `Next`, `Loop`, `End Sub`, …), which keeps error recovery local.
 //!
 //! This is a pure library — it depends only on `cccc-core`, with no CLI
-//! machinery and no C toolchain. The unified `cccc` binary (the `cccc-cli`
+//! machinery and no C grammar. The unified `cccc` binary (the `cccc-cli`
 //! crate) registers this adapter's [`analyze_source`]/[`DEFAULT_EXTS`] and
 //! dispatches `.vb` files to it.
 //!

@@ -2,10 +2,10 @@
 //! and lowers the AST into the language-agnostic [`cccc_core::ir`].
 //!
 //! This is a pure library — it depends only on `cccc-core` and the pure-Rust
-//! `php-rs-parser` / `php-ast` crates (no C toolchain, so cross-compilation stays
-//! clean), with no CLI machinery. The unified `cccc` binary (the `cccc-cli`
-//! crate) registers this adapter's [`analyze_source`]/[`DEFAULT_EXTS`] in its
-//! language registry and dispatches `.php` files to it.
+//! `php-rs-parser` / `php-ast` crates (no C grammar to compile), with no CLI
+//! machinery. The unified `cccc` binary (the `cccc-cli` crate) registers this
+//! adapter's [`analyze_source`]/[`DEFAULT_EXTS`] in its language registry and
+//! dispatches `.php` files to it.
 //!
 //! This crate contains **no scoring logic** — it only recognizes the constructs
 //! the engine cares about (functions/methods/closures/arrows/property-hooks,
