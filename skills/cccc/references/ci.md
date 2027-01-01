@@ -50,7 +50,7 @@ reads them as custom metrics:
 
 ```sh
 cccc --format json src > cccc.json || [ $? -eq 1 ]
-jq '{
+jq -e '{
   key: "code_complexity",
   name: "Code complexity",
   metrics: [
@@ -59,14 +59,19 @@ jq '{
     { key: "cognitive_p90",  name: "Cognitive: p90",    value: .summary.cognitive.p90 },
     { key: "cognitive_sum",  name: "Cognitive: total",  value: .summary.cognitive.sum },
     { key: "cyclomatic_max", name: "Cyclomatic: max",   value: .summary.cyclomatic.max },
-    { key: "cyclomatic_p90", name: "Cyclomatic: p90",   value: .summary.cyclomatic.p90 }
+    { key: "cyclomatic_p90", name: "Cyclomatic: p90",   value: .summary.cyclomatic.p90 },
+    { key: "parse_error_files", name: "Files with parse errors", value: .summary.parse_error_file_count }
   ]
 }' cccc.json > custom_metrics_complexity.json
 ```
 
 `|| [ $? -eq 1 ]` records the figures even when a function is over a threshold;
-failing for that is the gate's job. In the workflow, install `cccc` by using the
-action without `path`, and put those commands in the `run` step:
+failing for that is the gate's job. `jq -e` fails when no file was measured. A
+file with parse errors can lose functions, so a lower complexity is no
+improvement when the number of those files went up.
+
+In the workflow, install `cccc` by using the action without `path`, and put
+those commands in the `run` step:
 
 ```yaml
 name: Complexity trend

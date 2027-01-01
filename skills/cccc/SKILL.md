@@ -46,7 +46,9 @@ cccc --format simple --top-cognitive 10 src
 ```
 
 To look at particular files, such as those you just changed, pass their paths
-instead of `src`.
+instead of `src`. Leave out those the project excludes: a pattern such as
+`generated/**` does not match `src/generated/a.ts` when that path is given
+directly.
 
 If this exits `2` because `cccc.toml` sets `violations = true`, add
 `--no-violations`. If `cccc --help` does not list that option, copy the file
