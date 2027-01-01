@@ -6,13 +6,26 @@ use clap::Parser;
 
 use crate::config::Format;
 
+/// Shown after the options. The commands work whatever the config file sets.
+const EXAMPLES_AND_EXIT_CODES: &str = "\
+Examples:
+  The 10 most complex functions, one line each:
+    cccc --format simple --no-violations --top-cognitive 10 src
+  Fail if a function is over a threshold, and list only those functions:
+    cccc --format simple --violations --max-cognitive 15 src
+
+Exit codes:
+  0  No function is over a threshold, or no threshold is set
+  1  A function is over --max-cognitive or --max-cyclomatic
+  2  Invalid option or config file, or a path that does not exist";
+
 /// Measure Cognitive Complexity and Cyclomatic Complexity of source code.
 ///
 /// One binary analyzes every bundled language; each file is dispatched to the
 /// right front-end by its extension. Restrict the set with `--lang`, and bake in
 /// recurring options with a `cccc.toml` file.
 #[derive(Debug, Parser)]
-#[command(about)]
+#[command(about, after_help = EXAMPLES_AND_EXIT_CODES)]
 pub struct Cli {
     /// Files or directories to analyze.
     #[arg(required_unless_present = "print_cache_file")]

@@ -28,6 +28,36 @@ fn version_reports_binary_name() {
 }
 
 #[test]
+fn help_ends_with_examples_and_exit_codes() {
+    for flag in ["-h", "--help"] {
+        let out = Command::cargo_bin("cccc").unwrap().arg(flag).assert();
+        let help = String::from_utf8(out.success().get_output().stdout.clone()).unwrap();
+        let (_, end) = help.split_once("\nExamples:\n").unwrap();
+        assert!(end.contains("\nExit codes:\n"));
+
+        // The examples run as they are, on a function of cognitive complexity 21.
+        let examples: Vec<_> = end.lines().filter(|l| l.starts_with("    cccc ")).collect();
+        assert_eq!(examples.len(), 2);
+        for (example, code) in examples.iter().zip([0, 1]) {
+            let args = example.trim().strip_prefix("cccc ").unwrap();
+            let dir = std::env::temp_dir().join("cccc_help_examples_cli_test");
+            let _ = std::fs::remove_dir_all(&dir);
+            std::fs::create_dir_all(dir.join("src")).unwrap();
+            let nested = format!("{}{}", "if (x) { ".repeat(6), "}".repeat(6));
+            let code_over_15 = format!("function f(x) {{ {nested} }}\n");
+            std::fs::write(dir.join("src").join("a.js"), code_over_15).unwrap();
+            Command::cargo_bin("cccc")
+                .unwrap()
+                .current_dir(&dir)
+                .args(args.split(' '))
+                .assert()
+                .code(code);
+            let _ = std::fs::remove_dir_all(&dir);
+        }
+    }
+}
+
+#[test]
 fn nonexistent_path_is_an_error() {
     Command::cargo_bin("cccc")
         .unwrap()
