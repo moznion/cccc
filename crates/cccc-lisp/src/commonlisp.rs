@@ -6,8 +6,9 @@
 //! `when`/`unless` → `Branch`; `cond` → a flat `Branch` chain (a `t` clause is
 //! the terminal `else`); `case`/`ecase`/`ccase`/`typecase` family → `Switch`
 //! (`t`/`otherwise` = default); `loop`/`do`/`do*`/`dotimes`/`dolist` → `Loop`;
-//! `and`/`or` → folded `Logical`; `handler-case` clauses → `Catch`; `go` (a
-//! `tagbody` goto) → a labelled `Jump`; a plain application → `Call`.
+//! `and`/`or` → folded `Logical`; `handler-case` clauses → `Catch` (except
+//! `:no-error`, which runs on normal completion); `go` (a `tagbody` goto) → a
+//! labelled `Jump`; a plain application → `Call`.
 
 use std::path::Path;
 
@@ -321,7 +322,9 @@ fn lower_handler_case(b: &mut Builder, items: &[Datum]) {
     b.lower_opt(items.get(1));
     for cl in items.get(2..).unwrap_or(&[]) {
         if let DatumKind::List { items: ci, .. } = &cl.kind {
-            if matches_ci(ci.first(), ":no-error") {
+            if matches_kw_ci(ci.first(), ":no-error") {
+                // Runs on normal completion, so it is not a handler: its body
+                // scores at the surrounding level.
                 b.lower_seq(ci.get(2..).unwrap_or(&[]));
                 continue;
             }
@@ -356,6 +359,12 @@ fn lower_call(b: &mut Builder, items: &[Datum], tail: Option<&Datum>) {
 fn matches_ci(d: Option<&Datum>, s: &str) -> bool {
     d.and_then(as_symbol)
         .is_some_and(|t| t.eq_ignore_ascii_case(s))
+}
+
+/// True if a datum is the keyword `kw` (e.g. `":no-error"`), case-insensitively.
+/// lispexp reads `:foo` as a keyword, not a symbol, and keeps the leading colon.
+fn matches_kw_ci(d: Option<&Datum>, kw: &str) -> bool {
+    matches!(d.map(|d| &d.kind), Some(DatumKind::Keyword(k)) if k.eq_ignore_ascii_case(kw))
 }
 
 /// A `cond` / `case` clause catch-all: the constant-true symbol `t`.
@@ -497,6 +506,55 @@ mod tests {
         // catch(+1) + handler if at nesting 1(+2) = 3
         assert_eq!(cognitive_of(src, "safe"), 3);
         assert_eq!(cyclomatic_of(src, "safe"), 3);
+    }
+
+    #[test]
+    fn handler_case_no_error_clause_is_not_a_catch() {
+        let src = r#"
+            (defun f ()
+              (handler-case (g)
+                (error (e) (h e))
+                (:no-error (v) v)))
+        "#;
+        // Only the `error` handler counts: `:no-error` runs on normal completion.
+        assert_eq!(cognitive_of(src, "f"), 1);
+        assert_eq!(cyclomatic_of(src, "f"), 2);
+    }
+
+    #[test]
+    fn handler_case_with_only_no_error_has_no_catch() {
+        let src = r#"
+            (defun f ()
+              (handler-case (g)
+                (:no-error (v) v)))
+        "#;
+        assert_eq!(cognitive_of(src, "f"), 0);
+        assert_eq!(cyclomatic_of(src, "f"), 1);
+    }
+
+    #[test]
+    fn no_error_body_scores_at_the_surrounding_level() {
+        let src = r#"
+            (defun f ()
+              (handler-case (g)
+                (error (e) (h e))
+                (:no-error (v) (if v 1 2))))
+        "#;
+        // catch(+1) + if at nesting 0(+1) = 2
+        assert_eq!(cognitive_of(src, "f"), 2);
+        assert_eq!(cyclomatic_of(src, "f"), 3);
+    }
+
+    #[test]
+    fn no_error_keyword_is_case_insensitive() {
+        let src = r#"
+            (DEFUN F ()
+              (HANDLER-CASE (G)
+                (ERROR (E) (H E))
+                (:NO-ERROR (V) V)))
+        "#;
+        assert_eq!(cognitive_of(src, "F"), 1);
+        assert_eq!(cyclomatic_of(src, "F"), 2);
     }
 
     #[test]
