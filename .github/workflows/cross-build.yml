@@ -118,9 +118,12 @@ jobs:
 
       # The two release builds spend most of their time in single-threaded link
       # time optimization, so they run side by side; cargo locks its target
-      # directory, hence the separate one for the native build.
+      # directory, hence the separate one for the native build. Both exist
+      # beforehand, because two cargos that create `target` at the same time can
+      # replace each other's.
       - name: Build the wasm module and the native binary to compare against
         run: |
+          mkdir -p target/native
           cargo build --release --locked -p cccc-cli --target-dir target/native &
           native=$!
           .github/scripts/build-wasm.sh
