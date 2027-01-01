@@ -527,7 +527,8 @@ v1.12.1 or later:
   complex functions. Read the code before explaining a score.
 - After changing code, run
   `cccc --format simple --no-violations --min 1 src/changed-file.ts` on the files
-  you changed, and read the functions with a high score.
+  you changed, except those that `cccc.toml` excludes, and read the functions
+  with a high score.
 - Exit code 1 means that a function is over a threshold in `cccc.toml`; 2 is an
   error.
 - Do not split a function only to lower its number.
