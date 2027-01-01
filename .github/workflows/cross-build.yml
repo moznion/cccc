@@ -132,6 +132,9 @@ jobs:
         with:
           tool: wasmtime
 
+      - name: Test the WebAssembly-only code of cccc-raku
+        run: .github/scripts/test-wasm.sh
+
       - name: Build the native binary to compare against
         run: cargo build --release --locked -p cccc-cli
 
@@ -145,3 +148,26 @@ jobs:
           target/release/cccc --format json crates > native.json
           jq -e '.summary.file_count > 0' wasm.json
           cmp wasm.json native.json
+
+      # Deep nesting is bounded by the runtime's call stack, and running out of
+      # it aborts the whole run. Raku takes the most stack per level. The module
+      # must score 30 levels on wasmtime's default stack, and 500 with the
+      # limit the README gives for raising it, as the native binary does.
+      - name: Compare the reports on deeply nested code
+        run: |
+          repeat() { printf "%0.s$1" $(seq "$2"); }
+          check() {
+            depth="$1"; shift
+            dir="nested-$depth"
+            mkdir "$dir"
+            echo "my \$x = $(repeat '(' "$depth")1$(repeat ')' "$depth");" > "$dir/paren.raku"
+            echo "sub f(\$x) { $(repeat 'if $x { ' "$depth")1$(repeat ' }' "$depth") }" > "$dir/if.raku"
+            echo "fn f(x: bool) { $(repeat 'if x { ' "$depth")$(repeat ' }' "$depth") }" > "$dir/if.rs"
+            wasmtime run "$@" --dir . target/wasm32-wasip1/release/cccc.wasm \
+              --format json "$dir" > "$dir.wasm.json"
+            target/release/cccc --format json "$dir" > "$dir.native.json"
+            jq -e '.summary.file_count == 3 and .summary.parse_error_count == 0' "$dir.wasm.json"
+            cmp "$dir.wasm.json" "$dir.native.json"
+          }
+          check 30
+          check 500 -W max-wasm-stack=8388608
