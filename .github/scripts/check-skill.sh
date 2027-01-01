@@ -18,6 +18,9 @@ fail() {
     exit 1
 }
 
+# Otherwise the blocks would run another `cccc` from the PATH.
+[ -f "$bin" ] && [ -x "$bin" ] || fail "not an executable file: $bin"
+
 # Without a `version`, plugin users get every commit as an update; a fixed one
 # would hold them on their copy until somebody changes it.
 jq -e '.name == "cccc" and (.description | length > 0) and (has("version") | not)' \

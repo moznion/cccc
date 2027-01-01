@@ -38,6 +38,10 @@ cccc --format simple --violations src
 If it already fails, the gate would block every pull request: raise the limits
 or fix those functions first.
 
+The gate also passes when it measures nothing, for example because `exclude`
+covers every file. Make sure that the local run does not print
+`no matching files found` on stderr.
+
 ## Trend
 
 [k1LoW/octocov](https://github.com/k1LoW/octocov) stores the figures of each
@@ -69,7 +73,7 @@ name: Complexity trend
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main] # the repository's default branch
 permissions:
   contents: write # to store the reports
   pull-requests: write # to comment
