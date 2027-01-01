@@ -39,8 +39,10 @@ Some changes need more:
   git dependency.
 - **Threads, processes, file access or stack use:** the WebAssembly build has no
   threads, cannot start processes and has a small call stack.
-  `.github/scripts/build-wasm.sh` builds it and `.github/scripts/test-wasm.sh`
-  tests it. Both need `WASI_SDK_PATH`, and the tests need `wasmtime`.
+  Build it with `.github/scripts/build-wasm.sh`, run the module with `wasmtime`,
+  and compare its report with that of the native binary, as the `wasm` job in
+  `.github/workflows/cross-build.yml` does. `.github/scripts/test-wasm.sh` tests
+  only `cccc-raku`. Both scripts need `WASI_SDK_PATH`.
 - **Parsing or lowering:** each adapter has a fuzz target in `fuzz/`, which needs
   `cargo-fuzz` and a nightly toolchain. CI runs the affected targets.
 
