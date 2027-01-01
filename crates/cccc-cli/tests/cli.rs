@@ -1443,6 +1443,137 @@ fn config_simple_violations_applies_and_ignores_config_min() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// [`simple_project`] with a `cccc.toml`, and a runner that loads it.
+fn violations_project(name: &str, toml: &str) -> std::path::PathBuf {
+    let dir = simple_project(name);
+    std::fs::write(dir.join("cccc.toml"), toml).unwrap();
+    dir
+}
+
+fn run_with_config(dir: &std::path::Path, args: &[&str]) -> assert_cmd::assert::Assert {
+    Command::cargo_bin("cccc")
+        .unwrap()
+        .current_dir(dir)
+        .args(args)
+        .arg(".")
+        .assert()
+}
+
+#[test]
+fn no_violations_lets_top_and_min_run_in_every_format() {
+    // Nothing is over the limit, so with `violations` on nothing would be listed.
+    let config = "violations = true\nmax-cognitive = 3\n";
+    let dir = violations_project("cccc_no_violations_top_min", config);
+    for view in [
+        ["--top-cognitive", "1"],
+        ["--top-cyclomatic", "1"],
+        ["--min", "3"],
+    ] {
+        for format in ["json", "table", "simple"] {
+            let args = ["--format", format, view[0], view[1]];
+            let with_config = run_with_config(&dir, &[&args[..], &["--no-violations"]].concat())
+                .success()
+                .stderr("");
+            // The same report as without the setting.
+            let mut plain = args.to_vec();
+            plain.extend(["--max-cognitive", "3", "."]);
+            let expected = stdout_of(&run_in(&dir, &plain).success());
+            assert!(expected.contains("inner"), "{args:?}: {expected}");
+            assert_eq!(stdout_of(&with_config), expected, "{args:?}");
+        }
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn no_violations_keeps_the_threshold_exit_code() {
+    let config = "violations = true\nmax-cognitive = 2\nformat = \"simple\"\n";
+    let dir = violations_project("cccc_no_violations_exit_code", config);
+    for view in [
+        &[][..],
+        &["--top-cognitive", "1"],
+        &["--top-cyclomatic", "1"],
+        &["--min", "1"],
+    ] {
+        let out = run_with_config(&dir, &[view, &["--no-violations"]].concat())
+            .failure()
+            .code(1);
+        let stdout = stdout_of(&out);
+        assert!(stdout.contains("inner"), "{view:?}: {stdout}");
+        assert!(!stdout.contains("(max"), "{view:?}: {stdout}");
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn no_violations_makes_config_min_apply_again() {
+    let config = "violations = true\nmax-cognitive = 0\nmin = 3\nformat = \"simple\"\n";
+    let dir = violations_project("cccc_no_violations_config_min", config);
+    // `violations` ignores `min`: `outer` is over the limit but below it.
+    let on = stdout_of(&run_with_config(&dir, &[]).failure().code(1));
+    assert!(on.contains("outer"), "{on}");
+    run_with_config(&dir, &["--no-violations"])
+        .failure()
+        .code(1)
+        .stdout("./a.ts:2: inner (arrow) cognitive 3, cyclomatic 3\n");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn no_violations_without_the_setting_changes_nothing() {
+    let dir = simple_project("cccc_no_violations_noop");
+    let plain = run_in(&dir, &["."]).success();
+    let flag = run_in(&dir, &["--no-violations", "."]).success();
+    assert_eq!(plain.get_output().stdout, flag.get_output().stdout);
+    assert!(flag.get_output().stderr.is_empty());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn violations_and_no_violations_conflict() {
+    let dir = simple_project("cccc_no_violations_conflict");
+    run_in(
+        &dir,
+        &[
+            "--violations",
+            "--no-violations",
+            "--max-cognitive",
+            "0",
+            ".",
+        ],
+    )
+    .failure()
+    .code(2)
+    .stderr(
+        predicates::str::contains("'--violations' cannot be used with '--no-violations'").or(
+            predicates::str::contains("'--no-violations' cannot be used with '--violations'"),
+        ),
+    );
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn violations_conflict_error_names_where_it_was_set() {
+    let config = "violations = true\nmax-cognitive = 0\n";
+    let dir = violations_project("cccc_violations_conflict_source", config);
+    for flag in ["--min", "--top-cognitive", "--top-cyclomatic"] {
+        run_with_config(&dir, &[flag, "1"])
+            .failure()
+            .code(2)
+            .stdout("")
+            .stderr(format!(
+                "cccc: {flag} cannot be used with `violations = true` in the config file; pass --no-violations to turn it off\n"
+            ));
+        // Passed on the command line too, the flag itself is what conflicts.
+        run_with_config(&dir, &["--violations", flag, "1"])
+            .failure()
+            .code(2)
+            .stdout("")
+            .stderr(format!("cccc: {flag} cannot be used with --violations\n"));
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 #[test]
 fn config_format_beats_config_table() {
     let dir = config_project(

@@ -21,6 +21,7 @@ on:
       - "Cargo.lock"
       - "Cargo.toml"
       - "rust-toolchain.toml"
+      - ".github/fuzz/rust-toolchain.toml"
       - ".github/workflows/fuzz.yml"
       - ".github/scripts/fuzz-matrix.py"
 
@@ -77,14 +78,21 @@ jobs:
       PERSIST: ${{ github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # cargo-fuzz needs nightly (sanitizer flags); the pinned toolchain in
+      # cargo-fuzz needs nightly (sanitizer flags), pinned in
+      # .github/fuzz/rust-toolchain.toml; the pinned toolchain in
       # rust-toolchain.toml stays the default for everything else.
       - name: Install Rust toolchain
-        run: rustup toolchain install nightly --profile minimal
+        working-directory: .github/fuzz
+        run: |
+          rustup toolchain install
+          echo "FUZZ_TOOLCHAIN=$(rustup show active-toolchain | cut -d' ' -f1)" >> "$GITHUB_ENV"
       - uses: Swatinem/rust-cache@40880b8e0c0c94957362ab1608d2c2b424e2f026 # v2
         with:
           workspaces: ${{ env.FUZZ_DIR }} -> target
           cache-bin: "true"
+          # Pull requests read the caches of the scheduled run. Saving one per
+          # target from each of them pushes main's caches out of the 10 GB limit.
+          save-if: ${{ github.event_name != 'pull_request' }}
       - name: Install cargo-fuzz
         run: cargo install cargo-fuzz@0.13.2 --locked
 
@@ -115,7 +123,7 @@ jobs:
           ASAN_OPTIONS: malloc_context_size=0
         run: |
           set -o pipefail
-          cargo +nightly fuzz run "${{ matrix.target }}" \
+          cargo "+$FUZZ_TOOLCHAIN" fuzz run "${{ matrix.target }}" \
             "$GITHUB_WORKSPACE/$CORPUS_DIR" "fuzz/seeds/${{ matrix.target }}" -- \
             -max_total_time="$SECONDS_TO_FUZZ" -timeout=10 -max_len=4096 \
             -print_final_stats=1 2>&1 | tee "$RUNNER_TEMP/fuzz.log"
@@ -180,7 +188,7 @@ jobs:
             exit 0
           fi
           (cd "crates/${{ matrix.crate }}" &&
-            cargo +nightly fuzz cmin "${{ matrix.target }}" "$GITHUB_WORKSPACE/$CORPUS_DIR")
+            cargo "+$FUZZ_TOOLCHAIN" fuzz cmin "${{ matrix.target }}" "$GITHUB_WORKSPACE/$CORPUS_DIR")
           echo "corpus entries after: $(find "$CORPUS_DIR" -type f | wc -l)"
           # A tarball keeps the <crate>/<target> path (the persist job reads
           # it back from the first entry) and any empty inputs.

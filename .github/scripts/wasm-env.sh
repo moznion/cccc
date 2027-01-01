@@ -1,13 +1,12 @@
 # shellcheck shell=sh
 #
-# Sourced by build-wasm.sh and test-wasm.sh, so that the tests are compiled and
-# linked exactly as the released module is: exports the C toolchain and linker
-# flags of the `wasm32-wasip1` target and installs that target.
+# Sourced by build-wasm.sh and test-wasm.sh, so that the tests get the C
+# toolchain and linker flags of the released module: exports them for the
+# `wasm32-wasip1` target and installs that target.
 #
 # The tree-sitter grammars and Ruby's Prism are C, so the build needs a C
 # toolchain for WASI: set WASI_SDK_PATH to an unpacked wasi-sdk
-# (https://github.com/WebAssembly/wasi-sdk/releases). bindgen (for Prism)
-# additionally needs a host libclang, as on every other target.
+# (https://github.com/WebAssembly/wasi-sdk/releases).
 
 : "${WASI_SDK_PATH:?set WASI_SDK_PATH to an unpacked wasi-sdk}"
 sysroot="$WASI_SDK_PATH/share/wasi-sysroot"
@@ -19,11 +18,8 @@ sysroot="$WASI_SDK_PATH/share/wasi-sysroot"
 # targets (STACK_SIZE in crates/cccc-cli/src/lib.rs).
 stack_size=$((64 * 1024 * 1024))
 
-# wasi-sdk's clang finds its own sysroot; bindgen runs the host's libclang,
-# which has to be told.
 export CC_wasm32_wasip1="$WASI_SDK_PATH/bin/clang"
 export AR_wasm32_wasip1="$WASI_SDK_PATH/bin/llvm-ar"
-export BINDGEN_EXTRA_CLANG_ARGS_wasm32_wasip1="'--sysroot=$sysroot' -fvisibility=default"
 
 # The linker flags go in CARGO_ENCODED_RUSTFLAGS, which separates flags with
 # 0x1f, so a WASI_SDK_PATH with spaces stays in one piece. Cargo reads it

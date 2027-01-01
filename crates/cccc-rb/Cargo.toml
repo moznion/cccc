@@ -10,9 +10,8 @@ description = "Ruby (ruby-prism) adapter that lowers source into the cccc-core c
 
 [dependencies]
 cccc-core = { workspace = true }
-# Ruby's official parser (Prism). Unlike the other adapters this is an FFI
-# binding to the vendored Prism C source (built statically via `cc`, with
-# `bindgen` generating the bindings), so building this crate requires a C99
-# compiler and libclang. `ruby-prism` provides the `Visit` full-traversal trait
-# we drive lowering from.
+# Ruby's official parser (Prism). This is an FFI binding to the vendored Prism C
+# source (built statically via `cc`), so building this crate requires a C99
+# compiler. `ruby-prism` provides the `Visit` full-traversal trait we drive
+# lowering from.
 ruby-prism = "2.0.0"
