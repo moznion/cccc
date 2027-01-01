@@ -497,10 +497,13 @@ with `src` replaced by the directory to measure:
 ```markdown
 ## Code complexity
 
-- `cccc --format simple --top-cognitive 10 src` lists the most complex functions.
-  Read the code before explaining a score.
-- After changing code, run `cccc --format simple src/changed-file.ts` on the
-  files you changed and compare with the figures from before the change.
+- `cccc --no-config --format simple --top-cognitive 10 src` lists the most
+  complex functions. Read the code before explaining a score.
+- Before and after changing code, run
+  `cccc --no-config --format simple src/changed-file.ts` on the files you change,
+  and compare the figures.
+- `--no-config` is there because `cccc.toml` may hide functions. If it also sets
+  `exclude` or `ext`, pass those as options.
 - Exit code 1 means that a function is over a threshold in `cccc.toml`; 2 is an
   error.
 - Do not split a function only to lower its number.

@@ -60,51 +60,69 @@ parser may be fine as it is; say so.
 
 ## Check a change
 
-Compares the changed files with the commit the branch started from, including
-uncommitted and untracked files. Run it as one bash command. Set `base` to the
-target branch's merge base, or to `HEAD` to check only uncommitted work, and
-`dir` to the measured directory, relative to the repository root.
+Compares every function in the changed files with the commit the branch started
+from, including uncommitted and untracked files. Run it as one bash command in
+the directory where the project runs `cccc`, and set:
+
+- `base`: the merge base with the target branch, or `HEAD` to check only
+  uncommitted work
+- `dir`: the directory to measure, relative to the current one
+- any `--lang`, `--exclude` or `--ext` the project passes: add them to the `cccc`
+  command
 
 ```sh
 (
 set -eu
+tmp=$(mktemp -d)
+trap 'if [ $? -ne 0 ]; then echo "error: the change was not compared" >&2; fi; rm -rf "$tmp"' EXIT
 base=$(git merge-base origin/main HEAD)
 dir=src
-cd "$(git rev-parse --show-toplevel)"
-tmp=$(mktemp -d)
-trap 'rm -rf "$tmp"' EXIT
-mkdir -p "$tmp/before/$dir" "$tmp/after/$dir"
+root=$(git rev-parse --show-toplevel)
+prefix=$(git rev-parse --show-prefix)
 
-# The project's config, without the keys that hide functions or fail the run.
-config=cccc.toml
-if [ ! -f "$config" ]; then config=.cccc.toml; fi
-if [ ! -f "$config" ]; then config=/dev/null; fi
-grep -vE '^ *(violations|min|max-cognitive|max-cyclomatic) *=' "$config" > "$tmp/config.toml" || :
+git -C "$root" diff -M --name-status -z "$base" > "$tmp/changed"
+git -C "$root" ls-files --others --exclude-standard -z > "$tmp/untracked"
 
-# Old contents go under the new name, so a renamed file is compared with itself.
-git diff -M --name-status -z "$base" | while IFS= read -r -d '' change; do
-  IFS= read -r -d '' old
-  new=$old
-  case $change in R*) IFS= read -r -d '' new ;; esac
-  mkdir -p "$(dirname "$tmp/before/$new")" "$(dirname "$tmp/after/$new")"
-  case $change in A*) ;; *) git cat-file blob "${base}:$old" > "$tmp/before/$new" || : ;; esac
-  if [ -f "$new" ]; then cat "$new" > "$tmp/after/$new"; fi
-done
-git ls-files --others --exclude-standard -z | while IFS= read -r -d '' new; do
-  mkdir -p "$(dirname "$tmp/after/$new")"
-  if [ -f "$new" ]; then cat "$new" > "$tmp/after/$new"; fi
-done
+# The base's files, outside the repository. `.git` makes cccc apply .gitignore.
+mkdir -p "$tmp/before/.git/info"
+GIT_INDEX_FILE="$tmp/index" git -C "$root" read-tree "$base"
+GIT_INDEX_FILE="$tmp/index" git -C "$root" checkout-index -q -a --prefix="$tmp/before/"
+exclude=$(git rev-parse --git-path info/exclude)
+if [ -f "$exclude" ]; then cat "$exclude" > "$tmp/before/.git/info/exclude"; fi
 
-for side in before after; do
-  (cd "$tmp/$side" && cccc --config "$tmp/config.toml" --format json --no-cache --no-ignore "$dir") > "$tmp/$side.json"
-done
+# Both sides use the current config, without the keys that hide functions or
+# make cccc exit with 1.
+at=$(pwd -P)
+until [ -f "$at/cccc.toml" ] || [ -f "$at/.cccc.toml" ] || [ "$at" = / ]; do at=$(dirname "$at"); done
+config=/dev/null
+for name in .cccc.toml cccc.toml; do if [ -f "$at/$name" ]; then config=$at/$name; fi; done
+quote="[\"']?"
+grep -vE "^[[:space:]]*${quote}(violations|min|max-cognitive|max-cyclomatic)${quote}[[:space:]]*=" \
+  "$config" > "$tmp/config.toml" || [ $? -eq 1 ]
 
-jq -nr --slurpfile before "$tmp/before.json" --slurpfile after "$tmp/after.json" '
-  def scores: {line, cog: .cognitive, cyc: .cyclomatic};
+measure() { cccc --config "$tmp/config.toml" --format json --no-cache "$dir"; }
+measure > "$tmp/after.json"
+: > "$tmp/before.json"
+if [ -e "$tmp/before/$prefix$dir" ]; then
+  (cd "$tmp/before/$prefix" && measure) > "$tmp/before.json"
+fi
+
+jq -nr --arg prefix "$prefix" --rawfile changed "$tmp/changed" --rawfile untracked "$tmp/untracked" \
+  --slurpfile before "$tmp/before.json" --slurpfile after "$tmp/after.json" '
+  def names: split("\u0000")[:-1];
+  # [old name, new name] of each changed file
+  def renames: if length == 0 then empty
+    elif .[0] | startswith("R") then .[1:3], (.[3:] | renames)
+    else [.[1], .[1]], (.[2:] | renames) end;
+  def from_root: reduce ($prefix + . | split("/")[]) as $part ([];
+    if $part == "" or $part == "." then . elif $part == ".." then .[:-1] else . + [$part] end)
+    | join("/");
   def named($outer): ($outer + [.name]) as $names
-    | {fn: "\($names | join(" > ")) (\(.kind))"} + scores, (.children[]? | named($names));
-  def functions($side): .[].files[] | .path as $file
-    | [.functions[] | named([])] as $fns
+    | {fn: "\($names | join(" > ")) (\(.kind))", line, cog: .cognitive, cyc: .cyclomatic},
+      (.children[]? | named($names));
+  # The changed files of one side, under their new name
+  def files($names): .[].files[] | .file = $names[.path | from_root] | select(.file);
+  def functions($side): .file as $file | [.functions[] | named([])] as $fns
     | $fns[], ({fn: "(top-level code)", line: 1,
         cog: (.cognitive - ($fns | map(.cog) | add // 0)),
         cyc: (.cyclomatic - ($fns | map(.cyc) | add // 0))} | select(.cog + .cyc > 0))
@@ -113,26 +131,37 @@ jq -nr --slurpfile before "$tmp/before.json" --slurpfile after "$tmp/after.json"
   def minus($others): reduce $others[] as $o (.;
     (map(.cog == $o.cog and .cyc == $o.cyc) | index(true)) as $i
     | if $i then del(.[$i]) else . end);
-  [($before | functions("before")), ($after | functions("after"))]
-  | group_by([.file, .fn])[]
-  | map(select(.side == "before")) as $b | map(select(.side == "after")) as $a
-  | ($b | minus($a)) as $old | ($a | minus($b)) as $new
-  | range([($old | length), ($new | length)] | max) as $i
-  | $old[$i] as $o | $new[$i] as $n
-  | [ (if $o == null then "new" elif $n == null then "removed"
-       elif $n.cog > $o.cog or $n.cyc > $o.cyc then "worse" else "better" end),
-      "\(($n // $o).file):\(($n // $o).line)", ($n // $o).fn,
-      "cognitive \($o.cog // "-") -> \($n.cog // "-")",
-      "cyclomatic \($o.cyc // "-") -> \($n.cyc // "-")" ]
+
+  [$changed | names | renames] as $renames
+  | (reduce $renames[] as [$old, $new] ({}; .[$old] = $new)) as $old_names
+  | (reduce ($renames[][1], ($untracked | names[])) as $new ({}; .[$new] = $new)) as $new_names
+  | [$before | files($old_names)] as $b_files | [$after | files($new_names)] as $a_files
+  | ([($b_files[] | functions("before")), ($a_files[] | functions("after"))]
+    | group_by([.file, .fn])[]
+    | map(select(.side == "before")) as $b | map(select(.side == "after")) as $a
+    | ($b | minus($a)) as $old | ($a | minus($b)) as $new
+    | range([($old | length), ($new | length)] | max) as $i
+    | $old[$i] as $o | $new[$i] as $n
+    | [ (if $o == null then "new" elif $n == null then "removed"
+         elif $n.cog > $o.cog or $n.cyc > $o.cyc then "worse" else "better" end),
+        "\(($n // $o).file):\(($n // $o).line)", ($n // $o).fn,
+        "cognitive \($o.cog // "-") -> \($n.cog // "-")",
+        "cyclomatic \($o.cyc // "-") -> \($n.cyc // "-")" ]),
+    ([$b_files[], $a_files[] | select(.parse_errors) | .file] | unique[] | ["parse error", .]),
+    ["compared", "\([$b_files[], $a_files[] | .file] | unique | length) changed files"]
   | @tsv'
-jq -r '.summary.parse_error_files[]? | "parse error: \(.)"' "$tmp/before.json" "$tmp/after.json" | sort -u
 )
 ```
 
+The last line says how many files were compared. Without it, or with an error,
+there is no result: fix the cause (often a `base` that was not fetched) instead
+of reporting that nothing changed.
+
 Functions are matched by file, name and nesting, not by line, so code that only
 moved within a file is not listed; neither is a function whose scores did not
-change. Report the `worse` ones, and the `new` ones that are complex for this
-project, after reading the code. Take care with:
+change. Paths are relative to the repository root. Report the `worse` functions,
+and the `new` ones that are complex for this project, after reading the code.
+Take care with:
 
 - a `removed` and a `new` function that are really one, renamed or moved to
   another file: compare those two scores yourself
