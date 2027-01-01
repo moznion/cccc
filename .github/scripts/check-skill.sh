@@ -1,8 +1,8 @@
 #!/bin/bash
 # Checks the agent skill (skills/cccc) and the plugin manifests that distribute
 # it, so that they keep matching the CLI: validates the manifests and the
-# frontmatter, runs every `sh` block of the skill in a scratch repository, and
-# loads every `toml` block as a config file.
+# frontmatter, runs every `sh` block and the comparison script of the skill in a
+# scratch repository, and loads every `toml` block as a config file.
 #
 # Usage: check-skill.sh <path to the cccc binary>
 #   Needs git and jq.
@@ -56,10 +56,10 @@ export PATH="$tmp/bin:$PATH" TMPDIR="$tmp"
 
 # One file per fenced block: <document>-<number>.<language>
 for doc in "$skill/SKILL.md" "$skill"/references/*.md; do
-    awk -v prefix="$tmp/blocks/$(basename "$doc" .md)" '
+    awk -v skill="$skill" -v prefix="$tmp/blocks/$(basename "$doc" .md)" '
         /^```(sh|toml)$/ { out = sprintf("%s-%02d.%s", prefix, ++n, substr($0, 4)); next }
         /^```/ { out = "" }
-        out { print > out }' "$doc"
+        out { gsub(/<directory of this SKILL.md>/, skill); print > out }' "$doc"
 done
 
 # A repository with one branch that changes files in every way.
@@ -77,6 +77,8 @@ nested() {
     for ((i = 0; i < $2; i++)); do echo "}"; done
     echo "}"
 }
+# Prints a class $1 whose method m has $2 nested ifs, all on one line.
+class() { echo "class $1 { $(nested m "$2" | sed 's/^function //' | tr '\n' ' ') }"; }
 git init -q
 mkdir -p src other
 {
@@ -88,6 +90,8 @@ mkdir -p src other
 { nested kept 6; nested alsoGrows 1; } >"src/old name.ts"
 echo "const gone = (a, b) => a || b;" >src/deleted.ts
 nested same 2 >src/untouched.ts
+# Methods of the same name, which cccc reports without their class
+{ class A 1; class B 2; } | tee src/swapped.ts src/dropped.ts src/inserted.ts >src/reordered.ts
 nested elsewhere 1 >other/outside.ts
 echo 'echo start' >src/script.sh
 # Files that become directories
@@ -104,6 +108,8 @@ git add -f src/unwanted.ts
 echo 'exclude = ["modified.ts"]' >cccc.toml
 commit base
 git update-ref refs/remotes/origin/main HEAD
+git checkout -q -B main
+git checkout -q -b change
 
 git mv "src/old name.ts" "src/new name.ts"
 { nested kept 6; nested alsoGrows 2; } >"src/new name.ts"
@@ -114,6 +120,10 @@ git rm -q src/shared src/tool
 mkdir src/shared src/tool
 nested inner 1 >src/shared/c.ts
 echo 'f() { if true; then :; fi; }' >src/tool/main.sh
+{ class A 2; class B 1; } >src/swapped.ts
+class A 2 >src/dropped.ts
+{ class A 1; class C 3; class B 2; } >src/inserted.ts
+{ echo; class B 1; class A 2; } >src/reordered.ts
 nested ignored 3 >src/ignored.ts
 nested unwanted 3 >src/unwanted.ts
 commit change
@@ -128,10 +138,13 @@ echo 'if true; then echo start; fi' >src/script.sh
 echo 'function broken( {' >src/broken.ts
 
 cat >"$tmp/expected" <<'EOF'
+ambiguous|src/dropped.ts:1|m (method)|cognitive 1,3 -> 3|cyclomatic 2,3 -> 3|lines 1,2 -> 1
+ambiguous|src/modified.ts:20|outer > <anonymous> (arrow)|cognitive 1,0 -> 0,1,2|cyclomatic 2,1 -> 1,2,3|lines 22,22 -> 20,20,20
+ambiguous|src/swapped.ts:1|m (method)|cognitive 1,3 -> 3,1|cyclomatic 2,3 -> 3,2|lines 1,2 -> 1,2
 better|src/modified.ts:15|shrinks (function)|cognitive 6 -> 1|cyclomatic 4 -> 2
-compared|9 changed files
+compared|13 changed files
 new|src/added.ts:1|added (function)|cognitive - -> 3|cyclomatic - -> 3
-new|src/modified.ts:20|outer > <anonymous> (arrow)|cognitive - -> 2|cyclomatic - -> 3
+new|src/inserted.ts:2|m (method)|cognitive - -> 6|cyclomatic - -> 4
 new|src/script.sh:1|(top-level code)|cognitive - -> 1|cyclomatic - -> 1
 new|src/shared/c.ts:1|inner (function)|cognitive - -> 1|cyclomatic - -> 2
 new|src/tool/main.sh:1|f (function)|cognitive - -> 1|cyclomatic - -> 2
@@ -141,65 +154,67 @@ removed|src/deleted.ts:1|gone (arrow)|cognitive 1 -> -|cyclomatic 2 -> -
 worse|src/modified.ts:8|grows (function)|cognitive 1 -> 3|cyclomatic 2 -> 3
 worse|src/new name.ts:16|alsoGrows (function)|cognitive 1 -> 3|cyclomatic 2 -> 3
 EOF
-# Runs the block that compares a change, $1, in the directory $2, and checks that
-# it leaves nothing behind. Like an agent, it runs the block without pipefail.
+# Runs the comparison script in the directory $1 with the other arguments, and
+# checks that it leaves nothing behind.
 compare() {
-    local before status=0
+    local dir=$1 before status=0
+    shift
     before=$(find . | LC_ALL=C sort)
     mkdir "$tmp/tmpdir"
-    (cd "$2" && TMPDIR="$tmp/tmpdir" bash "$1") >"$tmp/raw" 2>"$tmp/stderr" || status=$?
+    (cd "$dir" && TMPDIR="$tmp/tmpdir" bash "$skill/scripts/compare.sh" "$@") \
+        >"$tmp/raw" 2>"$tmp/stderr" || status=$?
     rmdir "$tmp/tmpdir" || fail "the comparison left temporary files behind"
     diff <(echo "$before") <(find . | LC_ALL=C sort) ||
         fail "the comparison changed the files of the repository"
     return "$status"
 }
-# Compares as above, and expects the output in the file $3.
+# Compares as above, and expects the output in the file $1.
 check_comparison() {
-    compare "$1" "$2" || fail "the comparison failed: $(cat "$tmp/stderr")"
-    tr '\t' '|' <"$tmp/raw" | LC_ALL=C sort >"$tmp/actual"
-    diff -u "$3" "$tmp/actual" || fail "unexpected comparison of a change"
+    local expected=$1
+    shift
+    compare "$@" || fail "the comparison failed: $(cat "$tmp/stderr")"
+    tr '\t' '|' <"$tmp/raw" | sed "s/ with $(git rev-parse --short origin/main)\$//" |
+        LC_ALL=C sort >"$tmp/actual"
+    diff -u "$expected" "$tmp/actual" || fail "unexpected comparison of a change"
 }
-# Compares as above, and expects an error.
+# Compares as above, and expects an error that says $1.
 check_failure() {
-    if compare "$1" "$2"; then fail "the comparison hid an error"; fi
-    grep -q '^error: the change was not compared' "$tmp/stderr" ||
-        fail "the comparison failed without an error message"
-}
-# Writes the block $1 to $2, edited by the sed script $3.
-edit() {
-    sed "$3" "$1" >"$2"
-    if cmp -s "$1" "$2"; then fail "the comparison no longer has the line to edit: $3"; fi
+    local message=$1
+    shift
+    if compare "$@"; then fail "the comparison hid an error"; fi
+    grep -q "^error: $message" "$tmp/stderr" ||
+        fail "the comparison failed without the message: $message"
 }
 check_comparisons() {
     # The config's thresholds and filters must not affect the output, however
     # they are written.
-    check_comparison "$1" . "$tmp/expected"
+    check_comparison "$tmp/expected" . --dir src
     printf 'max-cognitive = 2\nviolations = true\nmin = 3\nformat = "simple"\ncache = true\ncache-file = ".cccc.cache"\n' >cccc.toml
-    check_comparison "$1" . "$tmp/expected"
+    check_comparison "$tmp/expected" . --dir src --base main
     printf '\tmax-cognitive = 2\n"violations" = true\n%s = 3\n' "'min'" >cccc.toml
-    check_comparison "$1" . "$tmp/expected"
+    check_comparison "$tmp/expected" . --dir src
 
-    # The config nearest to the current directory applies.
-    edit "$1" "$tmp/in-src.sh" 's/^dir=src$/dir=./'
+    # Without options, the current directory, and the config nearest to it.
     printf 'exclude = ["untracked.ts"]\n[ext]\nshell = ["bash"]\n' >src/cccc.toml
     grep -vE '[.]sh:|untracked[.]ts' "$tmp/expected" |
-        sed "s/^compared.*/compared|6 changed files/" >"$tmp/expected-in-src"
-    check_comparison "$tmp/in-src.sh" src "$tmp/expected-in-src"
+        sed 's/^compared.*/compared|10 changed files/' >"$tmp/expected-in-src"
+    check_comparison "$tmp/expected-in-src" src
     rm src/cccc.toml
+    project_config
+    check_comparison "$tmp/expected-in-src" . --dir src -- --exclude untracked.ts --exclude-lang shell
 
-    edit "$1" "$tmp/no-base.sh" 's/^base=.*/base=origin\/missing/'
-    check_failure "$tmp/no-base.sh" .
-    edit "$1" "$tmp/no-merge-base.sh" 's,origin/main,origin/missing,'
-    check_failure "$tmp/no-merge-base.sh" .
+    check_failure "the change was not compared" . --dir src --base origin/missing
+    check_failure "the change was not compared" . --dir missing
+    check_failure "unknown argument: src" . src
+    check_failure "--base needs a value" . --base
     echo 'unknown = 1' >cccc.toml
-    check_failure "$1" .
+    check_failure "the change was not compared" . --dir src
     project_config
 }
 
 # The thresholds the commands of the skill expect a project to have.
 project_config() { printf 'max-cognitive = 15\nmax-cyclomatic = 20\n' >cccc.toml; }
 project_config
-comparisons=0
 for block in "$tmp"/blocks/*; do
     echo "check: $(basename "$block")"
     case $block in
@@ -211,13 +226,11 @@ for block in "$tmp"/blocks/*; do
     if grep -qx null "$tmp/out"; then fail "read a missing JSON field: $(cat "$block")"; fi
     # A failure before a pipe shows only as missing output.
     [ -s "$tmp/out" ] || grep -q '^}.* > ' "$block" || fail "printed nothing: $(cat "$block")"
-
-    if grep -q 'git merge-base' "$block"; then
-        comparisons=$((comparisons + 1))
-        check_comparisons "$block"
-    fi
 done
-[ "$comparisons" -eq 1 ] || fail "expected one block that compares a change"
+grep -qF "$skill/scripts/compare.sh" "$tmp"/blocks/SKILL-*.sh ||
+    fail "SKILL.md does not show how to run the comparison script"
+echo "check: compare.sh"
+check_comparisons
 jq -e '.metrics | length > 0 and all(.value | type == "number")' \
     custom_metrics_complexity.json >/dev/null || fail "invalid octocov custom metrics"
 

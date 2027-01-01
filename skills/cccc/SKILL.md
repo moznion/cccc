@@ -60,114 +60,38 @@ parser may be fine as it is; say so.
 
 ## Check a change
 
-Compares every function in the changed files with the commit the branch started
-from, including uncommitted and untracked files. Run it as one bash command in
-the directory where the project runs `cccc`, and set:
-
-- `base`: the merge base with the target branch, or `HEAD` to check only
-  uncommitted work
-- `dir`: the directory to measure, relative to the current one
-- any `--lang`, `--exclude` or `--ext` the project passes: add them to the `cccc`
-  command
+`scripts/compare.sh`, in the same directory as this file, compares every function
+in the changed files with the commit the branch started from, including
+uncommitted and untracked files. Stay in the directory where the project runs
+`cccc`, and call the script by its full path:
 
 ```sh
-(
-set -eu
-tmp=$(mktemp -d)
-trap 'if [ $? -ne 0 ]; then echo "error: the change was not compared" >&2; fi; rm -rf "$tmp"' EXIT
-base=$(git merge-base origin/main HEAD)
-dir=src
-root=$(git rev-parse --show-toplevel)
-prefix=$(git rev-parse --show-prefix)
-
-git -C "$root" diff -M --name-status -z "$base" > "$tmp/changed"
-git -C "$root" ls-files --others --exclude-standard -z > "$tmp/untracked"
-
-# The base's files, outside the repository. `.git` makes cccc apply .gitignore.
-mkdir -p "$tmp/before/.git/info"
-GIT_INDEX_FILE="$tmp/index" git -C "$root" read-tree "$base"
-GIT_INDEX_FILE="$tmp/index" git -C "$root" checkout-index -q -a --prefix="$tmp/before/"
-exclude=$(git rev-parse --git-path info/exclude)
-if [ -f "$exclude" ]; then cat "$exclude" > "$tmp/before/.git/info/exclude"; fi
-
-# Both sides use the current config, without the keys that hide functions or
-# make cccc exit with 1.
-at=$(pwd -P)
-until [ -f "$at/cccc.toml" ] || [ -f "$at/.cccc.toml" ] || [ "$at" = / ]; do at=$(dirname "$at"); done
-config=/dev/null
-for name in .cccc.toml cccc.toml; do if [ -f "$at/$name" ]; then config=$at/$name; fi; done
-quote="[\"']?"
-grep -vE "^[[:space:]]*${quote}(violations|min|max-cognitive|max-cyclomatic)${quote}[[:space:]]*=" \
-  "$config" > "$tmp/config.toml" || [ $? -eq 1 ]
-
-measure() { cccc --config "$tmp/config.toml" --format json --no-cache "$dir"; }
-measure > "$tmp/after.json"
-: > "$tmp/before.json"
-if [ -e "$tmp/before/$prefix$dir" ]; then
-  (cd "$tmp/before/$prefix" && measure) > "$tmp/before.json"
-fi
-
-jq -nr --arg prefix "$prefix" --rawfile changed "$tmp/changed" --rawfile untracked "$tmp/untracked" \
-  --slurpfile before "$tmp/before.json" --slurpfile after "$tmp/after.json" '
-  def names: split("\u0000")[:-1];
-  # [old name, new name] of each changed file
-  def renames: if length == 0 then empty
-    elif .[0] | startswith("R") then .[1:3], (.[3:] | renames)
-    else [.[1], .[1]], (.[2:] | renames) end;
-  def from_root: reduce ($prefix + . | split("/")[]) as $part ([];
-    if $part == "" or $part == "." then . elif $part == ".." then .[:-1] else . + [$part] end)
-    | join("/");
-  def named($outer): ($outer + [.name]) as $names
-    | {fn: "\($names | join(" > ")) (\(.kind))", line, cog: .cognitive, cyc: .cyclomatic},
-      (.children[]? | named($names));
-  # The changed files of one side, under their new name
-  def files($names): .[].files[] | .file = $names[.path | from_root] | select(.file);
-  def functions($side): .file as $file | [.functions[] | named([])] as $fns
-    | $fns[], ({fn: "(top-level code)", line: 1,
-        cog: (.cognitive - ($fns | map(.cog) | add // 0)),
-        cyc: (.cyclomatic - ($fns | map(.cyc) | add // 0))} | select(.cog + .cyc > 0))
-    | . + {$side, $file};
-  # Drops one function with the same scores for each one in $others.
-  def minus($others): reduce $others[] as $o (.;
-    (map(.cog == $o.cog and .cyc == $o.cyc) | index(true)) as $i
-    | if $i then del(.[$i]) else . end);
-
-  [$changed | names | renames] as $renames
-  | (reduce $renames[] as [$old, $new] ({}; .[$old] = $new)) as $old_names
-  | (reduce ($renames[][1], ($untracked | names[])) as $new ({}; .[$new] = $new)) as $new_names
-  | [$before | files($old_names)] as $b_files | [$after | files($new_names)] as $a_files
-  | ([($b_files[] | functions("before")), ($a_files[] | functions("after"))]
-    | group_by([.file, .fn])[]
-    | map(select(.side == "before")) as $b | map(select(.side == "after")) as $a
-    | ($b | minus($a)) as $old | ($a | minus($b)) as $new
-    | range([($old | length), ($new | length)] | max) as $i
-    | $old[$i] as $o | $new[$i] as $n
-    | [ (if $o == null then "new" elif $n == null then "removed"
-         elif $n.cog > $o.cog or $n.cyc > $o.cyc then "worse" else "better" end),
-        "\(($n // $o).file):\(($n // $o).line)", ($n // $o).fn,
-        "cognitive \($o.cog // "-") -> \($n.cog // "-")",
-        "cyclomatic \($o.cyc // "-") -> \($n.cyc // "-")" ]),
-    ([$b_files[], $a_files[] | select(.parse_errors) | .file] | unique[] | ["parse error", .]),
-    ["compared", "\([$b_files[], $a_files[] | .file] | unique | length) changed files"]
-  | @tsv'
-)
+bash "<directory of this SKILL.md>/scripts/compare.sh" --dir src
 ```
 
-The last line says how many files were compared. Without it, or with an error,
-there is no result: fix the cause (often a `base` that was not fetched) instead
-of reporting that nothing changed.
+- `--base REV` names the target branch if it is not the default one of `origin`.
+  `--base HEAD` checks only uncommitted work.
+- If the project passes `--lang`, `--exclude` or `--ext` to `cccc`, add them after
+  `--`.
 
-Functions are matched by file, name and nesting, not by line, so code that only
-moved within a file is not listed; neither is a function whose scores did not
-change. Paths are relative to the repository root. Report the `worse` functions,
-and the `new` ones that are complex for this project, after reading the code.
-Take care with:
+It prints one line per function whose scores changed, with paths relative to the
+repository root, and ends with the number of files and the commit compared.
+Without that last line there is no result: fix the error it prints (often a base that was not
+fetched) instead of reporting that nothing changed.
 
+Report the `worse` functions, and the `new` ones that are complex for this
+project, after reading the code. Functions are matched by file, name and nesting,
+not by line, so take care with:
+
+- `ambiguous`: several functions in the file share this name, such as methods of
+  different classes, overloads or closures, and `cccc` does not tell them apart.
+  The line lists the scores of all of them, in source order. Read the code to
+  find out which one changed.
+- Same-named functions are not listed when their scores are the same in the same
+  order, even if they changed places. When one was only added, `new` may point at
+  a neighbor of the same name.
 - a `removed` and a `new` function that are really one, renamed or moved to
   another file: compare those two scores yourself
-- functions that share a name in one file (overloads, closures, methods of
-  different types): they are paired in source order, so check that a pair is the
-  same function
 - a `removed` line has the line number of the old version
 
 A higher score is a reason to look, not proof of a worse change. If the added
