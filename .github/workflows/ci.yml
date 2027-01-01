@@ -84,6 +84,9 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libclang-dev
       - name: Test cccc-cli without Kotlin (the crates.io feature set)
         run: cargo test -p cccc-cli --no-default-features --features raku
+      # Runs the commands of skills/cccc with the binary the tests above built.
+      - name: Check the agent skill
+        run: .github/scripts/check-skill.sh target/debug/cccc
       - name: Test cccc-cli without Kotlin and Raku
         run: cargo test -p cccc-cli --no-default-features
       - name: Dry-run the crates.io publish

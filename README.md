@@ -464,6 +464,48 @@ Files are analyzed in parallel. The worker count defaults to the number of
 logical CPUs and can be capped with `-j/--jobs`; the output is identical
 regardless of the worker count.
 
+## Agent skill
+
+This repository distributes a [skill](skills/cccc/SKILL.md) that teaches coding
+agents to use `cccc`: find and explain the most complex functions, check whether
+a change made functions more complex, choose thresholds, and monitor complexity
+in CI. It needs `cccc`, `git` and `jq` on the `PATH`.
+
+Claude Code:
+
+```
+/plugin marketplace add moznion/cccc
+/plugin install cccc@cccc
+```
+
+Codex:
+
+```sh
+codex plugin marketplace add moznion/cccc
+codex plugin add cccc@cccc
+```
+
+Other agents that support [Agent Skills](https://agentskills.io/):
+
+```sh
+npx skills add moznion/cccc
+```
+
+For an agent without skill support, paste this into the project's `AGENTS.md`,
+with `src` replaced by the directory to measure:
+
+```markdown
+## Code complexity
+
+- `cccc --format simple --top-cognitive 10 src` lists the most complex functions.
+  Read the code before explaining a score.
+- After changing code, run `cccc --format simple src/changed-file.ts` on the
+  files you changed and compare with the figures from before the change.
+- Exit code 1 means that a function is over a threshold in `cccc.toml`; 2 is an
+  error.
+- Do not split a function only to lower its number.
+```
+
 ## GitHub Action
 
 A composite action to install and run `cccc`  in CI lives in its own repository:
