@@ -177,10 +177,10 @@ fn run_on_current_thread() -> i32 {
     let max_cognitive = cli.max_cognitive.or(config.max_cognitive);
     let max_cyclomatic = cli.max_cyclomatic.or(config.max_cyclomatic);
     let min = cli.min.or(config.min);
-    let violations = if was_set("violations") {
-        cli.violations
+    let violations = if cli.no_violations {
+        false
     } else {
-        config.violations.unwrap_or(false)
+        cli.violations || config.violations.unwrap_or(false)
     };
     // `--violations` is defined by the thresholds alone: without one it would
     // report nothing and look like a pass, and `--min` / `--top-*` would only
@@ -195,10 +195,14 @@ fn run_on_current_thread() -> i32 {
         }
         for flag in ["min", "top_cognitive", "top_cyclomatic"] {
             if was_set(flag) {
-                eprintln!(
-                    "cccc: --{} cannot be used with --violations",
-                    flag.replace('_', "-")
-                );
+                let flag = flag.replace('_', "-");
+                if cli.violations {
+                    eprintln!("cccc: --{flag} cannot be used with --violations");
+                } else {
+                    eprintln!(
+                        "cccc: --{flag} cannot be used with `violations = true` in the config file; pass --no-violations to turn it off"
+                    );
+                }
                 return 2;
             }
         }

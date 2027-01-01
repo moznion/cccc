@@ -78,6 +78,12 @@ pub struct Cli {
     #[arg(long)]
     pub violations: bool,
 
+    /// Do not narrow the report to the violations, even if the config file
+    /// enables `violations`. Allows `--min` and `--top-*`; the thresholds still
+    /// decide the exit code.
+    #[arg(long, conflicts_with = "violations")]
+    pub no_violations: bool,
+
     /// Only report functions whose cognitive or cyclomatic complexity is >= N.
     #[arg(long, value_name = "N")]
     pub min: Option<u32>,
