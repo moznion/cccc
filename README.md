@@ -185,8 +185,9 @@ single WASI (preview 1) module, `cccc.wasm`, for any runtime that implements
 WASI. With [wasmtime](https://wasmtime.dev/):
 
 ```sh
-# --dir grants the module access to the directory it analyzes
-wasmtime run --dir . cccc.wasm src/
+# Run it at the project root. --dir grants the module access to that directory;
+# -W max-wasm-stack gives deeply nested code enough call stack (see below).
+wasmtime run -W max-wasm-stack=8388608 --dir . cccc.wasm src/
 ```
 
 It takes the same arguments, reads the same `cccc.toml` and supports every
@@ -196,13 +197,24 @@ language of the native binary, with these differences:
   under the names they are granted as. With `--dir .`, pass paths relative to
   the current directory: an absolute path, or one outside that directory, is
   reported as `path does not exist`.
+- It reads no `cccc.toml` or `.gitignore` above the granted directory, and
+  without the repository's `.git` in view it applies no `.gitignore` at all, not
+  even one inside that directory. No warning says so: run in a subdirectory with
+  `--dir .`, the module misses the project's thresholds and analyzes ignored
+  files. A `cccc.toml` in a directory granted under another name
+  (`--dir .::/work`) is not found either; pass it with
+  `--config /work/cccc.toml`.
+- Git's global ignore file (such as `~/.config/git/ignore`) is out of its reach
+  when run as above, so files that only it ignores are analyzed.
 - WASI has no threads, so files are analyzed one at a time and `--jobs` has no
   effect.
 - It cannot run `git`, so the [results cache](#results-cache) validates files
   by modification time and content only.
-- How deeply code may nest is bounded by the runtime's call stack. If a deeply
-  nested file stops the run with `call stack exhausted`, raise that limit
-  (wasmtime: `-W max-wasm-stack=8388608`).
+- How deeply code may nest is bounded by the runtime's call stack. A file that
+  exhausts it stops the whole run with `call stack exhausted`, and no file is
+  reported. On wasmtime's default limit that takes only about 60 nested
+  brackets in Raku, and a few hundred nested `if`s in Raku or Rust; the
+  `-W max-wasm-stack=8388608` above raises it.
 - Raku: an operator chain (`$a && $b && ...`) of about 1,000 terms or more is
   reported as a parse error (`Too deep recursion`), where the native binary
   scores far longer ones.
