@@ -1168,7 +1168,10 @@ impl<'a> Parser<'a> {
             self.error_here();
             self.skip_rest();
         }
-        if has_then && !self.at_line_end() {
+        // `Then :` starts a block. Inside brackets (a single-line lambda) a
+        // block is not allowed, so the `:` stays within the line there.
+        let block = self.at_line_end() || (self.nested == 0 && self.at_punct(":"));
+        if has_then && !block {
             let then = self.parse_inline_statements();
             let alternate = if self.eat_clause_kw("else") {
                 Some(self.parse_inline_statements())

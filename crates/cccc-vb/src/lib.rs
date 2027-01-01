@@ -353,6 +353,43 @@ End Module
     }
 
     #[test]
+    fn colon_after_then_starts_a_block_if() {
+        for (body, expected) in [
+            ("If a Then : H()\nEnd If", (1, 2)),
+            ("If a Then : H() : End If", (1, 2)),
+            ("If a Then : ' comment\nH()\nEnd If", (1, 2)),
+            ("If a Then : H()\nElse\nH()\nEnd If", (2, 2)),
+            ("If a Then : H() : Else : H() : End If", (2, 2)),
+            ("If a Then : Else H()\nEnd If", (2, 2)),
+            // If(+1) ElseIf(+1) ElseIf(+1) Else(+1)
+            (
+                "If a Then : H()\nElseIf b Then : H()\nElseIf c Then H()\nElse : H()\nEnd If",
+                (4, 4),
+            ),
+            // If(+1) single-line If(+2) Else(+1)
+            ("If a Then : If b Then H()\nElse\nH()\nEnd If", (4, 3)),
+            // A block `If` in the arm of a single-line `If`.
+            ("If a Then If b Then : H() : End If", (3, 3)),
+            ("If a Then If b Then : H() : End If Else H()", (4, 3)),
+        ] {
+            assert_eq!(body_scores(body), expected, "{body}");
+        }
+    }
+
+    #[test]
+    fn single_line_if_forms() {
+        for (body, expected) in [
+            ("If a Then H() : H() Else H() : H()", (2, 2)),
+            ("If a Then If b Then H() Else H() Else H()", (5, 3)),
+            ("If a Then ' comment\nH()\nElse\nH()\nEnd If", (2, 2)),
+        ] {
+            assert_eq!(body_scores(body), expected, "{body}");
+        }
+        let src = "Sub F(b)\nFoo(Sub() If b Then H() Else H(), 1)\nEnd Sub\n";
+        assert_eq!(scores(src, "<lambda>"), (2, 2));
+    }
+
+    #[test]
     fn with_member_on_the_line_after_a_type_is_a_statement() {
         for ty in ["Integer", "A.B", "A.\nB", "List(Of T)"] {
             let body = format!("With a\nDim n As {ty}\n.Foo(If(b, 1, 2))\nEnd With");
