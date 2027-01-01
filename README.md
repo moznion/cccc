@@ -197,13 +197,15 @@ language of the native binary, with these differences:
   under the names they are granted as. With `--dir .`, pass paths relative to
   the current directory: an absolute path, or one outside that directory, is
   reported as `path does not exist`.
-- A `cccc.toml` or `.gitignore` above the granted directory is not read, and no
-  warning says so: run in a subdirectory with `--dir .`, the module misses the
-  project's thresholds and ignore rules. Nor is a `cccc.toml` found in a
-  directory granted under another name (`--dir .::/work`); pass it with
+- It reads no `cccc.toml` or `.gitignore` above the granted directory, and
+  without the repository's `.git` in view it applies no `.gitignore` at all, not
+  even one inside that directory. No warning says so: run in a subdirectory with
+  `--dir .`, the module misses the project's thresholds and analyzes ignored
+  files. A `cccc.toml` in a directory granted under another name
+  (`--dir .::/work`) is not found either; pass it with
   `--config /work/cccc.toml`.
-- Git's global ignore file (`~/.config/git/ignore` or `core.excludesFile`) has
-  no effect, so files that only it ignores are analyzed.
+- Git's global ignore file (such as `~/.config/git/ignore`) is out of its reach
+  when run as above, so files that only it ignores are analyzed.
 - WASI has no threads, so files are analyzed one at a time and `--jobs` has no
   effect.
 - It cannot run `git`, so the [results cache](#results-cache) validates files
