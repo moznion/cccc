@@ -1,0 +1,7 @@
+# The nightly toolchain cargo-fuzz runs on (fuzz.yml), pinned so that the build
+# caches of the scheduled run fit every pull request until the next bump: a
+# floating nightly changes daily and leaves each cache unusable within hours.
+# Bumped by Dependabot (`rust-toolchain` ecosystem in .github/dependabot.yml).
+[toolchain]
+channel = "nightly-2026-12-31"
+profile = "minimal"
