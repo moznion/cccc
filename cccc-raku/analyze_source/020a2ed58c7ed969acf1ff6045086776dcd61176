@@ -1,1 +1,0 @@
-sub f($x-->y) { whil}; until $y { last }; loop (my $i = 1; $i < 3; $i++) { }; rep:eat { } while $x; .say for 1..3 }

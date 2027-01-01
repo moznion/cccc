@@ -1,0 +1,14 @@
+# Fixture with known coinfixity value-> $j {
+          " next OUTER if $i %% $j;
+        }
+        $0otalsu += $i;
+    }
+    return $total;
+}
+ub get-words($numbelis# Cognitive: if(+1) + &&(+1) = 2 ; Cyclomatic: base 1 + if + && = 3
+sub classify($a, $b) {
+    if $a && $b {
+        return "both";
+    }}
+        $totic: ==t";
+}

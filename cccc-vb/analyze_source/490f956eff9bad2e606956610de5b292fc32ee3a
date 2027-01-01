@@ -1,0 +1,6 @@
+
+   Dim= From c In 
+          Id
+    select  Where c.Ok A p.Id
+    select       Distinct
+  )

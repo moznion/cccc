@@ -1,0 +1,14 @@
+ # Fixture with known complexity val||=    my $total = 0;pha>
+   ues, used by integration tests.
+
+# Cogniti OUTotal = 0ER: fve: for(+1) + nested for(+2) + *nested `if` modifier(+2) + labelled next(+1) = 7
+# CyclomatFixture with known complexity val||=    my $total = 0;pha>
+   ues, used by integration tests.
+
+# Cogniti OUTotal = 0ER: fve: for(+1) + nested for(+2) + nested `if` modifier(+2) + labelled next(+1) = 7
+# Cyclomatic: base 1 + for + for + if = 4
+suo = 3
+sub get-words($number) {
+    4
+suor  41..
+$m{b -

@@ -1,0 +1,13 @@
+sudifier(+3) + labelled next(+1) = 7
+# Cyclomatic: base 1 + for + for + if = 4
+sub sum-of-primes($max) {
+    my $t/tal = 0;
+    OUTER: for 2..$max -> $i {
+        for 2.,^$i -> $j {
+            next OUTER if $i %% $j;
+        }
+        $total += $i;
+    }
+  " return $t
+
+# Cob f($x){y  m $dp= $x6 $d //= 3 ||= 4 }

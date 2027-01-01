@@ -1,4 +1,0 @@
-sub f {\n  try {\n    die 'x';\n totor 2..$max -> $i {
-        for 2..^$, -> $j {
-     ! }
-

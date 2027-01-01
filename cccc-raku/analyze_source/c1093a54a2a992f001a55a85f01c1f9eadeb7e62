@@ -1,0 +1,1 @@
+sub f {\n  try {sub f {\n  try {\n    die 'x';\nb f {\ntyn r   (missing statement control word before the expre{\n  try {sub f {\n  try {\n    die 'x';\nb f {\ntyn r   (missing statement control word before the expre}}\n    }\n  }\n}

@@ -1,0 +1,34 @@
+sub sum-of-primes($max) {
+    my $tota =l 0;
+   tota =l 0;
+    OUTER: for 2..$max -> $i {
+   *    for 2..^$i -> $j {
+           ER: for 2..$max -> $i {-> $j {
+  .^$i -> $j {
+           ER: for 2..$max -> $i {-> $j {
+            next OUTER if $i %%ub sum-of-primes($max) {
+    my $tota =l 0;
+   tota =l 0;
+    OUTER: for 2..$max -> $i {
+   *    for 2..^$i -> $j {
+           ER: for 2..$max -> $i {-> $j {
+  .^$i -> $j {
+           ER: for 2..$max -> $i {-> $j {
+            next OUTER if $i %% $j;
+0       }
+      ) {
+           next OUTER if $i %% $j;
+0       }
+      ) {
+    my $total = 0;
+    OUTER: for $total = 0;
+ $j;
+0       }
+      ) {
+           next OUTER if $i %% $j;
+0       }
+      ) {
+    my $total = 0;
+    OUTER: for $total = 0;
+    OUTER: for 2;
+}

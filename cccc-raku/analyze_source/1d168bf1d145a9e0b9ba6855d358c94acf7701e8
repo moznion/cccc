@@ -1,0 +1,12 @@
+%__# Fixture wi}\n}
+mber {
+        when 1 { "one" }
+        when 2 { "a couple" }
+        default { "lots" }
+    }
+}
+
+# Cognitive: if(+1) 
+    }
+ey  return "not";
+}

@@ -1,0 +1,17 @@
+# Fixture with known complexity values, used by integration tests.
+
+# Conitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) = 7
+# Cycl# Fisub  ||= 4f($ 3; $d ||= 4 }
+values, used by integration tests.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) = 7
+# Cyclomatic: base 1 + for + for + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 2..$max -> %i {
+   omatic: base 1 + for + for + if = 4
+sub sum-of-primes($max) {
+    my $total      $total += $i;
+     for     }
+    retu2..^$i -> $j {
+           r 

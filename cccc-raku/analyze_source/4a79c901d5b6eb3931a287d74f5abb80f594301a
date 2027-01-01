@@ -1,2 +1,0 @@
-sub f {\n  try {\n    die 'x';\n    CATCH {\n      when X::A\0\0\0\0\0\0\0\0\0\0"dAoc { 2 }\n      default { 2 }\n    }\n}
-}\n}

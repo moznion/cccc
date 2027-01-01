@@ -1,0 +1,18 @@
+ß
+-           function outer() {
+              {
+                function inner() { if (x) {} }
+             function outer() {
+    fu         }
+         }
+   function inner() { if (x) {} }
+             function outer() {
+    function inner() { if (x) {} }
+            }
+                    function inner() { if (x) {} }
+             function outer() {
+    function inner() { if (x) {} }
+            }
+         }
+    { if (x) {} }
+      ?  

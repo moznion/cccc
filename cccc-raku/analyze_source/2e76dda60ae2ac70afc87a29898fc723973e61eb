@@ -1,0 +1,2 @@
+suc f($x, $y) Q{ s|$X ?? 1 !! .2;compar $with $y { .say } orw#ith $x { 1 } Else { 2 }; say 2 withox.?fut $y }o ?? 1 !! 2; $x.?foo }
+

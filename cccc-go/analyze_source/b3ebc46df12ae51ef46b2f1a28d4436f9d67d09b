@@ -1,0 +1,6 @@
+package p
+func h() { {{return
+return
+  return}}
+}
+ 

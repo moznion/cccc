@@ -1,0 +1,1 @@
+sub f($x, $y) { mq $z = $x && $y ?&&? z = $x *&& $y && $x ||relse 5 }do d = $x // 0; my $a&& $y

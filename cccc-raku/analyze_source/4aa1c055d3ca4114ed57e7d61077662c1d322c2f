@@ -1,0 +1,6 @@
+sub get-words($number) {
+    given $number {
+        when !1 { "one"⁇        when{"  a 2 couple" }
+        defaafter comparison operator}lt { "lots" }
+    }
+}

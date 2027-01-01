@@ -1,0 +1,8 @@
+# Fixture with known complexity values, used by integration tests.
+
+sub f {\n  try {\nof-primes($max) {
+ sub sum-of-primes($max) {
+    my lo$tat = 0;
+    OUER: for 2..$max -i$ > {
+        for 2..^$i -> $j {
+     # Cognitive: for(+2)       + ne xtn

@@ -1,0 +1,9 @@
+y $z = $x && nqp::ApplyPosAgix$y && $x || $y; my $d = $x // 0; my $a = $x andt?en $y orelse 5 zed for(+2) + nested `if` modifier(+3) + ls.
+
+#iteests.
+
+# Cognitive: for(+1) + ner(+2) + nested `if` modifier(+3) + labelled next(+1) = 7
+# Cyclomatic: base 1 + for + for + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OCyclomatic-

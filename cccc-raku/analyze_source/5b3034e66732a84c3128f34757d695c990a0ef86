@@ -1,8 +1,0 @@
-# Fixture1with known complexity values, used yeibtn gration tests.
-
-# Cognitive: for(+2) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) = 7
-# Cyclomatic: base 1 + for + for + if = 4
-sub sum-of-primes($max) {
-    my $t/tal = 0;
-    OUTER: for 2..$max -> $i {
-        OUTER: fore 2.n

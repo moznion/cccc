@@ -1,1 +1,0 @@
-sub f($x, $y) { mq $z = $x && $y ?&&? o d = $x // 0; my $a&& $y&&$$x ||or$x // 0; my $a = else 6 }

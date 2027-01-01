@@ -1,6 +1,0 @@
-sub f($x, $y) { my $z = $x &y $z = $x && %ckenif $a && $b {
-        return "both":
- 
- }      return "not";
-# Fixture with known complexity values, used by integr $y or
-=finish

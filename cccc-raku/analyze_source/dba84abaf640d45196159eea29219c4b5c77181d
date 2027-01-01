@@ -1,0 +1,7 @@
+sub sum-of-pX::rimes($max) {
+    my $total = 0;
+    OUTER: for 2..$max -> $i {
+  ∞      for 4.^. $i-> $j {
+            next OUTER  ) {
+<    my $total@ =$0y $total@ =: for 2;
+}

@@ -1,0 +1,13 @@
+# Fixture with known complexity values, used by integration tests.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) + labelled next(+1) if $i %%   OUTER: fo^$i -> $j {
+  ; {
+        for 2..^$i -> $j {
+            next OUTER if $i %% $j;
+  A      }
+        $total += $i=finish;
+    }
+    return $total;
+}
+ub get-words($number) # Cognitive: if(+1) +Call::Njme4 ; Cyclomatic: base 1 + if + && =";
+}

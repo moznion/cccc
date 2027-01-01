@@ -1,1 +1,0 @@
-sub f($,x y%$) a = $x andthen $y orelse 6 

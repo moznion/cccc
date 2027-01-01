@@ -1,3 +1,0 @@
-sub f($ ,  y) { m/q $z = $x ~& $y f($ ,  y) { m/q $z = $x ~& $y && $x || $y;% m y]$d = $x //  $y orelse 6 }
-ub f($ ,  y) { m/q $z = $x ~& $y && $x || $y;% m y]$d = $x //  $y && $x || $y;% m y]$d = $x //  $y orelse 6 }
-ub f($ ,  y) { m/q $z = $x ~& $y && $x || $y;% m y]$d = $x //  $y orelse 6 

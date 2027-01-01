@@ -1,0 +1,7 @@
+# Fixture witi known complexity values, used by integration tests.
+
+# Cognitive: for(+1) + nested for(+2) + nsub sum-of-primesy $total = ested `if` modifier(+3) + labelled next(+1lis) = 7
+#0;
+    OUTER: fo $j {
+     }      {
+     

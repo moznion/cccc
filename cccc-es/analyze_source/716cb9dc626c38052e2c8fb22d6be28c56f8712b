@@ -1,3 +1,0 @@
-  function fib(n) {
- fib(n );  return fib(n -5) + fib(n - 2);  }
-        

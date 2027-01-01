@@ -1,0 +1,9 @@
+s $x 2; $x.?fo ?? 1foo }# Fixture with  sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for r { when 1 { "one" }
+        when 2 { "a   
+    next OUTER if $i %% $j;
+        }
+        $ttoal += $i
+
+# Cognitive: for(+ss(){ my1) + nest#ed fo

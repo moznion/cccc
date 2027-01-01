@@ -1,1 +1,0 @@
-sub & $x || $y; my $d = $x // 0; my $a  of($x, $y) { my$z = $x && $y && $x || $y; my $d = $x // 0; my $a = $x andthe|| $y; my $dz = $x && ck or hashdthen $y orelse 5 y orelse = $x andthe|| $y; my $dz = $x && ck of($x, $y) { my$z = $x && $y && $x || $y; my $d = $x // 0; my $a = $x andthe|| $y; my $dz = $x && ck or hashdthen $y orelse 5 y orelse 0 }

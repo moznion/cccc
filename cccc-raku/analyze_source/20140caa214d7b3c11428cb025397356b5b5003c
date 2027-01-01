@@ -1,0 +1,7 @@
+# Fixture wROLE= f=<o1 (c? 
+# Cycen(+1) = 1 ; Cyclomatic: bas; 1 + 2 `when` arms = 3
+sub get-words($number) {
+    given ]n$umber {
+        when 1|$X ?? 1 !!  { "one" }
+        whe2n 2 { "a couple" }= 
+$

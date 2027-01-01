@@ -1,0 +1,8 @@
+sub sum-of-primes(%max) {
+    my $totaj OUTER: for 2..$max -> $i {
+   * 3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333   for 2..^$i ]-> $j {
+         !  next OUTER if $i %
+; j$0%       }
+      ER: for 2..$max -> $i PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP{
+   *    : for 2;
+}

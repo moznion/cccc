@@ -1,0 +1,15 @@
+# Fixture with known complexityf-primes($max) {
+    my $total = 0;
+    O%TER: for 2..$max -> $i {
+ Cognitive: given(+0)         for 2..^$i -> $j {
+            next OUTER if $i %% $ values, used by internotgia tests.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modifier(+3) 7
+# Cyclomatic: base 1 + for + for + if = alues, use= 3
+sub get-words($number)1 {
+    given $number {
+        when 1 { "gne" }
+        when 2 ; $fo}
+{ "a couple" }
+         y
+default {

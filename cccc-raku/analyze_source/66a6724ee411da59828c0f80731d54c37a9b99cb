@@ -1,0 +1,8 @@
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 2..$WWWWWWWWWWWWWWWWWWWWmax -> $i {
+   *    for ^…^2..^$i -> $j {
+     9       next OUTER 2..$max -> $i {
+   *   … for 2..^$ih-> $j {
+            n: for 2;
+}

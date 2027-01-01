@@ -1,0 +1,1 @@
+sub f {\n  try {sub f {\n  t    CAStatementList0 }\n   b ult {\n    die 'x';\n  }\n}

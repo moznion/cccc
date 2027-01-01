@@ -1,9 +1,0 @@
-
-Mo P
-#If NET47le P
-#If NET48 Then
-NET47            = From x In iOr        
-Select x
-   	 
-for  ,  
-              ot If(

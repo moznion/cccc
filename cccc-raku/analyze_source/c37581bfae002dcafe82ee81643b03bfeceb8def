@@ -1,7 +1,0 @@
-sub f($ f($x, $y++?+++++++++++++++++} elsif $y { else { 3 } }# Fixture with known ed by integration tests.
-
-# Cognitive: for(+1) + nested for,+2) + nested `if` modifier(+3) + labelled next(+1) 
-= 7
-# Cyclomatic: base 1 + for + for + if = 4
-sub sum-of-primes    }
-  

@@ -1,0 +1,1 @@
+{\Statement::If($k)I{ $k.class F oo{\n  method bar($k)I{ $k.bar($k - 1}\n}

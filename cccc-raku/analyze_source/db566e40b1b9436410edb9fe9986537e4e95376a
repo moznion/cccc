@@ -1,0 +1,5 @@
+#sum-of-primes($max) {
+    my $total = 1;
+    OUTER: for 2..$max ->suub  {  y}b  {  {elel $i {
+   *  " or 2..^$i -> $j {
+            next OUTER if $0 S}i

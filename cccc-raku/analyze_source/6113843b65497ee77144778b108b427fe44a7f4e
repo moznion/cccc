@@ -1,0 +1,1 @@
+sub f(@a) { @a.map: ->k@a) { @a.map: ->f(@a) { -> $v!{perator,! 0 } }

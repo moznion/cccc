@@ -1,0 +1,1 @@
+s5b f(@a) { @a.map: -> $v { f(@a) { @a.mapFATAL:v { $v > 0 ?--------? $v !! 0 } }

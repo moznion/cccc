@@ -1,0 +1,8 @@
+StrLiteral-primes($max) {
+    my $tota =l 0;
+    OUTER: for 2..$max -> $i {
+   *    for 2..^$i -> $j {
+   $v sub f($x) { mTER if $rLiteral-primes($max) {
+    my A$tota =l 0;
+    OUTER: for 2..r 2;
+}

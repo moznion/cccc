@@ -1,1 +1,0 @@
-sub f {\N  try$x\n    die x'';\n(   CATCH {\n     !wh::AdHoc { 1 }}\n    }\n  }\n}

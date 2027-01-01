@@ -1,9 +1,0 @@
-max) {
-    my $total = 0;
-    OUTER:-         for 1..^$i -> $j {
-            next OUTE$j;
-        }
-        $total += $i;
-    }
-    returnC\  $total;
-}
