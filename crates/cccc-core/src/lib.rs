@@ -2,7 +2,7 @@
 //!
 //! This crate computes complexity over a normalized intermediate representation
 //! ([`ir::Node`]) instead of any particular language's AST. A language adapter
-//! (such as `cccc-typescript`) lowers its parse tree into `Vec<ir::Node>`, and
+//! (such as `cccc-es`) lowers its parse tree into `Vec<ir::Node>`, and
 //! [`engine::analyze`] scores it. All scoring rules live here, so adding a
 //! language means writing an adapter — not reimplementing the metrics.
 //!

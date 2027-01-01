@@ -1,12 +1,13 @@
-//! Scheme (R7RS-small) adapter: reads source with [lispexp](https://docs.rs/lispexp)
-//! (via the shared [`cccc_lisp_kit`]) and lowers the S-expression datum tree
-//! into the language-agnostic [`cccc_core::ir`](https://docs.rs/cccc-core).
+//! Scheme (R7RS-small) and Racket adapter: reads source with
+//! [lispexp](https://docs.rs/lispexp) (via the shared [`cccc_lisp_kit`]) and
+//! lowers the S-expression datum tree into the language-agnostic
+//! [`cccc_core::ir`](https://docs.rs/cccc-core).
 //!
 //! This is a pure library — it depends only on `cccc-lisp-kit` (which re-exports
-//! `cccc-core`'s IR and the pure-Rust `lispexp` reader), no C toolchain, no CLI
+//! `cccc-core`'s IR and the pure-Rust `lispexp` reader), no C grammar, no CLI
 //! machinery. The unified `cccc` binary registers this adapter's
-//! [`analyze_source`]/[`DEFAULT_EXTS`] and dispatches `.scm`/`.ss`/`.sld` files
-//! to it.
+//! [`analyze_source`]/[`DEFAULT_EXTS`] and dispatches `.scm`/`.ss`/`.sld` and
+//! Racket `.rkt`/`.rktl`/`.rktd` files to it.
 //!
 //! This crate contains **no scoring logic and no shared plumbing** — the
 //! collector stack, the `walk_regions`-driven code-vs-data traversal, and the

@@ -6,9 +6,9 @@
 # - Complexity metrics are tracked separately by .octocov.complexity.yml so the
 #   two datasets do not collide. See that file for how the pull request comment
 #   identifiers (`sig`) are kept distinct.
-# - Stores the coverage reports in a dedicated `octocov-reports` datastore
-#   branch so they do not get mixed with the complexity metrics
-#   (`octocov` branch).
+# - Stores the coverage reports under a dedicated `coverage-reports` prefix
+#   within the shared `octocov` datastore branch, so they do not get mixed with
+#   the complexity metrics (stored under `complexity-reports`).
 coverage:
   if: true
   paths:

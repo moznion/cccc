@@ -21,8 +21,7 @@
 //! - +1 and +nesting bonus for: branch, ternary, switch, loop, catch.
 //! - +1 flat (no bonus) for: `else` / `else if`, labelled jumps, each logical
 //!   sequence, and recursion (a call to the nearest enclosing function's name).
-//! - Nesting increases inside branch/ternary/switch/loop/catch bodies and nested
-//!   function bodies.
+//! - Nesting increases inside branch/ternary/switch/loop/catch bodies.
 
 use crate::ir::Node;
 use crate::report::{FileReport, FunctionReport};
