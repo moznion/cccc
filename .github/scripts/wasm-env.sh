@@ -38,7 +38,10 @@ if [ -z "$flags" ]; then
 fi
 # ruby-prism-sys looks for wasi-libc's libwasi-emulated-mman under the library
 # directory name of older wasi-sdk releases; point the linker at the current one.
-for flag in -L "native=$sysroot/lib/wasm32-wasip1" -C "link-arg=-zstack-size=$stack_size"; do
+# --compress-relocations drops the padding the linker otherwise leaves in every
+# address in the code, which makes the module about 700 KB smaller.
+for flag in -L "native=$sysroot/lib/wasm32-wasip1" -C "link-arg=-zstack-size=$stack_size" \
+    -C link-arg=--compress-relocations; do
     flags="${flags:+$flags$sep}$flag"
 done
 export CARGO_ENCODED_RUSTFLAGS="$flags"
