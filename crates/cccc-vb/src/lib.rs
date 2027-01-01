@@ -304,6 +304,103 @@ End Module
     }
 
     #[test]
+    fn loop_condition_must_be_on_the_loop_line() {
+        // `Loop` / `Do` end at the line break: the next line is a statement.
+        for body in [
+            "Do\nx = x + 1\nLoop\nWhile a\ny = y + 1\nEnd While",
+            "Do\nLoop\nWhile a\nEnd While",
+            "Do\nLoop ' comment\n\nWhile a\nEnd While",
+            "Do\nLoop : While a\nEnd While",
+            "Do While b\nLoop\nDo Until a\nLoop",
+        ] {
+            assert_eq!(body_scores(body), (2, 3), "{body}");
+        }
+        // Do(+1) While(+2)
+        for body in [
+            "Do\nWhile a\nEnd While\nLoop",
+            "Do : While a\nEnd While : Loop",
+        ] {
+            assert_eq!(body_scores(body), (3, 3), "{body}");
+        }
+        // `Until` is not reserved, so it can name a variable: the ternary is
+        // outside the loop.
+        assert_eq!(body_scores("Do\nLoop\nuntil = If(a, 1, 2)"), (2, 3));
+    }
+
+    #[test]
+    fn loop_condition_on_the_same_logical_line() {
+        // The ternary in the condition nests in the loop: Do(+1) If(+2).
+        for body in [
+            "Do\nLoop While If(a, 1, 2)",
+            "Do\nLoop Until If(a, 1, 2)",
+            "Do While If(a, 1, 2)\nLoop",
+            "Do Until If(a, 1, 2)\nLoop",
+            "Do\nLoop _\n  While If(a, 1, 2)",
+            "Do _\n  Until If(a, 1, 2)\nLoop",
+            "Do\nLoop While b =\n  If(a, 1, 2)",
+        ] {
+            assert_eq!(body_scores(body), (3, 3), "{body}");
+        }
+    }
+
+    #[test]
+    fn single_line_if_does_not_take_else_from_the_next_line() {
+        let src = "Module M\nSub F(a, b)\nIf a Then\nDim g = Sub() If b Then H()\nElse\nH()\nEnd If\nEnd Sub\nEnd Module\n";
+        // The `Else` belongs to the block `If` of `F`, not to the lambda.
+        assert_eq!(scores(src, "F"), (2, 2));
+        assert_eq!(scores(src, "<lambda>"), (1, 2));
+        assert_eq!(body_scores("If a Then H() _\n  Else H()"), (2, 2));
+    }
+
+    #[test]
+    fn colon_after_then_starts_a_block_if() {
+        for (body, expected) in [
+            ("If a Then : H()\nEnd If", (1, 2)),
+            ("If a Then : H() : End If", (1, 2)),
+            ("If a Then : ' comment\nH()\nEnd If", (1, 2)),
+            ("If a Then : H()\nElse\nH()\nEnd If", (2, 2)),
+            ("If a Then : H() : Else : H() : End If", (2, 2)),
+            ("If a Then : Else H()\nEnd If", (2, 2)),
+            // If(+1) ElseIf(+1) ElseIf(+1) Else(+1)
+            (
+                "If a Then : H()\nElseIf b Then : H()\nElseIf c Then H()\nElse : H()\nEnd If",
+                (4, 4),
+            ),
+            // If(+1) single-line If(+2) Else(+1)
+            ("If a Then : If b Then H()\nElse\nH()\nEnd If", (4, 3)),
+            // A block `If` in the arm of a single-line `If`.
+            ("If a Then If b Then : H() : End If", (3, 3)),
+            ("If a Then If b Then : H() : End If Else H()", (4, 3)),
+        ] {
+            assert_eq!(body_scores(body), expected, "{body}");
+        }
+    }
+
+    #[test]
+    fn single_line_if_forms() {
+        for (body, expected) in [
+            ("If a Then H() : H() Else H() : H()", (2, 2)),
+            ("If a Then If b Then H() Else H() Else H()", (5, 3)),
+            ("If a Then ' comment\nH()\nElse\nH()\nEnd If", (2, 2)),
+        ] {
+            assert_eq!(body_scores(body), expected, "{body}");
+        }
+        let src = "Sub F(b)\nFoo(Sub() If b Then H() Else H(), 1)\nEnd Sub\n";
+        assert_eq!(scores(src, "<lambda>"), (2, 2));
+    }
+
+    #[test]
+    fn with_member_on_the_line_after_a_type_is_a_statement() {
+        for ty in ["Integer", "A.B", "A.\nB", "List(Of T)"] {
+            let body = format!("With a\nDim n As {ty}\n.Foo(If(b, 1, 2))\nEnd With");
+            assert_eq!(body_scores(&body), (1, 2), "{body}");
+        }
+        let body = "With a\nTry\nCatch ex As Exception\n.Foo(If(b, 1, 2))\nEnd Try\nEnd With";
+        // Catch(+1) If(+2)
+        assert_eq!(body_scores(body), (3, 3));
+    }
+
+    #[test]
     fn catch_clauses_score_try_and_finally_do_not() {
         let body = r#"
     Try
