@@ -1,7 +1,7 @@
 //! The language-agnostic intermediate representation (IR) that the complexity
 //! engine scores.
 //!
-//! A language adapter (e.g. `cccc-typescript`) lowers its native AST into a
+//! A language adapter (e.g. `cccc-es`) lowers its native AST into a
 //! `Vec<Node>` describing only the constructs that affect Cognitive / Cyclomatic
 //! Complexity — branches, loops, switches, exception handlers, logical-operator
 //! sequences, function boundaries, and calls. Everything else collapses into

@@ -2,11 +2,10 @@
 //! (the Rust binding to Ruby's official Prism parser) and lowers the AST into the
 //! language-agnostic [`cccc_core::ir`].
 //!
-//! Unlike the other adapters this one is **not** pure Rust: `ruby-prism` is an
-//! FFI binding to the vendored Prism C source, so building this crate needs a C99
-//! compiler and libclang (bindgen). In exchange we get Ruby's canonical parser
-//! and its [`Visit`] full-traversal trait, which we drive lowering from — exactly
-//! as `cccc-php` drives lowering from `php-ast`'s visitor.
+//! `ruby-prism` is an FFI binding to the vendored Prism C source, so building
+//! this crate needs a C99 compiler. In exchange we get Ruby's canonical parser
+//! and its [`Visit`] full-traversal trait, which we drive lowering from —
+//! exactly as `cccc-php` drives lowering from `php-ast`'s visitor.
 //!
 //! This crate contains **no scoring logic** — it only recognizes the constructs
 //! the engine cares about (`def`/blocks/lambdas, `if`/`elsif`/`else`/`unless`,

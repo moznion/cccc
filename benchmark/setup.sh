@@ -27,7 +27,8 @@ find "$CORPUS_DIR/packages/zod/src" -name '*.d.ts' -delete 2>/dev/null || true
 # --- Node tools (eslint + ts parser + sonarjs) ------------------------------
 echo "==> installing Node tools (eslint, @typescript-eslint/parser, eslint-plugin-sonarjs)"
 ( cd "$WORK"
-  [ -f package.json ] || npm init -y >/dev/null 2>&1
+  # Not `npm init -y`: it rejects the name of this directory, `.work`.
+  [ -f package.json ] || echo '{ "private": true }' > package.json
   npm install --no-save eslint@8 @typescript-eslint/parser eslint-plugin-sonarjs
 )
 cp "$HERE/eslintrc.json" "$WORK/.eslintrc.json"

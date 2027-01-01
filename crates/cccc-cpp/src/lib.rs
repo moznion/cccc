@@ -2,10 +2,10 @@
 //! grammar and lowers the concrete syntax tree into the language-agnostic
 //! [`cccc_core::ir`].
 //!
-//! This is a pure library — it depends only on `cccc-core`, `tree-sitter`, and
-//! the C++ grammar, with no CLI machinery. The unified `cccc` binary (the
-//! `cccc-cli` crate) registers this adapter's [`analyze_source`]/[`DEFAULT_EXTS`]
-//! and dispatches C++ files to it.
+//! This is a pure library — it depends only on `cccc-core`, `cccc-clike`,
+//! `tree-sitter`, and the C++ grammar, with no CLI machinery. The unified
+//! `cccc` binary (the `cccc-cli` crate) registers this adapter's
+//! [`analyze_source`]/[`DEFAULT_EXTS`] and dispatches C++ files to it.
 //!
 //! This crate contains **no scoring logic** — it only recognizes the constructs
 //! the engine cares about and emits the matching IR nodes. All complexity rules

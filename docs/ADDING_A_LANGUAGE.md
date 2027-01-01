@@ -57,7 +57,9 @@ crates/cccc-py/
 name = "cccc-py"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
+repository.workspace = true
 description = "Python adapter that lowers source into the cccc-core complexity IR"
 
 [dependencies]
@@ -103,8 +105,8 @@ per error, e.g. `"syntax error at line 42"`. If your parser is fault-tolerant
 the error locations alongside; the engine attaches them to the file's
 `parse_errors` and the CLI aggregates them into the summary
 (`parse_error_count` / `parse_error_file_count` / `parse_error_files`) and
-warns on stderr — listing the affected files — in `--format table` mode, so partial
-parses are surfaced without any adapter-side work.
+warns on stderr — listing the affected files — with `--format table` and
+`--format simple`, so partial parses are surfaced without any adapter-side work.
 
 ## Step 2 — lower the AST to IR
 
@@ -121,7 +123,7 @@ and which scoring it triggers. The mapping for a typical language:
 | function / method / lambda / accessor | `Node::Function { name, kind, line, body }` |
 | `if` / `elif` / `else` | `Node::Branch { test, then, alternate }` (chain `elif` as a nested `Branch` in `alternate`) |
 | ternary / conditional expression | `Node::Conditional { test, then, alternate }` |
-| `for` / `while` / comprehension-with-condition | `Node::Loop { body }` |
+| `for` / `while` / comprehension `for` clause | `Node::Loop { body }` |
 | `switch` / `match` | `Node::Switch { cases }` (one `SwitchCase` per arm; set `is_default` for the catch-all) |
 | `catch` / `except` | `Node::Catch { body }` |
 | labelled `break` / `continue` | `Node::Jump { labeled: true }` (unlabelled → `false`, or just omit) |
@@ -153,8 +155,8 @@ If your parser offers a visitor with default "walk every child" methods (oxc's
 nodes that produce IR. Hand-rolling a recursive `match` that enumerates node
 kinds *will* miss constructs in positions you didn't think of (a lambda inside a
 default-argument, an operator inside an index expression) and silently
-undercount. `cccc-es` learned this the hard way; it now drives lowering from
-oxc's `Visit` and assembles the IR with a stack of "collector" vectors:
+undercount. `cccc-es` drives lowering from oxc's `Visit` and assembles the IR
+with a stack of "collector" vectors:
 
 ```rust
 // Sketch of the collector pattern (see crates/cccc-es/src/lib.rs for the real thing):
@@ -180,8 +182,8 @@ fn visit_while(&mut self, node: &WhileStmt) {
 
 ## Step 3 — register the language in the `cccc` binary
 
-There is no per-language binary anymore. Instead, add one entry to the registry
-in [`crates/cccc-cli/src/lang.rs`](../crates/cccc-cli/src/lang.rs) and add the
+There is no per-language binary. Add one entry to the registry in
+[`crates/cccc-cli/src/lang.rs`](../crates/cccc-cli/src/lang.rs) and add the
 adapter as a dependency of `cccc-cli`.
 
 In `lang.rs`, append to the `LANGUAGES` array:
@@ -204,15 +206,20 @@ cccc-py = { workspace = true }
 
 That's it — the `cccc` binary now discovers `.py`/`.pyi` files, routes them to
 your adapter, and accepts `--lang python`. The shared CLI already provides, for
-free and identically across languages: argument parsing (`--lang`, `--config`,
-`--format`, `--ext`, `--max-*`, `--min`, `--violations`, `--top-*`, `--no-ignore`, `-j/--jobs`),
-config-file handling, `.gitignore`-aware file discovery, parallel analysis,
-summary / ranking, JSON / table / simple rendering, and the exit-code convention
-(`0` ok / `1` threshold exceeded / `2` cannot proceed).
+free and identically across languages: argument parsing (`--lang`,
+`--exclude-lang`, `--config`, `--format`, `--pretty`, `--ext`, `--exclude`,
+`--max-*`, `--min`, `--violations`, `--top-*`, `--no-ignore`, `--cache`,
+`-j/--jobs`), config-file handling, `.gitignore`-aware file discovery, the
+results cache, parallel analysis, summary / ranking, JSON / table / simple
+rendering, and the exit-code convention (`0` ok / `1` threshold exceeded / `2`
+cannot proceed).
 
 > Extensions must be **disjoint** across languages, since dispatch is by
 > extension. If two languages would claim the same extension, the one registered
 > first in `LANGUAGES` wins.
+
+Also add the language to the unit tests at the end of `lang.rs`:
+`exclude_removes_from_all` lists every language and fails until yours is in it.
 
 ## Step 4 — register the crate in the workspace
 
@@ -228,10 +235,13 @@ members = [
 ]
 
 [workspace.dependencies]
-cccc-core = { path = "crates/cccc-core" }
-cccc-es   = { path = "crates/cccc-es" }
-cccc-py   = { path = "crates/cccc-py" }   # new — lets cccc-cli use `workspace = true`
+cccc-core = { path = "crates/cccc-core", version = "x.y.z" }
+cccc-es = { path = "crates/cccc-es", version = "x.y.z" }
+cccc-py = { path = "crates/cccc-py", version = "x.y.z" }   # new — lets cccc-cli use `workspace = true`
 ```
+
+Use the version in `[workspace.package]`: crates.io requires one, and the release
+script updates all of them together.
 
 ## Step 5 — test it
 
@@ -302,7 +312,7 @@ toward the file totals but are not reported as a function).
 Rules to respect when lowering:
 
 - **Nesting** increases inside the bodies of `Branch`/`Conditional`/`Loop`/
-  `Switch`/`Catch` and inside nested `Function` bodies. You express this purely
+  `Switch`/`Catch`, and restarts at 0 in a nested `Function`. You express this purely
   by **structure** — put nested constructs inside the parent's `body`/`then`/
   `operands`; the engine tracks the depth. You never compute nesting yourself.
 - **`else if` is a nested `Branch`** in the outer branch's `alternate`; a plain

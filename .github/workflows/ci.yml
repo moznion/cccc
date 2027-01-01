@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write # to comment on a pull request using octocov
-      contents: write # to store the reports in the octocov-reports branch using octocov
+      contents: write # to store the reports in the octocov branch using octocov
       actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -48,7 +48,7 @@ jobs:
       - name: Run tests & measure coverage (cargo-llvm-cov -> LCOV)
         run: cargo llvm-cov --workspace --all-targets --all-features --lcov --output-path coverage.lcov
       # Passes the LCOV report to octocov so it can comment on pull requests and
-      # store the coverage report in the octocov-reports datastore branch.
+      # store the coverage report in the octocov datastore branch.
       - name: Run octocov
         uses: k1LoW/octocov-action@a167dc0dee441b7ffc45e1b862ab55ec0d87f278 # v1.5.2
         with:

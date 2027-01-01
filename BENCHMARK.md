@@ -2,7 +2,7 @@
 
 cccc (Rust + oxc) compared against other tools that measure cyclomatic and/or
 cognitive complexity of TS/JS code. All four tools were run in a single harness
-(`timeit.py`) that **verifies each tool actually processed the corpus** (a
+([`benchmark/run.py`](benchmark/run.py)) that **verifies each tool actually processed the corpus** (a
 proof-of-work check on its output) before timing it — so every number below
 comes from one internally consistent run.
 
@@ -104,7 +104,7 @@ Profiling the remaining cost found two things worth noting:
   with a low-overhead spawner it is ~1.5 ms.
 - **Output rendering** was the one avoidable cost: the table view now streams
   through a single buffered, locked writer instead of a `println!` per row
-  (~6,000 rows), cutting `--table` on the zod corpus from ~17 ms to ~14 ms. JSON
+  (~6,000 rows), cutting `--format table` on the zod corpus from ~17 ms to ~14 ms. JSON
   is serialized straight into the buffered writer (no intermediate `String`).
 
 ## Update (2026-07-18): parallel file discovery
@@ -147,11 +147,14 @@ comparison harness, and only cccc has been re-measured here.
 
 ## Reproduce
 
-Harness in `/tmp/cccc-bench`: zod clone, `.eslintrc.json`, `timeit.py` (the
-verify-then-time script). Build cccc with `cargo build --release`; install scc
-(`brew install scc`), lizard (`pip install lizard`), and the Node tools
-(`npm install eslint@8 @typescript-eslint/parser eslint-plugin-sonarjs`). Run
-`python3 timeit.py`.
+The harness is in [`benchmark/`](benchmark/README.md): `setup.sh` clones zod and
+installs the comparison tools, and `run.py` verifies each tool and then times it.
+
+```sh
+cargo build --release
+benchmark/setup.sh
+python3 benchmark/run.py
+```
 
 ---
 
