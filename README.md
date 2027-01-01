@@ -212,6 +212,9 @@ language of the native binary, with these differences:
   effect.
 - It cannot run `git`, so the [results cache](#results-cache) validates files
   by modification time and content only.
+- It cannot tell which host directory it was started in. Keep the results cache
+  inside the granted project directory and do not share it between projects:
+  same-named files of another project could be taken for unchanged ones.
 - How deeply code may nest is bounded by the runtime's call stack. A file that
   exhausts it stops the whole run with `call stack exhausted`, and no file is
   reported. On wasmtime's default limit that takes only about 60 nested
