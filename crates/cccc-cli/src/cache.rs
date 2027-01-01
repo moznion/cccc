@@ -307,6 +307,8 @@ type Stored = (String, Option<String>, Vec<(String, IndexEntry)>, Vec<u8>);
 pub struct Cache {
     index: HashMap<String, IndexEntry>,
     blobs: Vec<u8>,
+    /// Entries in the file, those dropped by [`load`] included.
+    stored: usize,
 }
 
 /// The current directory as seen from the directory the cache file `cache` is
@@ -324,7 +326,8 @@ fn cwd_from(cache: &Path) -> Option<String> {
         .count();
     let up = base.components().skip(shared).map(|_| Component::ParentDir);
     let relative: PathBuf = up.chain(cwd.components().skip(shared)).collect();
-    Some(relative.display().to_string())
+    // A lossy conversion could give two directories the same name.
+    relative.to_str().map(str::to_owned)
 }
 
 /// Load the cache at `path`. Returns `None` — a cold run — when the file is
@@ -337,19 +340,21 @@ pub fn load(path: &Path) -> Option<Cache> {
     if version != VERSION {
         return None;
     }
+    let stored = index.len();
     if cwd.is_none() || cwd != cwd_from(path) {
         index.retain(|(file, _)| Path::new(file).is_absolute());
     }
     Some(Cache {
         index: index.into_iter().collect(),
         blobs,
+        stored,
     })
 }
 
 impl Cache {
-    /// Number of files this cache holds entries for.
+    /// Number of files the cache file holds entries for.
     pub fn entry_count(&self) -> usize {
-        self.index.len()
+        self.stored
     }
 
     /// The cached report for `path`, if the file still matches its recorded

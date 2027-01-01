@@ -959,6 +959,19 @@ fn cache_tells_same_named_files_apart_across_directories() {
     assert_eq!(run("b", file), format!("{file}:1: {simple}"));
     assert_eq!(std::fs::read(dir.join(".cccc.cache")).unwrap(), written);
 
+    // The entries of another directory do not stay behind in the file.
+    let size = || std::fs::metadata(dir.join(".cccc.cache")).unwrap().len();
+    let absolute_only = size();
+    Command::cargo_bin("cccc")
+        .unwrap()
+        .current_dir(dir.join("a"))
+        .args(["../b/x.js", file])
+        .assert()
+        .success();
+    assert!(size() > absolute_only);
+    run("b", file);
+    assert_eq!(size(), absolute_only);
+
     let _ = std::fs::remove_dir_all(&dir);
 }
 
