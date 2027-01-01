@@ -104,6 +104,17 @@ echo unwanted.ts >.gitignore
 nested ignored 1 >src/ignored.ts
 nested unwanted 1 >src/unwanted.ts
 git add -f src/unwanted.ts
+# Files that move into and out of src
+nested movedIn 4 >other/moved-in.ts
+nested movedOut 5 >src/moved-out.ts
+# Files that cccc can read on one side only
+echo 'function latin(x) {}' >src/latin.ts
+printf '// \351\nfunction wasLatin(x) {}\n' >src/was-latin.ts
+# A filter that must not run, as it might download the files
+echo '*.ts filter=stub' >.gitattributes
+git config filter.stub.smudge "touch '$tmp/smudged'; exit 1"
+git config filter.stub.required true
+git config filter.stub.clean cat
 # A config that the branch replaces
 echo 'exclude = ["modified.ts"]' >cccc.toml
 commit base
@@ -114,6 +125,10 @@ git checkout -q -b change
 git mv "src/old name.ts" "src/new name.ts"
 { nested kept 6; nested alsoGrows 2; } >"src/new name.ts"
 git rm -q src/deleted.ts
+git mv other/moved-in.ts src/moved-in.ts
+git mv src/moved-out.ts other/moved-out.ts
+printf '// \351\nfunction latin(x) {}\n' >src/latin.ts
+echo 'function wasLatin(x) {}' >src/was-latin.ts
 nested added 2 >src/added.ts
 nested elsewhere 3 >other/outside.ts
 git rm -q src/shared src/tool
@@ -142,13 +157,15 @@ ambiguous|src/dropped.ts:1|m (method)|cognitive 1,3 -> 3|cyclomatic 2,3 -> 3|lin
 ambiguous|src/modified.ts:20|outer > <anonymous> (arrow)|cognitive 1,0 -> 0,1,2|cyclomatic 2,1 -> 1,2,3|lines 22,22 -> 20,20,20
 ambiguous|src/swapped.ts:1|m (method)|cognitive 1,3 -> 3,1|cyclomatic 2,3 -> 3,2|lines 1,2 -> 1,2
 better|src/modified.ts:15|shrinks (function)|cognitive 6 -> 1|cyclomatic 4 -> 2
-compared|13 changed files
+compared|14 changed files
 new|src/added.ts:1|added (function)|cognitive - -> 3|cyclomatic - -> 3
 new|src/inserted.ts:2|m (method)|cognitive - -> 6|cyclomatic - -> 4
 new|src/script.sh:1|(top-level code)|cognitive - -> 1|cyclomatic - -> 1
 new|src/shared/c.ts:1|inner (function)|cognitive - -> 1|cyclomatic - -> 2
 new|src/tool/main.sh:1|f (function)|cognitive - -> 1|cyclomatic - -> 2
 new|src/untracked.ts:1|untracked (function)|cognitive - -> 1|cyclomatic - -> 2
+not read|src/latin.ts: stream did not contain valid UTF-8
+not read|src/was-latin.ts: stream did not contain valid UTF-8
 parse error|src/broken.ts
 removed|src/deleted.ts:1|gone (arrow)|cognitive 1 -> -|cyclomatic 2 -> -
 worse|src/modified.ts:8|grows (function)|cognitive 1 -> 3|cyclomatic 2 -> 3
@@ -197,12 +214,20 @@ check_comparisons() {
     # Without options, the current directory, and the config nearest to it.
     printf 'exclude = ["untracked.ts"]\n[ext]\nshell = ["bash"]\n' >src/cccc.toml
     grep -vE '[.]sh:|untracked[.]ts' "$tmp/expected" |
-        sed 's/^compared.*/compared|10 changed files/' >"$tmp/expected-in-src"
+        sed 's/^compared.*/compared|11 changed files/' >"$tmp/expected-in-src"
     check_comparison "$tmp/expected-in-src" src
     rm src/cccc.toml
     project_config
     check_comparison "$tmp/expected-in-src" . --dir src -- --exclude untracked.ts --exclude-lang shell
 
+    # Other ways to name the directory, also from one that the base lacks
+    ln -s "$PWD/src" "$tmp/link"
+    mkdir new
+    check_comparison "$tmp/expected" . --dir "$PWD/src"
+    check_comparison "$tmp/expected" . --dir "$tmp/link"
+    check_comparison "$tmp/expected" new --dir ../src
+
+    check_failure "$tmp is not in the repository" . --dir "$tmp"
     check_failure "the change was not compared" . --dir src --base origin/missing
     check_failure "the change was not compared" . --dir missing
     check_failure "unknown argument: src" . src
@@ -210,6 +235,7 @@ check_comparisons() {
     echo 'unknown = 1' >cccc.toml
     check_failure "the change was not compared" . --dir src
     project_config
+    [ ! -e "$tmp/smudged" ] || fail "the comparison ran a smudge filter"
 }
 
 # The thresholds the commands of the skill expect a project to have.

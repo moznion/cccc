@@ -76,8 +76,9 @@ bash "<directory of this SKILL.md>/scripts/compare.sh" --dir src
 
 It prints one line per function whose scores changed, with paths relative to the
 repository root, and ends with the number of files and the commit compared.
-Without that last line there is no result: fix the error it prints (often a base that was not
-fetched) instead of reporting that nothing changed.
+Without that last line there is no result: fix the error it prints (often a base
+that was not fetched) instead of reporting that nothing changed. `not read` and
+`parse error` lines name files whose functions are missing or unreliable.
 
 Report the `worse` functions, and the `new` ones that are complex for this
 project, after reading the code. Functions are matched by file, name and nesting,

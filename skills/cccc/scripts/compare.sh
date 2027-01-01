@@ -38,17 +38,48 @@ if [ -z "$base" ]; then
 fi
 base=$(git merge-base "$base" HEAD)
 root=$(git rev-parse --show-toplevel)
-prefix=$(git rev-parse --show-prefix)
+if [ "$(git -C "$dir" rev-parse --show-toplevel)" != "$root" ]; then
+  echo "error: $dir is not in the repository $root" >&2
+  exit 1
+fi
+under=$(git -C "$dir" rev-parse --show-prefix) # empty, or ends with a slash
 
-git -C "$root" diff -M --name-status -z "$base" > "$tmp/changed"
+# Copies standard input to the file $1.
+put() { mkdir -p "$(dirname "$1")" && cat > "$1"; }
+
+# Copy the two versions of the changed files. An old version gets the new name,
+# so that a renamed file is compared with itself, and is read without filters,
+# which might download it.
+mkdir "$tmp/before" "$tmp/after"
+git -C "$root" diff -M --raw --no-abbrev -z "$base" > "$tmp/changed"
 git -C "$root" ls-files --others --exclude-standard -z > "$tmp/untracked"
+while IFS= read -r -d '' change; do
+  IFS= read -r -d '' file
+  case $change in *" R"*) IFS= read -r -d '' file ;; esac
+  case $file in "$under"*) ;; *) continue ;; esac
+  read -r mode _ blob _ <<< "$change"
+  case $mode in :100*) git -C "$root" cat-file blob "$blob" | put "$tmp/before/$file" ;; esac
+  printf '%s\0' "$file" >> "$tmp/untracked"
+done < "$tmp/changed"
+while IFS= read -r -d '' file; do
+  case $file in "$under"*) ;; *) continue ;; esac
+  if [ -f "$root/$file" ] && [ ! -L "$root/$file" ]; then put "$tmp/after/$file" < "$root/$file"; fi
+done < "$tmp/untracked"
 
-# The base's files, outside the repository. `.git` makes cccc apply .gitignore.
-mkdir -p "$tmp/before/.git/info"
-GIT_INDEX_FILE="$tmp/index" git -C "$root" read-tree "$base"
-GIT_INDEX_FILE="$tmp/index" git -C "$root" checkout-index -q -a --prefix="$tmp/before/"
+# Both sides use the current ignore files. `.git` makes cccc apply .gitignore.
 exclude=$(git rev-parse --git-path info/exclude)
-if [ -f "$exclude" ]; then cat "$exclude" > "$tmp/before/.git/info/exclude"; fi
+for side in before after; do
+  mkdir -p "$tmp/$side/$under"
+  find "$tmp/$side" -type d -print0 | while IFS= read -r -d '' copy; do
+    for name in .gitignore .ignore; do
+      rm -f "$copy/$name"
+      original=$root${copy#"$tmp/$side"}/$name
+      if [ -f "$original" ]; then put "$copy/$name" < "$original"; fi
+    done
+  done
+  mkdir -p "$tmp/$side/.git/info"
+  if [ -f "$exclude" ]; then put "$tmp/$side/.git/info/exclude" < "$exclude"; fi
+done
 
 # Both sides use the current config, without the keys that hide functions or
 # make cccc exit with 1.
@@ -60,29 +91,21 @@ quote="[\"']?"
 grep -vE "^[[:space:]]*${quote}(violations|min|max-cognitive|max-cyclomatic)${quote}[[:space:]]*=" \
   "$config" > "$tmp/config.toml" || [ $? -eq 1 ]
 
-measure() { cccc --config "$tmp/config.toml" --format json --no-cache "$@" -- "$dir"; }
-measure "$@" > "$tmp/after.json"
-: > "$tmp/before.json"
-if [ -e "$tmp/before/$prefix$dir" ]; then
-  (cd "$tmp/before/$prefix" && measure "$@") > "$tmp/before.json"
-fi
+for side in before after; do
+  cccc --config "$tmp/config.toml" --format json --no-cache "$@" -- "$tmp/$side/$under" \
+    > "$tmp/$side.json" 2>> "$tmp/errors" || { cat "$tmp/errors" >&2; exit 1; }
+done
+sed -n "s|^cccc: cannot read $tmp/[a-z]*/||p" "$tmp/errors" > "$tmp/unread"
 
-jq -nr --arg base "$(git rev-parse --short "$base")" --arg prefix "$prefix" \
-  --rawfile changed "$tmp/changed" --rawfile untracked "$tmp/untracked" \
+jq -nr --arg base "$(git rev-parse --short "$base")" --arg tmp "$tmp" --rawfile unread "$tmp/unread" \
   --slurpfile before "$tmp/before.json" --slurpfile after "$tmp/after.json" '
-  def names: split("\u0000")[:-1];
-  # [old name, new name] of each changed file
-  def renames: if length == 0 then empty
-    elif .[0] | startswith("R") then .[1:3], (.[3:] | renames)
-    else [.[1], .[1]], (.[2:] | renames) end;
-  def from_root: reduce ($prefix + . | split("/")[]) as $part ([];
-    if $part == "" or $part == "." then . elif $part == ".." then .[:-1] else . + [$part] end)
-    | join("/");
+  ($unread | split("\n")[:-1] | unique) as $unread
+  # The files of one side that cccc could read on both sides
+  | def files($side): .[].files[] | .file = (.path | ltrimstr("\($tmp)/\($side)/"))
+    | select(.file as $file | any($unread[]; startswith("\($file): ")) | not);
   def named($outer): ($outer + [.name]) as $names
     | {fn: "\($names | join(" > ")) (\(.kind))", line, cog: .cognitive, cyc: .cyclomatic},
       (.children[]? | named($names));
-  # The changed files of one side, under their new name
-  def files($names): .[].files[] | .file = $names[.path | from_root] | select(.file);
   def functions($side): .file as $file | [.functions[] | named([])] as $fns
     | $fns[], ({fn: "(top-level code)", line: 1,
         cog: (.cognitive - ($fns | map(.cog) | add // 0)),
@@ -115,13 +138,11 @@ jq -nr --arg base "$(git rev-parse --short "$base")" --arg prefix "$prefix" \
           "lines \($old | list(.line)) -> \($new | list(.line))"] end
     end;
 
-  [$changed | names | renames] as $renames
-  | (reduce $renames[] as [$old, $new] ({}; .[$old] = $new)) as $old_names
-  | (reduce ($renames[][1], ($untracked | names[])) as $new ({}; .[$new] = $new)) as $new_names
-  | [$before | files($old_names)] as $b_files | [$after | files($new_names)] as $a_files
+  [$before | files("before")] as $b_files | [$after | files("after")] as $a_files
   | ([($b_files[] | functions("before")), ($a_files[] | functions("after"))]
     | group_by([.file, .fn])[]
     | compare(map(select(.side == "before")); map(select(.side == "after")))),
+    ($unread[] | ["not read", .]),
     ([$b_files[], $a_files[] | select(.parse_errors) | .file] | unique[] | ["parse error", .]),
     ["compared", "\([$b_files[], $a_files[] | .file] | unique | length) changed files with \($base)"]
   | @tsv'
