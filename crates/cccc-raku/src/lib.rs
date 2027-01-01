@@ -59,12 +59,18 @@ pub fn to_ir(_path: &Path, source: &str) -> (Vec<Node>, Vec<String>) {
 }
 
 /// WebAssembly has no threads to give a dedicated stack to, so the parse runs
-/// in place, on the [`guard::STACK_SIZE`] stack [`guard::analyze`] has just
-/// switched to there.
+/// on the stack [`guard::analyze`] has switched to there, or on a fresh one
+/// when called without it. Either way the guard is armed with what is left of
+/// that stack, as measured here: a floor left over from an earlier call, on a
+/// stack since freed, would refuse every parse.
 #[cfg(target_family = "wasm")]
 pub fn to_ir(_path: &Path, source: &str) -> (Vec<Node>, Vec<String>) {
-    mutsu_syntax::arm_stack_guard(guard::STACK_SIZE - (8 << 20));
-    parse_to_ir(source)
+    stacker::maybe_grow(guard::STACK_SIZE / 2, guard::STACK_SIZE, || {
+        if let Some(remaining) = stacker::remaining_stack() {
+            mutsu_syntax::arm_stack_guard(remaining);
+        }
+        parse_to_ir(source)
+    })
 }
 
 fn parse_to_ir(source: &str) -> (Vec<Node>, Vec<String>) {
@@ -1732,6 +1738,9 @@ sub sum-of-primes($max) {
         assert_eq!(scores(&src, "f").0, expected);
     }
 
+    // On wasm32 mutsu does not measure the stack for the passes over a chain's
+    // tree and refuses chains of about 1,000 terms and up.
+    #[cfg(not(target_family = "wasm"))]
     #[test]
     fn long_infix_chains_are_scored() {
         for (op, cyclomatic) in [(" + ", 1), (" ~ ", 1), (" && ", 20_000)] {
@@ -1785,6 +1794,18 @@ sub sum-of-primes($max) {
         assert_eq!((r.cognitive, r.cyclomatic), (1, 2));
     }
 
+    #[test]
+    fn direct_to_ir_after_analyze_source_still_parses() {
+        let source = "sub f($x) { if $x { say 1 } }";
+        let report = analyze_source(Path::new("t.raku"), source);
+        assert!(report.parse_errors.is_empty(), "{:?}", report.parse_errors);
+        let (nodes, errors) = to_ir(Path::new("t.raku"), source);
+        assert!(errors.is_empty(), "{errors:?}");
+        assert!(!nodes.is_empty());
+    }
+
+    // Spawns a thread, which WebAssembly does not have.
+    #[cfg(not(target_family = "wasm"))]
     #[test]
     fn direct_to_ir_leaves_the_stack_guard_unarmed() {
         std::thread::spawn(|| {
