@@ -947,22 +947,61 @@ fn cache_tells_same_named_files_apart_across_directories() {
         "b/x.js must not get the score of a/x.js"
     );
 
-    // The same file named from another directory is a hit (an all-hit run does
-    // not rewrite the cache), reported under the path given now.
-    run("a", "x.js");
-    let cache = dir.join(".cccc.cache");
-    let written = std::fs::read(&cache).unwrap();
     assert_eq!(run("", "a/x.js"), format!("a/x.js:1: {simple}"));
-    assert_eq!(run("a", "./x.js"), format!("./x.js:1: {simple}"));
-    assert_eq!(
-        std::fs::read(&cache).unwrap(),
-        written,
-        "both runs must hit"
-    );
-
     assert_eq!(run("b", "../a/x.js"), format!("../a/x.js:1: {simple}"));
 
+    // An absolute path names the same file everywhere, so it still hits (an
+    // all-hit run does not rewrite the cache).
+    let file = dir.join("a").join("x.js");
+    let file = file.to_str().unwrap();
+    run("a", file);
+    let written = std::fs::read(dir.join(".cccc.cache")).unwrap();
+    assert_eq!(run("b", file), format!("{file}:1: {simple}"));
+    assert_eq!(std::fs::read(dir.join(".cccc.cache")).unwrap(), written);
+
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A CI checkout may land in another directory each time.
+#[test]
+fn cache_survives_moving_the_project() {
+    let dir = std::env::temp_dir().join("cccc_cache_move_cli_test");
+    let _ = std::fs::remove_dir_all(&dir);
+    for cache in ["cache.bin", ".cache/c.bin", "../cache.bin"] {
+        let (old, new) = (dir.join("1/proj"), dir.join("2/proj"));
+        for d in ["1/proj/src", "1/proj/.cache", "2"] {
+            std::fs::create_dir_all(dir.join(d)).unwrap();
+        }
+        std::fs::copy("tests/fixtures/sample.ts", old.join("src/sample.ts")).unwrap();
+        let run = |cwd: &std::path::Path| {
+            Command::cargo_bin("cccc")
+                .unwrap()
+                .current_dir(cwd.join("src"))
+                .args(["--no-config", "--cache-file"])
+                .arg(format!("../{cache}"))
+                .arg("sample.ts")
+                .assert()
+                .success();
+            std::fs::read(cwd.join(cache)).unwrap()
+        };
+        let written = run(&old);
+        std::fs::remove_dir_all(dir.join("2")).unwrap();
+        std::fs::rename(dir.join("1"), dir.join("2")).unwrap();
+        // Other content of the same size and mtime: analyzing the file again
+        // would change the cache, a hit leaves it as it is.
+        let src = new.join("src/sample.ts");
+        let mtime = std::fs::metadata(&src).unwrap().modified().unwrap();
+        let len = std::fs::metadata(&src).unwrap().len() as usize;
+        std::fs::write(&src, " ".repeat(len)).unwrap();
+        std::fs::File::options()
+            .write(true)
+            .open(&src)
+            .unwrap()
+            .set_modified(mtime)
+            .unwrap();
+        assert!(run(&new) == written, "{cache}: must hit after the move");
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
 }
 
 #[test]

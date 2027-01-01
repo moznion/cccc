@@ -356,12 +356,15 @@ next run takes the stat path again. Entries are also keyed to the analyzing
 language (`--ext` re-routing must not resurface another language's scores),
 and the whole cache to the cccc version that wrote it.
 
-The cache lives in `.cccc.cache` next to the config file (so runs from any
-subdirectory share it), or where `--cache-file` points; add it to
-`.gitignore`. It needs no maintenance beyond that: every run rewrites it to
-match exactly the current tree — deleted files' entries are pruned, and its
-size stays proportional to the project, not its history — and deleting the
-file at any time is always safe (the next run is simply cold).
+The cache lives in `.cccc.cache` next to the config file, or where
+`--cache-file` points; add it to `.gitignore`. Files given by a relative path
+are reused only by runs from the same directory. That directory is remembered
+relative to the cache file, so keep the cache inside the project if the project
+may move between runs, as a CI checkout can. It needs no maintenance beyond
+that: every run rewrites it to match exactly the current tree — deleted files'
+entries are pruned, and its size stays proportional to the project, not its
+history — and deleting the file at any time is always safe (the next run is
+simply cold).
 
 #### In CI
 
