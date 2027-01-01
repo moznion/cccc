@@ -101,13 +101,18 @@ comment:
 summary:
   if: true
 report:
-  if: is_default_branch
+  if: github.event_name == 'push' && is_default_branch
   datastores:
     - github://${GITHUB_REPOSITORY}@octocov/complexity-reports
 diff:
   datastores:
     - github://${GITHUB_REPOSITORY}@octocov/complexity-reports
 ```
+
+Pull requests from forks get no comment, because their token is read-only:
+octocov skips it without failing the job, and the figures are still in the job
+summary. Storing a report does fail without write access, so it is limited to
+pushes: a fork's pull request can come from a branch named like the default one.
 
 The workflow writes to the repository, so tell the user before adding it. cccc's
 own repository has a complete example: its

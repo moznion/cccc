@@ -493,9 +493,8 @@ regardless of the worker count.
 ## Agent skill
 
 This repository distributes a [skill](skills/cccc/SKILL.md) that teaches coding
-agents to use `cccc`: find and explain the most complex functions, check whether
-a change made functions more complex, choose thresholds, and monitor complexity
-in CI. It needs `cccc`, `git` and `jq` on the `PATH`.
+agents to use `cccc`: find and explain the most complex functions, choose
+thresholds, and monitor complexity in CI. It needs `cccc` and `jq` on the `PATH`.
 
 Claude Code:
 
@@ -525,9 +524,8 @@ with `src` replaced by the directory to measure:
 
 - `cccc --no-config --format simple --top-cognitive 10 src` lists the most
   complex functions. Read the code before explaining a score.
-- Before and after changing code, run
-  `cccc --no-config --format simple src/changed-file.ts` on the files you change,
-  and compare the figures.
+- After changing code, run `cccc --no-config --format simple src/changed-file.ts`
+  on the files you changed, and read the functions with a high score.
 - `--no-config` is there because `cccc.toml` may hide functions. If it also sets
   `exclude` or `ext`, pass those as options.
 - Exit code 1 means that a function is over a threshold in `cccc.toml`; 2 is an

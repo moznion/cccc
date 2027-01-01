@@ -1,6 +1,6 @@
 ---
 name: cccc
-description: "Measures the cognitive and cyclomatic complexity of source code with the cccc CLI. Use when asked to find the most complex or hardest-to-read functions, to check whether a change, branch or pull request made functions more complex, to choose complexity thresholds or write cccc.toml, or to gate or track code complexity in CI. Not for algorithmic (Big-O) time or space complexity, nor for profiling."
+description: "Measures the cognitive and cyclomatic complexity of source code with the cccc CLI. Use when asked to find the most complex or hardest-to-read functions, to measure or explain the complexity of code, to choose complexity thresholds or write cccc.toml, or to gate or track code complexity in CI. Not for algorithmic (Big-O) time or space complexity, nor for profiling."
 license: MIT
 ---
 
@@ -20,8 +20,8 @@ the options, and let them choose:
   Kotlin**
 - a build from a clone of <https://github.com/moznion/cccc>
 
-The commands below also use `git` and `jq`. They measure `src`: replace it with
-the directory the project measures (look at its CI and scripts), or `.`.
+Some commands below also use `jq`. They measure `src`: replace it with the
+directory the project measures (look at its CI and scripts), or `.`.
 
 ## Reading the results
 
@@ -45,7 +45,11 @@ the directory the project measures (look at its CI and scripts), or `.`.
 cccc --format simple --top-cognitive 10 src
 ```
 
-If this exits `2` because `cccc.toml` sets `violations = true`, copy that file
+To look at particular files, such as those you just changed, pass their paths
+instead of `src`.
+
+If this exits `2` because `cccc.toml` sets `violations = true`, add
+`--no-violations`. If `cccc --help` does not list that option, copy the file
 without the `violations` line to a temporary file and pass it with `--config`.
 
 Then read each function before you say anything about it. Explain which
@@ -57,46 +61,6 @@ jobs the function does.
 **Do not split a function only to lower its number.** Pieces that make sense
 only together are harder to follow than the original. A long flat `switch` or a
 parser may be fine as it is; say so.
-
-## Check a change
-
-`scripts/compare.sh`, in the same directory as this file, compares every function
-in the changed files with the commit the branch started from, including
-uncommitted and untracked files. Stay in the directory where the project runs
-`cccc`, and call the script by its full path:
-
-```sh
-bash "<directory of this SKILL.md>/scripts/compare.sh" --dir src
-```
-
-- `--base REV` names the target branch if it is not the default one of `origin`.
-  `--base HEAD` checks only uncommitted work.
-- If the project passes `--lang`, `--exclude` or `--ext` to `cccc`, add them after
-  `--`.
-
-It prints one line per function whose scores changed, with paths relative to the
-repository root, and ends with the number of files and the commit compared.
-Without that last line there is no result: fix the error it prints (often a base
-that was not fetched) instead of reporting that nothing changed. `not read` and
-`parse error` lines name files whose functions are missing or unreliable.
-
-Report the `worse` functions, and the `new` ones that are complex for this
-project, after reading the code. Functions are matched by file, name and nesting,
-not by line, so take care with:
-
-- `ambiguous`: several functions in the file share this name, such as methods of
-  different classes, overloads or closures, and `cccc` does not tell them apart.
-  The line lists the scores of all of them, in source order. Read the code to
-  find out which one changed.
-- Same-named functions are not listed when their scores are the same in the same
-  order, even if they changed places. When one was only added, `new` may point at
-  a neighbor of the same name.
-- a `removed` and a `new` function that are really one, renamed or moved to
-  another file: compare those two scores yourself
-- a `removed` line has the line number of the old version
-
-A higher score is a reason to look, not proof of a worse change. If the added
-logic is needed and reads well, say that.
 
 ## Choose thresholds
 
