@@ -21,6 +21,11 @@ updates:
     directory: '/'
     schedule:
       interval: 'weekly'
+  # The nightly of the fuzz workflow, pinned in .github/fuzz/rust-toolchain.toml.
+  - package-ecosystem: 'rust-toolchain'
+    directory: '/.github/fuzz'
+    schedule:
+      interval: 'weekly'
   # wasi-sdk, pinned as a container image in .github/wasi-sdk/Dockerfile.
   - package-ecosystem: 'docker'
     directory: '/.github/wasi-sdk'

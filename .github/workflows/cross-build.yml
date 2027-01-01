@@ -1,9 +1,9 @@
 name: Cross build
 
 # Builds the unified `cccc` binary for every release target on PRs, so that the
-# cross-compilation of `cccc-rb` (Ruby's Prism, a vendored C library built via
-# bindgen) is validated before a tag is cut. Mirrors the target matrix in
-# the release job of tagpr.yml.
+# cross-compilation of `cccc-rb` (Ruby's Prism, a vendored C library) is
+# validated before a tag is cut. Mirrors the target matrix in the release job
+# of tagpr.yml.
 
 on:
   push:
@@ -53,13 +53,12 @@ jobs:
       - uses: Swatinem/rust-cache@40880b8e0c0c94957362ab1608d2c2b424e2f026 # v2
         with:
           key: ${{ matrix.target }}
+          # Pull requests only read main's caches; their own would push those
+          # out of the repository's 10 GB limit.
+          save-if: ${{ github.event_name != 'pull_request' }}
 
-      # --- Linux (musl): zig supplies the target C compiler + linker for the
-      # vendored Prism sources; host libclang drives bindgen. ---
-      - name: Install libclang (bindgen)
-        if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libclang-dev
-
+      # Linux (musl): zig supplies the target C compiler + linker for the
+      # vendored C sources.
       - name: Set up Zig
         if: matrix.tool == 'zigbuild'
         uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2.2.1
@@ -71,13 +70,6 @@ jobs:
         uses: taiki-e/install-action@fa9a24974447b01f323a039fb99616ba813a2037 # v2.91.10
         with:
           tool: cargo-zigbuild
-
-      # --- Windows: MSVC (cl.exe) compiles the vendored Prism sources; the
-      # runner ships LLVM, so point bindgen at its libclang. ---
-      - name: Point bindgen at the preinstalled libclang (Windows)
-        if: runner.os == 'Windows'
-        shell: bash
-        run: echo "LIBCLANG_PATH=C:\\Program Files\\LLVM\\bin" >> "$GITHUB_ENV"
 
       - name: Build (zigbuild)
         if: matrix.tool == 'zigbuild'
@@ -112,20 +104,27 @@ jobs:
 
       # Installs the toolchain pinned in rust-toolchain.toml.
       - name: Install Rust toolchain
-        run: rustup toolchain install
+        run: |
+          rustup toolchain install
+          rustup target add wasm32-wasip1
 
       - uses: Swatinem/rust-cache@40880b8e0c0c94957362ab1608d2c2b424e2f026 # v2
         with:
-          key: wasm32-wasip1
-
-      - name: Install libclang (bindgen)
-        run: sudo apt-get update && sudo apt-get install -y libclang-dev
+          key: wasm32-wasip1-and-native
+          save-if: ${{ github.event_name != 'pull_request' }}
 
       - name: Install wasi-sdk
         run: .github/scripts/install-wasi-sdk.sh "$WASI_SDK_PATH"
 
-      - name: Build
-        run: .github/scripts/build-wasm.sh
+      # The two release builds spend most of their time in single-threaded link
+      # time optimization, so they run side by side; cargo locks its target
+      # directory, hence the separate one for the native build.
+      - name: Build the wasm module and the native binary to compare against
+        run: |
+          cargo build --release --locked -p cccc-cli --target-dir target/native &
+          native=$!
+          .github/scripts/build-wasm.sh
+          wait "$native"
 
       - name: Install wasmtime
         uses: taiki-e/install-action@fa9a24974447b01f323a039fb99616ba813a2037 # v2.91.10
@@ -135,9 +134,6 @@ jobs:
       - name: Test the WebAssembly-only code of cccc-raku
         run: .github/scripts/test-wasm.sh
 
-      - name: Build the native binary to compare against
-        run: cargo build --release --locked -p cccc-cli
-
       # The wasm module must score every source file in this repository (each
       # bundled language's fixtures and fuzz seeds included) exactly as the
       # native binary does.
@@ -145,7 +141,7 @@ jobs:
         run: |
           wasmtime run --dir . target/wasm32-wasip1/release/cccc.wasm \
             --format json crates > wasm.json
-          target/release/cccc --format json crates > native.json
+          target/native/release/cccc --format json crates > native.json
           jq -e '.summary.file_count > 0' wasm.json
           cmp wasm.json native.json
 
@@ -165,7 +161,7 @@ jobs:
             echo "fn f(x: bool) { $(repeat 'if x { ' "$depth")$(repeat ' }' "$depth") }" > "$dir/if.rs"
             wasmtime run "$@" --dir . target/wasm32-wasip1/release/cccc.wasm \
               --format json "$dir" > "$dir.wasm.json"
-            target/release/cccc --format json "$dir" > "$dir.native.json"
+            target/native/release/cccc --format json "$dir" > "$dir.native.json"
             jq -e '.summary.file_count == 3 and .summary.parse_error_count == 0' "$dir.wasm.json"
             cmp "$dir.wasm.json" "$dir.native.json"
           }

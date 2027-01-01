@@ -38,12 +38,13 @@ jobs:
           rustup toolchain install
           rustup component add llvm-tools-preview # required by cargo-llvm-cov
       - uses: Swatinem/rust-cache@40880b8e0c0c94957362ab1608d2c2b424e2f026 # v2
+        with:
+          # Pull requests only read main's caches; their own would push those
+          # out of the repository's 10 GB limit.
+          save-if: ${{ github.event_name != 'pull_request' }}
       - uses: taiki-e/install-action@fa9a24974447b01f323a039fb99616ba813a2037 # v2.91.10
         with:
           tool: cargo-llvm-cov
-      # cccc-rb builds Ruby's Prism from vendored C via bindgen, which needs libclang.
-      - name: Install libclang (for the ruby-prism / bindgen build)
-        run: sudo apt-get update && sudo apt-get install -y libclang-dev
       # Runs the workspace tests and emits an LCOV report for octocov in one pass.
       - name: Run tests & measure coverage (cargo-llvm-cov -> LCOV)
         run: cargo llvm-cov --workspace --all-targets --all-features --lcov --output-path coverage.lcov
@@ -62,9 +63,8 @@ jobs:
       - name: Install Rust toolchain
         run: rustup toolchain install
       - uses: Swatinem/rust-cache@40880b8e0c0c94957362ab1608d2c2b424e2f026 # v2
-      # cccc-rb builds Ruby's Prism from vendored C via bindgen, which needs libclang.
-      - name: Install libclang (for the ruby-prism / bindgen build)
-        run: sudo apt-get update && sudo apt-get install -y libclang-dev
+        with:
+          save-if: ${{ github.event_name != 'pull_request' }}
       - name: Run clippy
         run: cargo clippy --workspace --all-targets --all-features -- -D warnings
 
@@ -79,9 +79,8 @@ jobs:
       - name: Install Rust toolchain
         run: rustup toolchain install
       - uses: Swatinem/rust-cache@40880b8e0c0c94957362ab1608d2c2b424e2f026 # v2
-      # cccc-rb builds Ruby's Prism from vendored C via bindgen, which needs libclang.
-      - name: Install libclang (for the ruby-prism / bindgen build)
-        run: sudo apt-get update && sudo apt-get install -y libclang-dev
+        with:
+          save-if: ${{ github.event_name != 'pull_request' }}
       - name: Test cccc-cli without Kotlin (the crates.io feature set)
         run: cargo test -p cccc-cli --no-default-features --features raku
       - name: Test cccc-cli without Kotlin and Raku

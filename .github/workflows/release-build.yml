@@ -73,22 +73,11 @@ jobs:
         shell: bash
         run: rustup toolchain install
 
-      # cccc-rb builds Ruby's Prism from vendored C via bindgen, which needs
-      # libclang on the host that runs the build.
-      - name: Install libclang (bindgen)
-        if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libclang-dev
-
       - name: Set up Zig (cargo-zigbuild cross C toolchain)
         if: matrix.build-tool == 'cargo-zigbuild'
         uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2.2.1
         with:
           version: 0.16.0
-
-      - name: Point bindgen at the preinstalled libclang (Windows)
-        if: runner.os == 'Windows'
-        shell: bash
-        run: echo "LIBCLANG_PATH=C:\\Program Files\\LLVM\\bin" >> "$GITHUB_ENV"
 
       # Build and archive only (dry-run): uploading to the release is left to
       # the caller, so this job needs no write token.
@@ -137,9 +126,6 @@ jobs:
 
       - name: Install Rust toolchain
         run: rustup toolchain install
-
-      - name: Install libclang (bindgen)
-        run: sudo apt-get update && sudo apt-get install -y libclang-dev
 
       - name: Install wasi-sdk
         run: .github/scripts/install-wasi-sdk.sh "$WASI_SDK_PATH"
