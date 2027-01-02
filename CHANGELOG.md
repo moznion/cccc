@@ -1,5 +1,30 @@
 # Changelog
 
+## [v1.13.0](https://github.com/moznion/cccc/compare/v1.12.0...v1.13.0) - 2027-01-02
+
+- fix(wasm): arm the Raku stack guard from the measured stack by @moznion in https://github.com/moznion/cccc/pull/305
+- ci(wasm): run the Raku tests and check deep nesting on wasm32-wasip1 by @moznion in https://github.com/moznion/cccc/pull/307
+- docs(readme): say what the wasm build does not read and how deep it nests by @moznion in https://github.com/moznion/cccc/pull/308
+- docs: bring the documentation in line with what cccc does by @moznion in https://github.com/moznion/cccc/pull/309
+- fix(lisp): do not count handler-case's `:no-error` clause as a handler by @moznion in https://github.com/moznion/cccc/pull/311
+- fix(vb): do not take optional clauses from the next line by @moznion in https://github.com/moznion/cccc/pull/312
+- feat(cli): add --no-violations to turn off the config's violations by @moznion in https://github.com/moznion/cccc/pull/313
+- ci: shorten the wasm and fuzz jobs by @moznion in https://github.com/moznion/cccc/pull/315
+- build(deps): bump taiki-e/install-action from 2.91.10 to 2.91.12 by @dependabot[bot] in https://github.com/moznion/cccc/pull/317
+- build(deps): bump the oxc group with 6 updates by @dependabot[bot] in https://github.com/moznion/cccc/pull/318
+- build(deps): bump syn from 3.0.10 to 3.0.12 by @dependabot[bot] in https://github.com/moznion/cccc/pull/320
+- build(deps): bump proc-macro2 from 1.0.112 to 1.0.113 by @dependabot[bot] in https://github.com/moznion/cccc/pull/319
+- build(deps): bump tree-sitter-swift from 0.7.4 to 0.7.6 by @dependabot[bot] in https://github.com/moznion/cccc/pull/321
+- fix(cache): do not reuse a relative path's scores in another directory by @moznion in https://github.com/moznion/cccc/pull/314
+- build(wasm): compress the relocations of the module by @moznion in https://github.com/moznion/cccc/pull/316
+- ci: fix the wasm build race and the updates of pinned tools by @moznion in https://github.com/moznion/cccc/pull/322
+- feat(cli): end the help with examples and exit codes by @moznion in https://github.com/moznion/cccc/pull/323
+- docs: add AGENTS.md for working on this repository by @moznion in https://github.com/moznion/cccc/pull/324
+- feat(skill): distribute an agent skill for cccc by @moznion in https://github.com/moznion/cccc/pull/310
+- build(deps): bump taiki-e/install-action from 2.91.12 to 2.91.13 by @dependabot[bot] in https://github.com/moznion/cccc/pull/326
+- build(deps): bump tree-sitter-bats from 0.2.0 to 0.2.1 by @dependabot[bot] in https://github.com/moznion/cccc/pull/327
+- docs: correct and clarify the documentation by @moznion in https://github.com/moznion/cccc/pull/328
+
 ## [v1.12.0](https://github.com/moznion/cccc/compare/v1.11.1...v1.12.0) - 2026-12-30
 
 - build(deps): bump Swatinem/rust-cache from 770a4141d216c808f6a0edd5ce7e70f2a7731e2f to 40880b8e0c0c94957362ab1608d2c2b424e2f026 by @dependabot[bot] in https://github.com/moznion/cccc/pull/287
