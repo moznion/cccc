@@ -1,6 +1,6 @@
 # cccc-kt fuzzing
 
-Fuzz targets for the Kotlin adapter, via [cargo-fuzz] (libFuzzer). This
+Fuzz target for the Kotlin adapter, via [cargo-fuzz] (libFuzzer). This
 crate is outside the main workspace and needs nightly.
 
 ```sh

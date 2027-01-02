@@ -1,6 +1,6 @@
 # cccc-rs fuzzing
 
-Fuzz targets for the Rust adapter, via [cargo-fuzz] (libFuzzer). This
+Fuzz target for the Rust adapter, via [cargo-fuzz] (libFuzzer). This
 crate is outside the main workspace and needs nightly.
 
 ```sh

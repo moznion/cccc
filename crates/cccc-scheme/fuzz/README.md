@@ -1,7 +1,7 @@
 # cccc-scheme fuzzing
 
-Fuzz targets for the Scheme adapter, via [cargo-fuzz] (libFuzzer). This
-crate is outside the main workspace and needs nightly.
+Fuzz target for the Scheme and Racket adapter, via [cargo-fuzz] (libFuzzer).
+This crate is outside the main workspace and needs nightly.
 
 ```sh
 cargo install cargo-fuzz

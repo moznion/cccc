@@ -1,6 +1,6 @@
 # cccc-raku fuzzing
 
-Fuzz targets for the Raku adapter, via [cargo-fuzz] (libFuzzer). This
+Fuzz target for the Raku adapter, via [cargo-fuzz] (libFuzzer). This
 crate is outside the main workspace and needs nightly.
 
 ```sh

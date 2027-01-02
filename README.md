@@ -1,81 +1,88 @@
 # cccc - A tool/library for measurement of **C**ognitive **C**omplexity and **C**yclomatic **C**omplexity
 
-- A fast CLI — a **single `cccc` binary** — that measures **Cognitive Complexity**
-  (SonarSource / G. Ann Campbell) and **Cyclomatic Complexity** (McCabe). Written
-  in Rust. It routes each file to the right front-end by its extension, so one run
-  can analyze a mixed-language tree. Various languages ship today, all sharing the
-  same engine, flags, and output format:
-  - **TypeScript / JavaScript** (`--lang es`), via the [oxc](https://oxc.rs)
-    parser. Analyzes `.ts`, `.tsx`, `.js`, `.jsx`, `.mts`, `.cts`, `.mjs`, `.cjs`.
-  - **Rust** (`--lang rust`), via the [syn](https://docs.rs/syn) parser. `.rs`.
-  - **Go** (`--lang go`), via the [gosyn](https://docs.rs/gosyn) parser. `.go`.
-  - **PHP** (`--lang php`), via the [php-rs-parser](https://docs.rs/php-rs-parser)
-    parser. `.php`.
-  - **Ruby** (`--lang ruby`), via the [ruby-prism](https://docs.rs/ruby-prism)
-    parser (Ruby's official Prism parser). `.rb`.
-  - **Scheme** (`--lang scheme`), R7RS-small, via the
-    [lispexp](https://docs.rs/lispexp) S-expression reader. `.scm`, `.ss`, `.sld`.
-    Its child dialect **Racket** (`.rkt`/`.rktl`/`.rktd`; `--lang racket` is an
-    alias of `scheme`) rides the same tolerant reader, with `match` and the
-    `for` comprehension family scored on top of R7RS.
-  - **Common Lisp** (`--lang commonlisp`), via the
-    [lispexp](https://docs.rs/lispexp) S-expression reader. `.lisp`, `.lsp`, `.cl`.
-  - **Emacs Lisp** (`--lang emacslisp`), via the
-    [lispexp](https://docs.rs/lispexp) S-expression reader. `.el`.
-  - **Clojure** (`--lang clojure`), via the
-    [lispexp](https://docs.rs/lispexp) S-expression reader. `.clj`, `.cljs`, `.cljc`.
-  - **Kotlin** (`--lang kotlin`), via the
-    [exoego/tree-sitter-kotlin](https://github.com/exoego/tree-sitter-kotlin)
-    grammar (a fork of the fwcd tree-sitter Kotlin grammar with fixes for
-    modern-Kotlin constructs). Analyzes `.kt`, `.kts`.
-  - **Python** (`--lang python`), via the
-    [tree-sitter-python-orchard](https://codeberg.org/grammar-orchard/tree-sitter-python-orchard)
-    grammar (a maintained community fork of the official tree-sitter-python
-    grammar, with support for newer syntax such as PEP 798). Analyzes `.py`, `.pyi`.
-  - **Zig** (`--lang zig`), via the pure-Rust
-    [zigsyn](https://docs.rs/zigsyn) parser. Analyzes `.zig`.
-  - **C** (`--lang c`), via the official
-    [tree-sitter-c](https://github.com/tree-sitter/tree-sitter-c) grammar.
-    Analyzes `.c`, `.h`.
-  - **C++** (`--lang cpp`, aliases `c++`/`cxx`), via the official
-    [tree-sitter-cpp](https://github.com/tree-sitter/tree-sitter-cpp) grammar.
-    Analyzes `.cpp`, `.cc`, `.cxx`, `.hpp`, `.hh`, `.hxx`, `.h++`, `.tpp`,
-    `.ipp` (`.h` is claimed by C, since extension routing needs disjoint
-    claims — see [C++](#c---lang-cpp) for routing `.h` to C++). Shares its
-    lowering for everything C and C++ have in common with `cccc-c`, via
-    `cccc-clike`.
-  - **Perl** (`--lang perl`), via the community-maintained
-    [tree-sitter-perl](https://github.com/tree-sitter-perl/tree-sitter-perl)
-    grammar. Analyzes `.pl`, `.pm`, `.t`.
-  - **Swift** (`--lang swift`), via the
-    [alex-pinkus/tree-sitter-swift](https://github.com/alex-pinkus/tree-sitter-swift)
-    grammar. Analyzes `.swift`.
-  - **Java** (`--lang java`), via the
-    [tree-sitter-java-orchard](https://codeberg.org/grammar-orchard/tree-sitter-java-orchard)
-    grammar (a fork of the official tree-sitter-java). Analyzes `.java`.
-  - **Dart** (`--lang dart`), via the
-    [nielsenko/tree-sitter-dart](https://github.com/nielsenko/tree-sitter-dart)
-    grammar. Analyzes `.dart`.
-  - **Scala** (`--lang scala`), via the official
-    [tree-sitter-scala](https://github.com/tree-sitter/tree-sitter-scala)
-    grammar. Analyzes `.scala`, `.sc`.
-  - **C#** (`--lang csharp`), via the official
-    [tree-sitter-c-sharp](https://github.com/tree-sitter/tree-sitter-c-sharp)
-    grammar. Analyzes `.cs`, `.csx`.
-  - **Visual Basic .NET** (`--lang vbnet`), via a purpose-built pure-Rust
-    parser (no usable VB.NET grammar exists). Analyzes `.vb`.
-  - **Shell** (`--lang shell`, aliases `sh`/`bash`/`bats`) — Bash, POSIX sh,
-    and [Bats](https://github.com/bats-core/bats-core) test files — via the
-    [nertzy/tree-sitter-bats](https://github.com/nertzy/tree-sitter-bats)
-    grammar (an extension of the official tree-sitter-bash grammar). Analyzes
-    `.sh`, `.bash`, `.bats`.
-  - **Raku** (`--lang raku`, alias `p6`; experimental), via
-    [mutsu-syntax](https://github.com/tokuhirom/mutsu/tree/main/crates/mutsu-syntax),
-    the Raku parser of [mutsu](https://github.com/tokuhirom/mutsu), which builds
-    a file's RakuAST without running any of its code. Analyzes `.raku`,
-    `.rakumod`, `.rakutest`, `.p6`, `.pm6`, `.pl6`, `.t6` (`.t` stays with
-    Perl).
-- A Rust library for calculating cognitive and cyclomatic complexity in a language-agnostic way
+- A single `cccc` binary written in Rust that measures **Cognitive Complexity**
+  (SonarSource / G. Ann Campbell) and **Cyclomatic Complexity** (McCabe). It
+  routes each file to its language adapter by file extension, so one run can
+  analyze a mixed-language tree.
+- A Rust library for calculating cognitive and cyclomatic complexity in a
+  language-agnostic way.
+
+Supported languages (all share the same engine, flags, and output formats):
+
+- **TypeScript / JavaScript** (`--lang es`), via the [oxc](https://oxc.rs)
+  parser. Analyzes `.ts`, `.tsx`, `.js`, `.jsx`, `.mts`, `.cts`, `.mjs`, `.cjs`.
+- **Rust** (`--lang rust`), via the [syn](https://docs.rs/syn) parser.
+  Analyzes `.rs`.
+- **Go** (`--lang go`), via the [gosyn](https://docs.rs/gosyn) parser.
+  Analyzes `.go`.
+- **PHP** (`--lang php`), via the [php-rs-parser](https://docs.rs/php-rs-parser)
+  parser. Analyzes `.php`.
+- **Ruby** (`--lang ruby`), via the [ruby-prism](https://docs.rs/ruby-prism)
+  parser (Ruby's official Prism parser). Analyzes `.rb`.
+- **Scheme** (`--lang scheme`), R7RS-small, via the
+  [lispexp](https://docs.rs/lispexp) S-expression reader. Analyzes `.scm`,
+  `.ss`, `.sld`. Its child dialect **Racket** (`.rkt`/`.rktl`/`.rktd`;
+  `--lang racket` is an alias of `scheme`) uses the same tolerant reader, with
+  `match` and the `for` comprehension family scored on top of R7RS.
+- **Common Lisp** (`--lang commonlisp`), via the
+  [lispexp](https://docs.rs/lispexp) S-expression reader. Analyzes `.lisp`,
+  `.lsp`, `.cl`.
+- **Emacs Lisp** (`--lang emacslisp`), via the
+  [lispexp](https://docs.rs/lispexp) S-expression reader. Analyzes `.el`.
+- **Clojure** (`--lang clojure`), via the
+  [lispexp](https://docs.rs/lispexp) S-expression reader. Analyzes `.clj`,
+  `.cljs`, `.cljc`.
+- **Kotlin** (`--lang kotlin`), via the
+  [exoego/tree-sitter-kotlin](https://github.com/exoego/tree-sitter-kotlin)
+  grammar (a fork of the fwcd tree-sitter Kotlin grammar with fixes for
+  modern-Kotlin constructs). Analyzes `.kt`, `.kts`.
+- **Python** (`--lang python`), via the
+  [tree-sitter-python-orchard](https://codeberg.org/grammar-orchard/tree-sitter-python-orchard)
+  grammar (a maintained community fork of the official tree-sitter-python
+  grammar, with support for newer syntax such as PEP 798). Analyzes `.py`, `.pyi`.
+- **Zig** (`--lang zig`), via the pure-Rust
+  [zigsyn](https://docs.rs/zigsyn) parser. Analyzes `.zig`.
+- **C** (`--lang c`), via the official
+  [tree-sitter-c](https://github.com/tree-sitter/tree-sitter-c) grammar.
+  Analyzes `.c`, `.h`.
+- **C++** (`--lang cpp`, aliases `c++`/`cxx`), via the official
+  [tree-sitter-cpp](https://github.com/tree-sitter/tree-sitter-cpp) grammar.
+  Analyzes `.cpp`, `.cc`, `.cxx`, `.hpp`, `.hh`, `.hxx`, `.h++`, `.tpp`,
+  `.ipp` (`.h` is claimed by C, since extension routing needs disjoint
+  claims — see [C++](#c---lang-cpp) for routing `.h` to C++). Shares its
+  lowering for everything C and C++ have in common with `cccc-c`, via
+  `cccc-clike`.
+- **Perl** (`--lang perl`), via the community-maintained
+  [tree-sitter-perl](https://github.com/tree-sitter-perl/tree-sitter-perl)
+  grammar. Analyzes `.pl`, `.pm`, `.t`.
+- **Swift** (`--lang swift`), via the
+  [alex-pinkus/tree-sitter-swift](https://github.com/alex-pinkus/tree-sitter-swift)
+  grammar. Analyzes `.swift`.
+- **Java** (`--lang java`), via the
+  [tree-sitter-java-orchard](https://codeberg.org/grammar-orchard/tree-sitter-java-orchard)
+  grammar (a fork of the official tree-sitter-java). Analyzes `.java`.
+- **Dart** (`--lang dart`), via the
+  [nielsenko/tree-sitter-dart](https://github.com/nielsenko/tree-sitter-dart)
+  grammar. Analyzes `.dart`.
+- **Scala** (`--lang scala`), via the official
+  [tree-sitter-scala](https://github.com/tree-sitter/tree-sitter-scala)
+  grammar. Analyzes `.scala`, `.sc`.
+- **C#** (`--lang csharp`), via the official
+  [tree-sitter-c-sharp](https://github.com/tree-sitter/tree-sitter-c-sharp)
+  grammar. Analyzes `.cs`, `.csx`.
+- **Visual Basic .NET** (`--lang vbnet`), via a purpose-built pure-Rust
+  parser. Analyzes `.vb`.
+- **Shell** (`--lang shell`, aliases `sh`/`bash`/`bats`) — Bash, POSIX sh,
+  and [Bats](https://github.com/bats-core/bats-core) test files — via the
+  [nertzy/tree-sitter-bats](https://github.com/nertzy/tree-sitter-bats)
+  grammar (an extension of the official tree-sitter-bash grammar). Analyzes
+  `.sh`, `.bash`, `.bats`.
+- **Raku** (`--lang raku`, alias `p6`; experimental), via
+  [mutsu-syntax](https://github.com/tokuhirom/mutsu/tree/main/crates/mutsu-syntax),
+  the Raku parser of [mutsu](https://github.com/tokuhirom/mutsu), which builds
+  a file's RakuAST without running any of its code. Analyzes `.raku`,
+  `.rakumod`, `.rakutest`, `.p6`, `.pm6`, `.pl6`, `.t6` (`.t` stays with
+  Perl).
 
 ## Workspace layout
 
@@ -84,48 +91,44 @@ library and extended to other languages:
 
 | Crate | Role |
 |-------|------|
-| [`cccc-core`](crates/cccc-core) | Language-agnostic engine: a normalized IR (`ir::Node`), the scoring rules (`engine::analyze`), and the result/aggregation types. Depends only on `serde` and `stacker`; `stacker` assembles its stack-switching code with `cc`, so building any of these crates needs a C compiler. |
-| [`cccc-cli`](crates/cccc-cli) | The unified **`cccc` binary**. Owns argument parsing, config-file handling, file walking, parallelism, and output rendering, and holds the registry of bundled languages (`lang::LANGUAGES`) that routes each file to its adapter. |
-| [`cccc-es`](crates/cccc-es) | ECMAScript/TypeScript adapter **library**: lowers the oxc AST into `cccc-core`'s IR. Depends only on `cccc-core` + oxc — **no CLI dependencies**, so embedding it stays lightweight. |
-| [`cccc-rs`](crates/cccc-rs) | Rust adapter **library**: lowers the [syn](https://docs.rs/syn) AST into `cccc-core`'s IR. Depends only on `cccc-core` + syn / proc-macro2 — **no CLI dependencies**. |
-| [`cccc-go`](crates/cccc-go) | Go adapter **library**: lowers the [gosyn](https://docs.rs/gosyn) AST into `cccc-core`'s IR. Depends only on `cccc-core` + gosyn — **no CLI dependencies**. |
-| [`cccc-php`](crates/cccc-php) | PHP adapter **library**: lowers the [php-rs-parser](https://docs.rs/php-rs-parser) AST into `cccc-core`'s IR. Depends only on `cccc-core` + php-rs-parser / php-ast — **no CLI dependencies**. |
-| [`cccc-rb`](crates/cccc-rb) | Ruby adapter **library**: lowers the [ruby-prism](https://docs.rs/ruby-prism) AST into `cccc-core`'s IR. Depends only on `cccc-core` + ruby-prism — **no CLI dependencies**. Note: ruby-prism is an FFI binding to the vendored Prism C source, so building this crate needs a C99 compiler. |
-| [`cccc-scheme`](crates/cccc-scheme) | Scheme (R7RS-small) + Racket adapter **library**: lowers the [lispexp](https://docs.rs/lispexp) S-expression tree into `cccc-core`'s IR. Depends only on `cccc-lisp-kit` (which brings in `cccc-core` and the pure-Rust lispexp) — **no CLI dependencies**. |
-| [`cccc-lisp-kit`](crates/cccc-lisp-kit) | Shared **lowering kit** for the Lisp-family adapters: the collector stack, the `walk_regions` code-vs-data traversal, and logical folding. A dialect adapter supplies just a reader preset + a head-symbol dispatch table. Re-exports `cccc-core`'s IR and the pure-Rust lispexp reader. |
-| [`cccc-lisp`](crates/cccc-lisp) | Lisp-family adapter **library** (Common Lisp, Emacs Lisp, …) built on `cccc-lisp-kit`. Its `Dialect` API also analyzes Scheme/Clojure by delegating to `cccc-scheme`/`cccc-clojure` (no duplicated lowering). **No CLI dependencies.** |
-| [`cccc-clojure`](crates/cccc-clojure) | Clojure adapter **library**: lowers the [lispexp](https://docs.rs/lispexp) S-expression tree into `cccc-core`'s IR. Depends only on `cccc-lisp-kit` (which brings in `cccc-core` and the pure-Rust lispexp) — **no CLI dependencies**. |
-| [`cccc-kt`](crates/cccc-kt) | Kotlin adapter **library**: lowers the [exoego/tree-sitter-kotlin](https://github.com/exoego/tree-sitter-kotlin) CST into `cccc-core`'s IR. Depends only on `cccc-core` + tree-sitter + the Kotlin grammar — **no CLI dependencies**. Note: the grammar ships C source compiled by `cc`, so building this crate needs a C compiler. Not published to crates.io (the grammar is a git dependency); `cccc-cli` includes it via its default `kotlin` feature. |
-| [`cccc-py`](crates/cccc-py) | Python adapter **library**: lowers the [tree-sitter-python-orchard](https://codeberg.org/grammar-orchard/tree-sitter-python-orchard) CST (a maintained fork of the official tree-sitter-python) into `cccc-core`'s IR. Depends only on `cccc-core` + tree-sitter + the Python grammar — **no CLI dependencies**. Like `cccc-kt`, the grammar's C source is compiled by `cc`, so building needs a C compiler. |
-| [`cccc-zig`](crates/cccc-zig) | Zig adapter **library**: lowers the pure-Rust [zigsyn](https://docs.rs/zigsyn) AST into `cccc-core`'s IR. Depends only on `cccc-core` + zigsyn — **no CLI dependencies or C grammar**. |
-| [`cccc-c`](crates/cccc-c) | C adapter **library**: lowers the official [tree-sitter-c](https://github.com/tree-sitter/tree-sitter-c) CST into `cccc-core`'s IR. Depends only on `cccc-core` + tree-sitter + the C grammar — **no CLI dependencies**. Like `cccc-kt`/`cccc-py`, the grammar's C source is compiled by `cc`, so building needs a C compiler. |
-| [`cccc-clike`](crates/cccc-clike) | Shared **lowering** for the C-family adapters: `tree-sitter-cpp`'s grammar is a superset of `tree-sitter-c`'s, so `cccc-c` and `cccc-cpp` both construct a `cccc_clike::SharedBuilder` (tagged `Language::C`/`Language::Cpp`) instead of duplicating the lowering for what they share (functions, `if`, loops, `switch`, jumps, logical folding, preprocessor conditionals, calls). C++-only constructs (lambdas, `catch`, range-`for`) are gated on the language tag in the same `visit`. Depends only on `cccc-core` + tree-sitter — no grammar crate, no CLI dependencies. |
-| [`cccc-cpp`](crates/cccc-cpp) | C++ adapter **library**: lowers the official [tree-sitter-cpp](https://github.com/tree-sitter/tree-sitter-cpp) CST into `cccc-core`'s IR via `cccc-clike`. Depends only on `cccc-core` + `cccc-clike` + tree-sitter + the C++ grammar — **no CLI dependencies**. |
-| [`cccc-pl`](crates/cccc-pl) | Perl adapter **library**: lowers the [tree-sitter-perl](https://github.com/tree-sitter-perl/tree-sitter-perl) CST into `cccc-core`'s IR. Depends only on `cccc-core` + tree-sitter + the Perl grammar — **no CLI dependencies**. Like `cccc-kt`/`cccc-py`, the grammar's C source is compiled by `cc`, so building needs a C compiler. |
-| [`cccc-swift`](crates/cccc-swift) | Swift adapter **library**: lowers the [alex-pinkus/tree-sitter-swift](https://github.com/alex-pinkus/tree-sitter-swift) CST into `cccc-core`'s IR. Depends only on `cccc-core` + tree-sitter + the Swift grammar — **no CLI dependencies**. Like `cccc-kt`/`cccc-py`, the grammar's C source is compiled by `cc`, so building needs a C compiler. |
-| [`cccc-java`](crates/cccc-java) | Java adapter **library**: lowers the [tree-sitter-java-orchard](https://codeberg.org/grammar-orchard/tree-sitter-java-orchard) CST into `cccc-core`'s IR. Depends only on `cccc-core` + tree-sitter + the Java grammar — **no CLI dependencies**. Like `cccc-kt`/`cccc-py`, the grammar's C source is compiled by `cc`, so building needs a C compiler. |
-| [`cccc-dart`](crates/cccc-dart) | Dart adapter **library**: lowers the [nielsenko/tree-sitter-dart](https://github.com/nielsenko/tree-sitter-dart) CST into `cccc-core`'s IR. Depends only on `cccc-core` + tree-sitter + the Dart grammar — **no CLI dependencies**. The grammar's C source is compiled by `cc`, so building needs a C compiler. |
-| [`cccc-scala`](crates/cccc-scala) | Scala adapter **library**: lowers the official [tree-sitter-scala](https://github.com/tree-sitter/tree-sitter-scala) CST into `cccc-core`'s IR. Depends only on `cccc-core` + tree-sitter + the Scala grammar — **no CLI dependencies**. Like `cccc-kt`/`cccc-py`, the grammar's C source is compiled by `cc`, so building needs a C compiler. |
-| [`cccc-cs`](crates/cccc-cs) | C# adapter **library**: lowers the official [tree-sitter-c-sharp](https://github.com/tree-sitter/tree-sitter-c-sharp) CST into `cccc-core`'s IR. Depends only on `cccc-core` + tree-sitter + the C# grammar — **no CLI dependencies**. Like `cccc-kt`/`cccc-py`, the grammar's C source is compiled by `cc`, so building needs a C compiler. |
-| [`cccc-vb`](crates/cccc-vb) | Visual Basic .NET adapter **library**: lowers source into `cccc-core`'s IR with its own pure-Rust lexer and recursive-descent parser (the available tree-sitter VB grammars fail on most real-world files). Depends only on `cccc-core` — **no CLI dependencies or C grammar**. |
-| [`cccc-sh`](crates/cccc-sh) | Shell (Bash / POSIX sh / Bats) adapter **library**: lowers the [nertzy/tree-sitter-bats](https://github.com/nertzy/tree-sitter-bats) CST (a superset of the official tree-sitter-bash grammar) into `cccc-core`'s IR. Depends only on `cccc-core` + tree-sitter + the grammar — **no CLI dependencies**. Like `cccc-kt`/`cccc-py`, the grammar's C source is compiled by `cc`, so building needs a C compiler. |
-| [`cccc-raku`](crates/cccc-raku) | Raku adapter **library** (experimental): lowers the RakuAST tree built by [mutsu-syntax](https://github.com/tokuhirom/mutsu/tree/main/crates/mutsu-syntax) (pure Rust) into `cccc-core`'s IR. Depends only on `cccc-core` + mutsu-syntax / stacker — **no CLI dependencies or C grammar**. |
+| [`cccc-core`](crates/cccc-core) | Language-agnostic engine: a normalized IR (`ir::Node`), the scoring rules (`engine::analyze`), the stack guard (`guard::analyze`), and the result/aggregation types. Depends only on `serde` and `stacker`; `stacker` compiles its stack-switching code with `cc`, so building any crate needs a C compiler. |
+| [`cccc-cli`](crates/cccc-cli) | The unified **`cccc` binary**. Owns argument parsing, config-file handling, file walking, parallelism, caching, and output rendering, and holds the language registry (`lang::LANGUAGES`) that routes each file to its adapter. |
+| [`cccc-es`](crates/cccc-es) | ECMAScript/TypeScript adapter: lowers the [oxc](https://oxc.rs) AST into `cccc-core`'s IR. |
+| [`cccc-rs`](crates/cccc-rs) | Rust adapter: lowers the [syn](https://docs.rs/syn) AST into `cccc-core`'s IR. |
+| [`cccc-go`](crates/cccc-go) | Go adapter: lowers the [gosyn](https://docs.rs/gosyn) AST into `cccc-core`'s IR. |
+| [`cccc-php`](crates/cccc-php) | PHP adapter: lowers the [php-rs-parser](https://docs.rs/php-rs-parser) AST into `cccc-core`'s IR. |
+| [`cccc-rb`](crates/cccc-rb) | Ruby adapter: lowers the [ruby-prism](https://docs.rs/ruby-prism) AST into `cccc-core`'s IR. `ruby-prism` binds to vendored Prism C source and needs a C99 compiler. |
+| [`cccc-scheme`](crates/cccc-scheme) | Scheme (R7RS-small) + Racket adapter: lowers the [lispexp](https://docs.rs/lispexp) S-expression tree via `cccc-lisp-kit`. |
+| [`cccc-lisp-kit`](crates/cccc-lisp-kit) | Shared lowering kit for the Lisp-family adapters: collector stack, `walk_regions` code-vs-data traversal, and logical folding. Re-exports `cccc-core`'s IR and `lispexp`. |
+| [`cccc-lisp`](crates/cccc-lisp) | Common Lisp and Emacs Lisp adapter built on `cccc-lisp-kit`. Its `Dialect` API also analyzes Scheme and Clojure by delegating to `cccc-scheme` and `cccc-clojure`. |
+| [`cccc-clojure`](crates/cccc-clojure) | Clojure adapter: lowers the [lispexp](https://docs.rs/lispexp) S-expression tree via `cccc-lisp-kit`. |
+| [`cccc-kt`](crates/cccc-kt) | Kotlin adapter: lowers the [exoego/tree-sitter-kotlin](https://github.com/exoego/tree-sitter-kotlin) CST. Not published to crates.io (its grammar is a git dependency); `cccc-cli` includes it via its default `kotlin` feature. |
+| [`cccc-py`](crates/cccc-py) | Python adapter: lowers the [tree-sitter-python-orchard](https://codeberg.org/grammar-orchard/tree-sitter-python-orchard) CST. |
+| [`cccc-zig`](crates/cccc-zig) | Zig adapter: lowers the pure-Rust [zigsyn](https://docs.rs/zigsyn) AST. |
+| [`cccc-c`](crates/cccc-c) | C adapter: lowers the [tree-sitter-c](https://github.com/tree-sitter/tree-sitter-c) CST via `cccc-clike`. |
+| [`cccc-clike`](crates/cccc-clike) | Shared lowering for C and C++: `cccc-c` and `cccc-cpp` both use `cccc_clike::SharedBuilder` (`Language::C` / `Language::Cpp`) for shared syntax, with C++-only constructs gated on the language tag. Depends only on `cccc-core` and `tree-sitter`. |
+| [`cccc-cpp`](crates/cccc-cpp) | C++ adapter: lowers the [tree-sitter-cpp](https://github.com/tree-sitter/tree-sitter-cpp) CST via `cccc-clike`. |
+| [`cccc-pl`](crates/cccc-pl) | Perl adapter: lowers the [tree-sitter-perl](https://github.com/tree-sitter-perl/tree-sitter-perl) CST. |
+| [`cccc-swift`](crates/cccc-swift) | Swift adapter: lowers the [alex-pinkus/tree-sitter-swift](https://github.com/alex-pinkus/tree-sitter-swift) CST. |
+| [`cccc-java`](crates/cccc-java) | Java adapter: lowers the [tree-sitter-java-orchard](https://codeberg.org/grammar-orchard/tree-sitter-java-orchard) CST. |
+| [`cccc-dart`](crates/cccc-dart) | Dart adapter: lowers the [nielsenko/tree-sitter-dart](https://github.com/nielsenko/tree-sitter-dart) CST. |
+| [`cccc-scala`](crates/cccc-scala) | Scala adapter: lowers the [tree-sitter-scala](https://github.com/tree-sitter/tree-sitter-scala) CST. |
+| [`cccc-cs`](crates/cccc-cs) | C# adapter: lowers the [tree-sitter-c-sharp](https://github.com/tree-sitter/tree-sitter-c-sharp) CST. |
+| [`cccc-vb`](crates/cccc-vb) | Visual Basic .NET adapter: lowers source with its own pure-Rust lexer and recursive-descent parser (depends only on `cccc-core`). |
+| [`cccc-sh`](crates/cccc-sh) | Shell (Bash / POSIX sh / Bats) adapter: lowers the [nertzy/tree-sitter-bats](https://github.com/nertzy/tree-sitter-bats) CST. |
+| [`cccc-raku`](crates/cccc-raku) | Raku adapter (experimental): lowers the RakuAST tree built by [mutsu-syntax](https://github.com/tokuhirom/mutsu/tree/main/crates/mutsu-syntax) (pure Rust). |
 
-Each adapter is a standalone library so that a consumer who only wants the
-metrics pulls in just that adapter (+ `cccc-core` + its parser), never clap /
-ignore / rayon. The `cccc` binary depends on all of them and dispatches by
-extension.
+Each adapter is a standalone library with **no CLI dependencies**: a consumer
+who only wants the metrics pulls in just that adapter, `cccc-core` (or its
+shared kit), and its parser — never `clap`, `ignore`, or `rayon`. Tree-sitter
+grammars compile vendored C source via `cc`. The `cccc` binary depends on all
+adapters and dispatches by extension.
 
 To support another language: (1) add an adapter crate that lowers its AST into
-`cccc_core::ir::Node` and calls `cccc_core::engine::analyze`, then (2) register
-it with one entry in `cccc-cli`'s `lang::LANGUAGES` (and add the dependency) —
-no new binary, and no reimplementing the metrics or the CLI. `cccc-es` (oxc),
-`cccc-rs` (syn), `cccc-go` (gosyn), `cccc-php` (php-rs-parser), `cccc-rb`
-(ruby-prism), `cccc-kt` / `cccc-py` / `cccc-pl` (tree-sitter), `cccc-swift` (tree-sitter), `cccc-c` / `cccc-cpp` (tree-sitter),
-`cccc-java` (tree-sitter), `cccc-dart` (tree-sitter), `cccc-scala` (tree-sitter), `cccc-cs` (tree-sitter), `cccc-vb` (hand-written parser), `cccc-sh` (tree-sitter), `cccc-scheme` (lispexp), `cccc-clojure` (lispexp), `cccc-lisp` (lispexp, Common Lisp / Emacs Lisp / …),
-`cccc-raku` (mutsu-syntax), and `cccc-zig` (zigsyn) are the reference adapters:
-same shape, different parser.
-The Lisp-family adapters share their lowering skeleton via `cccc-lisp-kit`;
+`cccc_core::ir::Node` and enters scoring through `cccc_core::guard::analyze`,
+then (2) register it in `cccc-cli`'s `lang::LANGUAGES` and add the dependency.
+There is no new binary and no need to reimplement metrics or CLI logic. The
+Lisp-family adapters share their lowering skeleton via `cccc-lisp-kit`, and
 `cccc-c` and `cccc-cpp` share theirs via `cccc-clike`.
 
 **See [docs/ADDING_A_LANGUAGE.md](docs/ADDING_A_LANGUAGE.md) for the full
@@ -252,6 +255,10 @@ or an artifact store; `--pretty` prints the same document indented.
 `--format simple` one `path:line:` line per function (see [Simple output and
 `--violations`](#simple-output-and---violations)).
 
+Files are analyzed in parallel. The worker count defaults to the number of
+logical CPUs and can be capped with `-j`/`--jobs`; the output is identical
+regardless of the worker count.
+
 ### Options
 
 | Flag | Description |
@@ -266,7 +273,7 @@ or an artifact store; `--pretty` prints the same document indented.
 | `--exclude GLOB` | Exclude files matching a glob (repeatable) |
 | `--max-cognitive N` | Exit non-zero if any function's cognitive complexity exceeds N |
 | `--max-cyclomatic N` | Exit non-zero if any function's cyclomatic complexity exceeds N |
-| `--min N` | Only report functions with complexity >= N (with `--format table`, files left with no functions are omitted; JSON keeps them) |
+| `--min N` | Only report functions with cognitive or cyclomatic complexity >= N (with `--format table` or `--format simple`, files left with no functions are omitted; JSON keeps them) |
 | `--violations` | Only report functions over `--max-cognitive` / `--max-cyclomatic`, in any format; files without one are omitted. Needs a threshold; not combinable with `--min` / `--top-*` |
 | `--no-violations` | Do not narrow the report to the violations, even if the config file enables it; thresholds still decide the exit code |
 | `--top-cognitive N` | Show only the N most cognitively-complex functions, as a flat cross-file ranking |
@@ -390,11 +397,11 @@ simply cold).
 The git-index check is what makes the cache effective in CI, where every
 checkout resets every mtime: persist the cache file across runs and each run
 validates unchanged files off git's index instead of re-parsing them —
-measured 1.6–9.6× faster than a cold run (see BENCHMARK.md). Correctness
-never depends on which commit (or how stale a run) the restored cache came
-from: every entry is checked content-to-content. Under `CI=…` (GitHub
-Actions sets it) the git subprocesses start early so their latency hides
-behind file discovery.
+measured 1.5–9.3× faster than a cold run (see [BENCHMARK.md](BENCHMARK.md)).
+Correctness never depends on which commit (or how stale a run) the restored
+cache came from: every entry is checked content-to-content. Under `CI=…`
+(GitHub Actions sets it) the git subprocesses start early so their latency
+hides behind file discovery.
 
 On GitHub Actions, [cccc-action](https://github.com/moznion/cccc-action)
 wires the persistence up for you when the config sets `cache = true`. Wiring
@@ -492,10 +499,6 @@ again, and the exit code is still `1` when a function is over a threshold:
 cccc --no-violations --top-cognitive 10 src/
 ```
 
-Files are analyzed in parallel. The worker count defaults to the number of
-logical CPUs and can be capped with `-j/--jobs`; the output is identical
-regardless of the worker count.
-
 ## Agent skill
 
 This repository distributes a [skill](skills/cccc/SKILL.md) that teaches coding
@@ -542,7 +545,7 @@ v1.12.1 or later:
 
 ## GitHub Action
 
-A composite action to install and run `cccc`  in CI lives in its own repository:
+A composite action to install and run `cccc` in CI lives in its own repository:
 [moznion/cccc-action](https://github.com/moznion/cccc-action).
 
 ```yaml
@@ -634,17 +637,22 @@ document is `{"files": [], …}` when everything is within the limits.
 }
 ```
 
+> Note: the top level is an object (`{ files, summary }`), so to post-process
+> the per-file array with `jq`, start from `.files` — e.g.
+> `cccc src/ | jq '.files | sort_by(-.cognitive)'`.
+
 ### Parse errors
 
 A file that fails to parse cleanly is still measured from whatever the parser
-recovered — often nothing with the TypeScript/JavaScript, Rust, Go, and Zig
-parsers, which leaves the file without functions — and its `parse_errors` (an
-array of messages, omitted when empty) appears on that file's entry. The
-`summary` aggregates them — `parse_error_count` (total errors),
-`parse_error_file_count` (affected files), and `parse_error_files` (the affected
-paths, omitted when empty) — so a partial parse can't go unnoticed without
-inspecting every file entry, even in `--top-*` mode where per-file entries
-aren't emitted at all:
+recovered. The Rust, Go, and Zig parsers do not recover from syntax errors and
+leave the file without functions. The TypeScript/JavaScript parser recovers
+from some errors but often returns nothing too, for example when a closing
+brace is missing. The file's `parse_errors` (an array of messages, omitted when
+empty) appears on that file's entry. The `summary` aggregates them —
+`parse_error_count` (total errors), `parse_error_file_count` (affected files),
+and `parse_error_files` (the affected paths, omitted when empty) — so a partial
+parse can't go unnoticed without inspecting every file entry, even in `--top-*`
+mode where per-file entries aren't emitted at all:
 
 ```json
 {
@@ -681,10 +689,6 @@ Such depth only occurs in generated or adversarial input, and analyzing it
 could overflow the stack and abort the whole run. Some parsers give up earlier,
 also with a parse error: nested `if`s stop at about 60 levels in Go and 30 in
 Zig, 200 in the Lisp family, and 510 in PHP and Python.
-
-> Note: the top level is an object (`{ files, summary }`), so to post-process
-> the per-file array with `jq`, start from `.files` — e.g.
-> `cccc src/ | jq '.files | sort_by(-.cognitive)'`.
 
 ## Benchmark
 
@@ -761,8 +765,10 @@ its language onto the same IR, with the per-language differences below.
 
 ### Ruby (`--lang ruby`)
 - **Function-like units:** methods, blocks, and lambdas.
-- **Maps to the shared nodes:** branches, loops, `case`/`when` and
-  `case`/`in`, rescue clauses, ternary expressions, logical operators.
+- **Maps to the shared nodes:** `if`/`elsif`/`else` and `unless`,
+  `while`/`until`/`for` (and modifier forms), `case`/`when` and `case`/`in`
+  (`else` is the non-decision arm), `rescue` clauses (and modifier `rescue`),
+  ternary `?:`, and `&&`/`and`/`||`/`or` (no `??`).
 - Each safe navigation operator (`&.`) adds one cyclomatic path.
 
 ### Scheme and Racket (`--lang scheme`)
@@ -859,7 +865,7 @@ its language onto the same IR, with the per-language differences below.
   analyzers.
 - No exceptions and no `??`. `#define` bodies are opaque to the grammar, so
   code inside a macro body is not scored.
-- Known wart of preprocessor-unaware parsing: the standard `extern "C" {`
+- Known limitation of preprocessor-unaware parsing: the standard `extern "C" {`
   guard splits its braces across two `#ifdef __cplusplus` blocks, which
   surfaces as a parse warning — the rest of the header still parses and
   scores.
@@ -874,8 +880,8 @@ its language onto the same IR, with the per-language differences below.
   runs at the surrounding level, same as Kotlin/Python's `catch`/`except`)
   and range-`for` (`for (auto &x : xs)`), which is a loop like any other.
 - Constructor/destructor/operator-overload names, including out-of-line
-  qualified definitions (`Foo::bar`), are dug out of the declarator chain, as
-  are functions returning a reference (`int &get()`), conversion operators
+  qualified definitions (`Foo::bar`), are extracted from the declarator chain,
+  as are functions returning a reference (`int &get()`), conversion operators
   (named e.g. `operator bool`), and explicit specializations (`spec<int>` is
   named `spec`). A qualified definition and a qualified or unqualified
   self-call both resolve to the same trailing simple name, and template
@@ -895,7 +901,7 @@ its language onto the same IR, with the per-language differences below.
 
   or on the command line, `--ext c=c --ext cpp=cpp,cc,cxx,hpp,hh,hxx,h++,tpp,ipp,h`.
   In a C++-only project, `--exclude-lang c` plus the `cpp` override works too.
-- Known wart: the `<cinttypes>` printf-width macros (`"..." PRIu32 "..."`
+- Known limitation: the `<cinttypes>` printf-width macros (`"..." PRIu32 "..."`
   and friends) only become adjacent string literals after macro expansion,
   which the grammar never performs, so they surface as a parse warning local
   to that expression. The C grammar accepts them.
@@ -1020,9 +1026,9 @@ its language onto the same IR, with the per-language differences below.
   around attributes and `#region` add nothing.
 - `base.M()` calls the overridden member, so it is not counted as recursion.
 - `.csx` `#r`/`#load` directives are skipped before parsing.
-- Known wart: when `#if` branches split a statement (`#if A` / `if (a) {` /
-  `#else` / `if (b) {` / `#endif`), a construct that does not end inside its
-  branch scores only for the first branch.
+- Known limitation: when `#if` branches split a statement (`#if A` /
+  `if (a) {` / `#else` / `if (b) {` / `#endif`), a construct that does not end
+  inside its branch scores only for the first branch.
 
 ### Visual Basic .NET (`--lang vbnet`)
 - **Function-like units:** `Sub`s (`Sub New` is a `constructor`),

@@ -1,7 +1,7 @@
 # cccc-lisp fuzzing
 
-Fuzz targets for the Common Lisp adapter, via [cargo-fuzz] (libFuzzer). This
-crate is outside the main workspace and needs nightly.
+Fuzz targets for the Common Lisp and Emacs Lisp adapter, via [cargo-fuzz]
+(libFuzzer). This crate is outside the main workspace and needs nightly.
 
 ```sh
 cargo install cargo-fuzz
@@ -11,9 +11,10 @@ cargo +nightly fuzz run analyze_commonlisp fuzz/corpus/analyze_commonlisp fuzz/s
   -max_total_time=300 -timeout=10 -max_len=4096
 ```
 
-- `analyze_commonlisp`, `analyze_emacslisp`: runs arbitrary UTF-8 input through the full pipeline (parse,
-  lower, score) and checks that every input finishes without a panic, stack
-  overflow, or hang. `-timeout` reports a slow input as a hang.
+- `analyze_commonlisp`, `analyze_emacslisp`: run arbitrary UTF-8 input through
+  the full pipeline (parse, lower, score) and check that every input finishes
+  without a panic, stack overflow, or hang. `-timeout` reports a slow input as
+  a hang.
 - `seeds/<target>/`: the starting corpus — the CLI fixture plus the snippets
   from the crate's unit tests. Discoveries go to `corpus/` and failing inputs
   to `artifacts/` (both git-ignored).

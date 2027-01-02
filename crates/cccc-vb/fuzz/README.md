@@ -1,6 +1,6 @@
 # cccc-vb fuzzing
 
-Fuzz targets for the hand-written VB.NET lexer/parser, via [cargo-fuzz]
+Fuzz target for the hand-written VB.NET lexer/parser, via [cargo-fuzz]
 (libFuzzer). This crate is outside the main workspace and needs nightly.
 
 ```sh
@@ -29,11 +29,12 @@ crate (or one it depends on, such as `cccc-core`) get a 2-minute smoke run
 of its targets against that corpus without writing back. Failing inputs are uploaded as a
 workflow artifact.
 
-To fuzz locally from the shared corpus:
+To fuzz locally from the shared corpus (starting at the repository root):
 
 ```sh
 git fetch origin fuzz-corpus
 git worktree add ../cccc-fuzz-corpus origin/fuzz-corpus
+cd crates/cccc-vb
 cargo +nightly fuzz run analyze_source ../../../cccc-fuzz-corpus/cccc-vb/analyze_source fuzz/seeds/analyze_source
 ```
 
