@@ -21,13 +21,15 @@ updates:
     directory: '/'
     schedule:
       interval: 'weekly'
-  # The nightly of the fuzz workflow, pinned in .github/fuzz/rust-toolchain.toml.
+  # These two files are outside .github, where Dependabot may only update
+  # workflows and actions.
+  # The nightly of the fuzz workflow, pinned in ci/fuzz/rust-toolchain.toml.
   - package-ecosystem: 'rust-toolchain'
-    directory: '/.github/fuzz'
+    directory: '/ci/fuzz'
     schedule:
       interval: 'weekly'
-  # wasi-sdk, pinned as a container image in .github/wasi-sdk/Dockerfile.
+  # wasi-sdk, pinned as a container image in ci/wasi-sdk/Dockerfile.
   - package-ecosystem: 'docker'
-    directory: '/.github/wasi-sdk'
+    directory: '/ci/wasi-sdk'
     schedule:
       interval: 'weekly'

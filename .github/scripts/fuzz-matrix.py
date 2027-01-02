@@ -22,7 +22,7 @@ GLOBAL = (
     "Cargo.lock",
     "Cargo.toml",
     "rust-toolchain.toml",
-    ".github/fuzz/rust-toolchain.toml",
+    "ci/fuzz/rust-toolchain.toml",
     ".github/workflows/fuzz.yml",
     ".github/scripts/fuzz-matrix.py",
 )
