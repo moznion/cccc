@@ -42,7 +42,7 @@ jobs:
           # Pull requests only read main's caches; their own would push those
           # out of the repository's 10 GB limit.
           save-if: ${{ github.event_name != 'pull_request' }}
-      - uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908 # v2.91.12
+      - uses: taiki-e/install-action@fe39cc19c8f6b1bc171c48a13a5da942d7cdecbd # v2.91.13
         with:
           tool: cargo-llvm-cov
       # Runs the workspace tests and emits an LCOV report for octocov in one pass.
