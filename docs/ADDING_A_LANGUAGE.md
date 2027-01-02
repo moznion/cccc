@@ -5,16 +5,16 @@ completely language-agnostic. Supporting a new language means writing a thin
 **adapter** that lowers that language's AST into the shared IR
 ([`cccc_core::ir::Node`]) — you never touch the metrics or the CLI.
 
-This guide walks through it end to end, using the Python adapter (`cccc-py`)
-as the running example — it now ships in-tree, so you can read the real thing
-at [`crates/cccc-py`](../crates/cccc-py). The ECMAScript adapter (`cccc-es`)
-is the original reference implementation — read it alongside this guide.
+This guide walks through the process using the Python adapter
+([`crates/cccc-py`](../crates/cccc-py)) as the running example. You can also
+read the ECMAScript adapter ([`crates/cccc-es`](../crates/cccc-es)) as a
+reference implementation.
 
 - [The big picture](#the-big-picture)
 - [Step 1 — create the adapter crate](#step-1--create-the-adapter-crate)
 - [Step 2 — lower the AST to IR](#step-2--lower-the-ast-to-ir)
-- [Step 3 — register the language in the `cccc` binary](#step-3--register-the-language-in-the-cccc-binary)
-- [Step 4 — register the crate in the workspace](#step-4--register-the-crate-in-the-workspace)
+- [Step 3 — register the crate in the workspace](#step-3--register-the-crate-in-the-workspace)
+- [Step 4 — register the language in the `cccc` binary](#step-4--register-the-language-in-the-cccc-binary)
 - [Step 5 — test it](#step-5--test-it)
 - [The IR contract (reference)](#the-ir-contract-reference)
 - [Checklist](#checklist)
@@ -69,8 +69,8 @@ tree-sitter = "0.27"
 tree-sitter-python-orchard = "0.6"
 ```
 
-The adapter must expose exactly two public items, because that is the contract
-the binary (Step 3) and `cccc_cli::run` rely on:
+The adapter must expose two public items, because that is the contract
+the binary (Step 4) and `cccc_cli::run` rely on:
 
 ```rust
 use std::path::Path;
@@ -180,7 +180,30 @@ fn visit_while(&mut self, node: &WhileStmt) {
 }
 ```
 
-## Step 3 — register the language in the `cccc` binary
+## Step 3 — register the crate in the workspace
+
+Add the adapter crate to the root `Cargo.toml` before wiring it into `cccc-cli`,
+so `cccc-py = { workspace = true }` resolves:
+
+```toml
+[workspace]
+members = [
+    "crates/cccc-core",
+    "crates/cccc-cli",
+    "crates/cccc-es",
+    "crates/cccc-py",       # new
+]
+
+[workspace.dependencies]
+cccc-core = { path = "crates/cccc-core", version = "x.y.z" }
+cccc-es = { path = "crates/cccc-es", version = "x.y.z" }
+cccc-py = { path = "crates/cccc-py", version = "x.y.z" }   # new — lets cccc-cli use `workspace = true`
+```
+
+Use the version in `[workspace.package]`: crates.io requires one, and the release
+script updates all of them together.
+
+## Step 4 — register the language in the `cccc` binary
 
 There is no per-language binary. Add one entry to the registry in
 [`crates/cccc-cli/src/lang.rs`](../crates/cccc-cli/src/lang.rs) and add the
@@ -218,30 +241,10 @@ cannot proceed).
 > extension. If two languages would claim the same extension, the one registered
 > first in `LANGUAGES` wins.
 
-Also add the language to the unit tests at the end of `lang.rs`:
+Also update the unit tests at the end of `lang.rs`:
 `exclude_removes_from_all` lists every language and fails until yours is in it.
-
-## Step 4 — register the crate in the workspace
-
-Add the adapter crate to the root `Cargo.toml`:
-
-```toml
-[workspace]
-members = [
-    "crates/cccc-core",
-    "crates/cccc-cli",
-    "crates/cccc-es",
-    "crates/cccc-py",       # new
-]
-
-[workspace.dependencies]
-cccc-core = { path = "crates/cccc-core", version = "x.y.z" }
-cccc-es = { path = "crates/cccc-es", version = "x.y.z" }
-cccc-py = { path = "crates/cccc-py", version = "x.y.z" }   # new — lets cccc-cli use `workspace = true`
-```
-
-Use the version in `[workspace.package]`: crates.io requires one, and the release
-script updates all of them together.
+Add your extensions to the list in `dispatch_covers_each_extension`, which checks
+that each listed extension is registered; it does not fail when yours are missing.
 
 ## Step 5 — test it
 
@@ -268,7 +271,8 @@ Test the two concerns **separately** — this is the payoff of the IR seam:
    `crates/cccc-cli/tests/cli.rs`. To smoke-test that your language is wired into
    the unified binary, drop a fixture in `crates/cccc-cli/tests/fixtures/` and
    add a case to `crates/cccc-cli/tests/lang_smoke.rs` (it dispatches each
-   fixture by extension through `cargo_bin("cccc")`).
+   fixture by extension through `cargo_bin("cccc")`). Also add a nested-`if`
+   template for your language to `crates/cccc-cli/tests/deep_nesting.rs`.
 
 4. **Robustness** — a panic anywhere in the adapter aborts the whole run (the
    release profile is `panic = "abort"`), so give it a cargo-fuzz target. Copy
@@ -282,9 +286,9 @@ Test the two concerns **separately** — this is the payoff of the IR seam:
 Then:
 
 ```sh
-cargo build
-cargo clippy --all-targets   # expect zero warnings
-cargo test                   # core + your adapter + cli tests
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets --all-features -- -D warnings
+cargo test --workspace --all-targets --all-features
 cargo run -p cccc-cli -- --lang python --format table path/to/some/code
 ```
 
@@ -330,11 +334,12 @@ Rules to respect when lowering:
 
 - [ ] `crates/cccc-<lang>/` adapter lib: `analyze_source` (`fn(&Path,&str)->FileReport`) + `DEFAULT_EXTS`; depends only on `cccc-core` + your parser.
 - [ ] AST → IR lowering driven by a full-traversal visitor; like-logical-operators folded into single `Logical` nodes.
-- [ ] New entry in `cccc-cli`'s `lang::LANGUAGES` (name + aliases + `DEFAULT_EXTS` + `analyze_source`); adapter added as a `cccc-cli` dependency. Extensions disjoint from existing languages.
 - [ ] Adapter crate added to root `[workspace] members` and `[workspace.dependencies]`.
-- [ ] Adapter tests assert scores on real source (anchor on SonarSource examples); a fixture + `lang_smoke.rs` case for the unified binary.
+- [ ] New entry in `cccc-cli`'s `lang::LANGUAGES` (name + aliases + `DEFAULT_EXTS` + `analyze_source`); adapter added as a `cccc-cli` dependency; `exclude_removes_from_all` updated in `lang.rs`. Extensions disjoint from existing languages.
+- [ ] Adapter tests assert scores on real source (anchor on SonarSource examples); a fixture + `lang_smoke.rs` case + `deep_nesting.rs` template for the unified binary.
 - [ ] `crates/cccc-<lang>/fuzz/` cargo-fuzz crate with an `analyze_source` target and seeds.
-- [ ] `cargo build` / `cargo clippy --all-targets` / `cargo test` all green.
+- [ ] Documented in `README.md` (supported languages, workspace layout, and `Metric rules`).
+- [ ] `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets --all-features -- -D warnings`, and `cargo test --workspace --all-targets --all-features` all green.
 
 [`cccc_core::ir::Node`]: ../crates/cccc-core/src/ir.rs
 [`Node::Group`]: ../crates/cccc-core/src/ir.rs

@@ -43,8 +43,11 @@ Some changes need more:
   and compare its report with that of the native binary, as the `wasm` job in
   `.github/workflows/cross-build.yml` does. `.github/scripts/test-wasm.sh` tests
   only `cccc-raku`. Both scripts need `WASI_SDK_PATH`.
-- **Parsing or lowering:** each adapter has a fuzz target in `fuzz/`, which needs
+- **Parsing or lowering:** each adapter has fuzz targets in `fuzz/`, which need
   `cargo-fuzz` and a nightly toolchain. CI runs the affected targets.
+- **`skills/cccc/` or the `Agent skill` section of `README.md`:** also run
+  `.github/scripts/check-skill.sh target/debug/cccc` (needs `jq`, after building
+  `cccc`).
 
 ## Rules
 

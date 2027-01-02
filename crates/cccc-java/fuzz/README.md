@@ -1,6 +1,6 @@
 # cccc-java fuzzing
 
-Fuzz targets for the Java adapter, via [cargo-fuzz] (libFuzzer). This
+Fuzz target for the Java adapter, via [cargo-fuzz] (libFuzzer). This
 crate is outside the main workspace and needs nightly.
 
 ```sh

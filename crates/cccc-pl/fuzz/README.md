@@ -1,6 +1,6 @@
 # cccc-pl fuzzing
 
-Fuzz targets for the Perl adapter, via [cargo-fuzz] (libFuzzer). This
+Fuzz target for the Perl adapter, via [cargo-fuzz] (libFuzzer). This
 crate is outside the main workspace and needs nightly.
 
 ```sh

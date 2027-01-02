@@ -1,6 +1,6 @@
 # cccc-c fuzzing
 
-Fuzz targets for the C adapter, via [cargo-fuzz] (libFuzzer). This
+Fuzz target for the C adapter, via [cargo-fuzz] (libFuzzer). This
 crate is outside the main workspace and needs nightly.
 
 ```sh

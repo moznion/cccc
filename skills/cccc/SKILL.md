@@ -16,8 +16,8 @@ If `cccc --version` fails, do not install anything by yourself. Tell the user
 the options, and let them choose:
 
 - a prebuilt binary from <https://github.com/moznion/cccc/releases>
-- `cargo install cccc-cli`, which needs a Rust toolchain and **cannot analyze
-  Kotlin**
+- `cargo install cccc-cli`, which needs a Rust toolchain and a C compiler, and
+  **cannot analyze Kotlin**
 - a build from a clone of <https://github.com/moznion/cccc>
 
 Some commands below also use `jq`. They measure `src`: replace it with the

@@ -1,6 +1,6 @@
 # cccc-cs fuzzing
 
-Fuzz targets for the C# adapter, via [cargo-fuzz] (libFuzzer). This
+Fuzz target for the C# adapter, via [cargo-fuzz] (libFuzzer). This
 crate is outside the main workspace and needs nightly.
 
 ```sh
@@ -13,8 +13,9 @@ cargo +nightly fuzz run analyze_source fuzz/corpus/analyze_source fuzz/seeds/ana
 
 - `analyze_source`: runs arbitrary UTF-8 input through the full pipeline (parse,
   lower, score) and checks that every input finishes without a panic, stack
-  overflow, or hang. `-timeout` reports a slow input as a hang. The adapter parses by file extension, so the first input byte
-  picks one (see `EXTS` in the target) and the rest is the source.
+  overflow, or hang. `-timeout` reports a slow input as a hang. The adapter
+  parses by file extension, so the first input byte picks one (see `EXTS` in
+  the target) and the rest is the source.
 - `seeds/<target>/`: the starting corpus — the CLI fixture plus the snippets
   from the crate's unit tests. Discoveries go to `corpus/` and failing inputs
   to `artifacts/` (both git-ignored).

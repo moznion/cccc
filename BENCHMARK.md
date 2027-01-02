@@ -88,7 +88,7 @@ writer; negligible startup vs Node/Python interpreter boot.
 
 ## Why cccc is (a bit) slower than scc
 
-scc is ~5× faster because it does a categorically smaller job: a per-file
+scc is 1.9× faster because it does a smaller job: a per-file
 keyword count, no tokenizer and no AST. cccc tokenizes and builds oxc's full
 typed AST for every file, then walks it — which is the only way to compute
 Cognitive Complexity at all. Per file that is ~0.08 ms, fast for a real parser;
@@ -99,9 +99,7 @@ Profiling the remaining cost found two things worth noting:
 
 - **Startup (~1.5 ms) is almost entirely the OS exec + dyld + Rust-runtime floor
   shared by every native binary** — only ~0.1 ms is cccc-specific (clap's command
-  tree). There is no meaningful win to chase there. Earlier "~2.6 ms startup"
-  figures were inflated by a Python `subprocess` measurement harness; measured
-  with a low-overhead spawner it is ~1.5 ms.
+  tree). There is no meaningful win to chase there.
 - **Output rendering** was the one avoidable cost: the table view now streams
   through a single buffered, locked writer instead of a `println!` per row
   (~6,000 rows), cutting `--format table` on the zod corpus from ~17 ms to ~14 ms. JSON
@@ -158,16 +156,16 @@ python3 benchmark/run.py
 
 ---
 
-# Benchmark: the results cache (`--cache`)
+## Benchmark: the results cache (`--cache`)
 
 The results cache reuses the previous run's per-file scores for unchanged
 files (still validated per entry against the analyzing language and the cccc
-version), re-analyzing only what changed. As first shipped, "unchanged" meant
-size/mtime alone; the update at the end of this file reworks validation to
-survive mtime churn (a fresh CI checkout, a branch switch). These numbers
-size what the cache buys on real monorepos, per language front-end.
+version), re-analyzing only what changed. The first measurement below used
+size/mtime validation alone; the later section measures the current
+stat/git-index/blob-SHA validation that survives mtime churn (such as a fresh
+CI checkout or a branch switch).
 
-## Corpora
+### Corpora
 
 Shallow clones, analyzed at the repository root:
 
@@ -177,7 +175,7 @@ Shallow clones, analyzed at the repository root:
 | [kubernetes/kubernetes](https://github.com/kubernetes/kubernetes) (Go) | gosyn | 17,518 | 214,354 |
 | [postgres/postgres](https://github.com/postgres/postgres) (C) | tree-sitter | 2,953 | 27,299 |
 
-## Method
+### Method
 
 Same machine as above (Apple M4 Pro, 12 cores; release build). Each cell is the
 median of 5 runs after 1 warmup, stdout to `/dev/null`. Scenarios:
@@ -192,7 +190,7 @@ median of 5 runs after 1 warmup, stdout to `/dev/null`. Scenarios:
 Cached output was verified byte-for-byte identical to a cold run on all three
 corpora before timing.
 
-## Results — wall clock, median ms
+### Results — wall clock, median ms
 
 | Corpus | cold | warm (all hits) | warm + `--pretty` | 1% changed | warm vs cold |
 |--------|-----:|----------------:|------------------:|-----------:|-------------:|
@@ -202,7 +200,7 @@ corpora before timing.
 
 Cache file sizes: vscode 3.9 MB, kubernetes 20 MB, postgres 3.1 MB.
 
-## Reading the results
+### Reading the results
 
 - **The win scales with per-file parse cost.** tree-sitter front-ends (C here;
   also Java, Kotlin, Python, Swift, Dart, Perl) parse ~5× slower per line than
@@ -220,12 +218,12 @@ Cache file sizes: vscode 3.9 MB, kubernetes 20 MB, postgres 3.1 MB.
   invalidation is stat-only, and re-analysis is proportional to what changed
   (plus one cache rewrite).
 - **When not to bother:** small trees (a cold zod-sized run is already ~15 ms)
-  and one-shot CI runs where restoring/saving a 4–20 MB cache artifact costs
-  more than the 0.1–0.7 s it saves. The cache is off by default for a reason;
-  it pays off for repeated local runs — watch loops, pre-commit hooks, editor
-  integrations — on large trees.
+  and CI runs where restoring/saving a 4–20 MB cache artifact costs more than
+  the 0.1–0.7 s it saves. The cache is off by default; it pays off on large
+  trees for repeated local runs (watch loops, pre-commit hooks, editor
+  integrations) and for CI runs with the git-index validation below.
 
-## Reproduce
+### Reproduce
 
 ```sh
 cargo build --release
@@ -237,7 +235,7 @@ target/release/cccc --no-config --cache-file /tmp/k8s.cache /tmp/k8s > /dev/null
 target/release/cccc --no-config --cache-file /tmp/k8s.cache /tmp/k8s > /dev/null
 ```
 
-## Update (2026-07-19): validation reworked — stat, then git's index, then the blob SHA
+### Update (2026-07-19): validation reworked — stat, then git's index, then the blob SHA
 
 The size/mtime check above has a blind spot: anything that rewrites mtimes
 without changing content. The big one is CI — `git clone`/`actions/checkout`
@@ -247,19 +245,20 @@ content changed, the mtime-only cache was **worse than no cache at all**: it
 re-analyzed everything *and* rewrote the whole cache file — vscode 127.5 ms
 vs 107.8 ms cold, postgres 576.6 ms vs 544.5 ms cold.
 
-Validation is now a cheapest-first chain (details in the README and
-`cache.rs`). Each entry stores size, mtime, and the SHA-1 git would name a
-blob of the content — computed by cccc from the bytes it analyzed, never
-taken on faith from git, so every check is content-to-content and it never
-matters which commit (or how stale a run) a restored cache came from:
+Validation is now a cheapest-first chain (details in
+[README.md](README.md#results-cache) and
+[`crates/cccc-cli/src/cache.rs`](crates/cccc-cli/src/cache.rs)). Each entry
+stores size, mtime, and the SHA-1 git would name a blob of the content —
+computed by cccc from the bytes it analyzed, never taken on faith from git, so
+every check is content-to-content and it never matters which commit (or how
+stale a run) a restored cache came from:
 
 1. **stat** — size+mtime match: trusted with no read (the local fast path).
 2. **git's index** — mtime moved but git calls the file clean and the
    index's blob SHA matches the stored one: still no read. One
    `git ls-files -s`/`git status` pair answers for the whole tree. git is
    consulted lazily, only after some stat check failed — an all-stat-hit
-   run doesn't even spawn it (an eager-spawn draft cost 15–30 ms of `git
-   status` contention on big trees) — except under `CI=…`, where it starts
+   run doesn't even spawn it — except under `CI=…`, where it starts
    ahead of file discovery to hide its latency.
 3. **blob SHA re-derived from the bytes** — the final authority, for
    whatever git can't vouch: dirty/untracked files, non-git trees, filtered
@@ -273,7 +272,7 @@ even the slowest never reaches the wall clock, and the SHA-1 git already
 requires is the only candidate that also serves the index check. One
 content identity, one hash dependency (`sha1_smol`).
 
-### Results
+#### Results
 
 Corpora as above, except vscode: fixing this machine's partial LFS checkout
 grew that tree to its true size, **12,301 analyzed files** (earlier sections
@@ -304,7 +303,7 @@ Reading it:
   (verified on all three corpora before timing), and churn converges: the
   run after the rewrite is back to pure stat hits with no cache write.
 
-### Reproduce
+#### Reproduce
 
 ```sh
 cargo build --release
