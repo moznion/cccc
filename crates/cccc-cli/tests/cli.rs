@@ -904,6 +904,119 @@ fn cache_prunes_deleted_files() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// One cache file serves runs from every directory of a project, where the same
+/// relative path names different files.
+#[test]
+fn cache_tells_same_named_files_apart_across_directories() {
+    let dir = std::env::temp_dir().join("cccc_cache_cwd_cli_test");
+    let _ = std::fs::remove_dir_all(&dir);
+    let mtime = std::time::SystemTime::now() - std::time::Duration::from_secs(3600);
+    // Same size and mtime, so only the path can tell the two files apart.
+    for (sub, body) in [("a", "if (x) { }"), ("b", "/* none */")] {
+        std::fs::create_dir_all(dir.join(sub)).unwrap();
+        let src = dir.join(sub).join("x.js");
+        std::fs::write(&src, format!("function f(x) {{ {body} }}\n")).unwrap();
+        std::fs::File::options()
+            .write(true)
+            .open(&src)
+            .unwrap()
+            .set_modified(mtime)
+            .unwrap();
+    }
+    std::fs::write(
+        dir.join("cccc.toml"),
+        "cache = true\nformat = \"simple\"\nlanguages = [\"es\"]\n",
+    )
+    .unwrap();
+
+    let run = |cwd: &str, path: &str| {
+        let out = Command::cargo_bin("cccc")
+            .unwrap()
+            .current_dir(dir.join(cwd))
+            .arg(path)
+            .assert()
+            .success();
+        String::from_utf8(out.get_output().stdout.clone()).unwrap()
+    };
+
+    let simple = "f (function) cognitive 1, cyclomatic 2\n";
+    assert_eq!(run("a", "x.js"), format!("x.js:1: {simple}"));
+    assert_eq!(
+        run("b", "x.js"),
+        "x.js:1: f (function) cognitive 0, cyclomatic 1\n",
+        "b/x.js must not get the score of a/x.js"
+    );
+
+    assert_eq!(run("", "a/x.js"), format!("a/x.js:1: {simple}"));
+    assert_eq!(run("b", "../a/x.js"), format!("../a/x.js:1: {simple}"));
+
+    // An absolute path names the same file everywhere, so it still hits (an
+    // all-hit run does not rewrite the cache).
+    let file = dir.join("a").join("x.js");
+    let file = file.to_str().unwrap();
+    run("a", file);
+    let written = std::fs::read(dir.join(".cccc.cache")).unwrap();
+    assert_eq!(run("b", file), format!("{file}:1: {simple}"));
+    assert_eq!(std::fs::read(dir.join(".cccc.cache")).unwrap(), written);
+
+    // The entries of another directory do not stay behind in the file.
+    let size = || std::fs::metadata(dir.join(".cccc.cache")).unwrap().len();
+    let absolute_only = size();
+    Command::cargo_bin("cccc")
+        .unwrap()
+        .current_dir(dir.join("a"))
+        .args(["../b/x.js", file])
+        .assert()
+        .success();
+    assert!(size() > absolute_only);
+    run("b", file);
+    assert_eq!(size(), absolute_only);
+
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A CI checkout may land in another directory each time.
+#[test]
+fn cache_survives_moving_the_project() {
+    let dir = std::env::temp_dir().join("cccc_cache_move_cli_test");
+    let _ = std::fs::remove_dir_all(&dir);
+    for cache in ["cache.bin", ".cache/c.bin", "../cache.bin"] {
+        let (old, new) = (dir.join("1/proj"), dir.join("2/proj"));
+        for d in ["1/proj/src", "1/proj/.cache", "2"] {
+            std::fs::create_dir_all(dir.join(d)).unwrap();
+        }
+        std::fs::copy("tests/fixtures/sample.ts", old.join("src/sample.ts")).unwrap();
+        let run = |cwd: &std::path::Path| {
+            Command::cargo_bin("cccc")
+                .unwrap()
+                .current_dir(cwd.join("src"))
+                .args(["--no-config", "--cache-file"])
+                .arg(format!("../{cache}"))
+                .arg("sample.ts")
+                .assert()
+                .success();
+            std::fs::read(cwd.join(cache)).unwrap()
+        };
+        let written = run(&old);
+        std::fs::remove_dir_all(dir.join("2")).unwrap();
+        std::fs::rename(dir.join("1"), dir.join("2")).unwrap();
+        // Other content of the same size and mtime: analyzing the file again
+        // would change the cache, a hit leaves it as it is.
+        let src = new.join("src/sample.ts");
+        let mtime = std::fs::metadata(&src).unwrap().modified().unwrap();
+        let len = std::fs::metadata(&src).unwrap().len() as usize;
+        std::fs::write(&src, " ".repeat(len)).unwrap();
+        std::fs::File::options()
+            .write(true)
+            .open(&src)
+            .unwrap()
+            .set_modified(mtime)
+            .unwrap();
+        assert!(run(&new) == written, "{cache}: must hit after the move");
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+}
+
 #[test]
 fn cache_survives_mtime_only_changes() {
     let dir = std::env::temp_dir().join("cccc_cache_touch_cli_test");

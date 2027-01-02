@@ -20,7 +20,8 @@
 //!
 //! ## File layout
 //!
-//! `bincode(version, index, blobs)`, where `index` maps each path to its
+//! `bincode(version, cwd, index, blobs)`, where `cwd` is the directory the run
+//! was started in (see [`cwd_from`]), `index` maps each path to its
 //! validation signature and a byte range into `blobs`, and `blobs` is the
 //! concatenation of one independently-encoded blob per file. On load only the
 //! index is decoded; each hit decodes just its own blob, in parallel on the
@@ -35,7 +36,7 @@
 //! skipped field shifts every later byte of the stream).
 
 use std::collections::HashMap;
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 use std::time::UNIX_EPOCH;
 
 use rayon::prelude::*;
@@ -299,31 +300,61 @@ pub struct Hit {
     pub refreshed: bool,
 }
 
+/// The content of a cache file (see the module doc).
+type Stored = (String, Option<String>, Vec<(String, IndexEntry)>, Vec<u8>);
+
 /// A loaded cache: the lookup index plus the raw, still-encoded entry blobs.
 pub struct Cache {
     index: HashMap<String, IndexEntry>,
     blobs: Vec<u8>,
+    /// Entries in the file, those dropped by [`load`] included.
+    stored: usize,
+}
+
+/// The current directory as seen from the directory the cache file `cache` is
+/// in, such as `sub` or `..`. It tells what the relative paths in that cache
+/// refer to, and stays the same when a project moves together with its cache
+/// (a CI checkout).
+fn cwd_from(cache: &Path) -> Option<String> {
+    let dir = cache.parent().filter(|d| !d.as_os_str().is_empty());
+    let base = dir.unwrap_or(Path::new(".")).canonicalize().ok()?;
+    let cwd = Path::new(".").canonicalize().ok()?;
+    let shared = base
+        .components()
+        .zip(cwd.components())
+        .take_while(|(b, c)| b == c)
+        .count();
+    let up = base.components().skip(shared).map(|_| Component::ParentDir);
+    let relative: PathBuf = up.chain(cwd.components().skip(shared)).collect();
+    // A lossy conversion could give two directories the same name.
+    relative.to_str().map(str::to_owned)
 }
 
 /// Load the cache at `path`. Returns `None` — a cold run — when the file is
 /// missing, unreadable, corrupt, or written by a different cccc version.
+/// Entries with a relative path are dropped when the run that wrote them was
+/// started in another directory, where the same path names another file.
 pub fn load(path: &Path) -> Option<Cache> {
     let bytes = std::fs::read(path).ok()?;
-    let (version, index, blobs): (String, Vec<(String, IndexEntry)>, Vec<u8>) =
-        bincode::deserialize(&bytes).ok()?;
+    let (version, cwd, mut index, blobs): Stored = bincode::deserialize(&bytes).ok()?;
     if version != VERSION {
         return None;
+    }
+    let stored = index.len();
+    if cwd.is_none() || cwd != cwd_from(path) {
+        index.retain(|(file, _)| Path::new(file).is_absolute());
     }
     Some(Cache {
         index: index.into_iter().collect(),
         blobs,
+        stored,
     })
 }
 
 impl Cache {
-    /// Number of files this cache holds entries for.
+    /// Number of files the cache file holds entries for.
     pub fn entry_count(&self) -> usize {
-        self.index.len()
+        self.stored
     }
 
     /// The cached report for `path`, if the file still matches its recorded
@@ -420,7 +451,7 @@ pub fn store(
         index.push((key, entry));
     }
 
-    let Ok(bytes) = bincode::serialize(&(VERSION, index, blobs)) else {
+    let Ok(bytes) = bincode::serialize(&(VERSION, cwd_from(path), index, blobs)) else {
         crate::output::warn("cccc: warning: failed to encode results cache");
         return;
     };
