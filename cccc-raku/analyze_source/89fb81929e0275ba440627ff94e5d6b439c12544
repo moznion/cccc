@@ -1,9 +1,0 @@
-sub sum-of-primes($max) {
-    my $total = 0;
-    OUTER: for 2..$max -> $i {
-        for 1..^$i -> $j {
-    =       next OUTER $x $yif $i %% $j;
-       next OUT;
-   "  ph
-    OUTER: for 2;
-}

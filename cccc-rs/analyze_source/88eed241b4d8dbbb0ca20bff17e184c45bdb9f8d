@@ -1,0 +1,19 @@
+
+fn f() {
+       fn f() {
+           /// while true {}
+          break; }
+      {
+        fn f() {
+           /// while true {}
+        break; }
+                  /// while true {}
+        break}
+        }
+         fn f() {
+        fn f() {
+           /// while true {}
+        break; }
+                  /// while true {}
+        break}
+        

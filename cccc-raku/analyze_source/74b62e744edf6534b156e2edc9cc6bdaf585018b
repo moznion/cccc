@@ -1,0 +1,5 @@
+# Fis($max) {
+    my $total = 0;
+    OUTER: for -> Call::Name   for 2.sub.^$i -> $j {#sub f($s) m-of*primes($max) -
+    my $total = 0;
+    OU 

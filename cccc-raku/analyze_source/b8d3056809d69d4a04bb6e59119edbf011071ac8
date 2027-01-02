@@ -1,0 +1,17 @@
+ $x 2; $um-ohen 1 { "one" }
+        when 2 { "a 
+        }
+ 1;
+    OUTER: for 2.       for 2..^$i -> $j {#sub f($s) { $s ~~ / \\
+     !      next OUTER if $i %% $j;
+        }
+        $total += $i;
+    }
+  " return $total.$max -> $i {
+        for 2..^$i -> $j {  }
+   " }
+        when 2 { "a 
+        }
+        $ttoal += $i;
+    }
+    return

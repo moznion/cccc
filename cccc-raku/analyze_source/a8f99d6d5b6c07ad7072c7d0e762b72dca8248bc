@@ -1,0 +1,11 @@
+s|$Xsub sum-of ?? 0  ! 2; $x  ! 2; $x.?foYYYY1foo X ! 2; $x.?foYYYY1foo X..?foYYYY-primes($max) {
+    my $tota =l 0;
+   tota =l 0;
+    OUTER: for 2..$max -> $i {
+   *    for 21foo X ! 2; $x.?foYYYY1f..^$i -> $j {
+           ER: for 2..$max -> $i {-> $j {
+  .^$i -> $j {
+           ER: for oo X2..$max -> $i {-> $j {
+            next OUTER if $i %% $j;
+0       }
+    

@@ -1,1 +1,0 @@
-sub||  m $y; my $d = $x // 0; m{ %a = $x andtien $y orelse 5 }

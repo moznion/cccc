@@ -1,0 +1,2 @@
+sub 1($x, $y) { mq __ANON_STATE#22289__ndthen $y orelse 6 }
+=>

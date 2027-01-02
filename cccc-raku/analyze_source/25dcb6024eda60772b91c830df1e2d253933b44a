@@ -1,1 +1,0 @@
-sub f(@a) { @a.keyword lit> 1 ?? $v !! 0!} }

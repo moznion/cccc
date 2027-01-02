@@ -1,5 +1,0 @@
-  ^= $n(% P
-#If  achs
-Interface IShape
-    Sub Dw()
-    Function Area

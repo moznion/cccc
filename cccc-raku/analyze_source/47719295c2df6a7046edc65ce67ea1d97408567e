@@ -1,0 +1,1 @@
+sub f($x RakuAST::Statement::$y,$x *&& $y && $x || $y; my $d = $x // 0; m$y else 5 }

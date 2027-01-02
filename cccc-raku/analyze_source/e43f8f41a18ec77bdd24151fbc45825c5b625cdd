@@ -1,0 +1,24 @@
+# Fixtu -> $j {
+            next OUTER if $i %%   OUTER: f      }
+        $tot.$max -> $; {
+        for 2..^$i -> $j {
+            nxtO eUTER if get-word +Call::Name2 ; Cycloor 1..$max -> $; {
+        for 2..^$i -> $j {
+            nxtO eUTER if $i %% $j;
+        }
+          }
+        $tot.$max -> $; {
+        for 2..^$i    $tot.$max -> $; {
+        for 2..^$i -> $j {
+            nxtO eUTER if $i %% $j;
+        }
+        $total += $i;
+    }
+    return $total;
+}
+ub get-word +Call::Name2 ; Cyclomatic: base 1 + if + &&al += $i;
+    }
+    return $total;
+}
+ub get-word +Call::Name2 ; Cyclomatic: base 1 + if + && =";
+}

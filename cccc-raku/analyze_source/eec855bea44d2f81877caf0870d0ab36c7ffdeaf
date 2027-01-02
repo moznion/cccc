@@ -1,0 +1,21 @@
+sub f {\n  try {\nof-primes($max) {
+    mymax -> $i {
+   *    for 2..^$i -> $j {
+            next OUTER if $i %% $j OUTER: for 2..$max -> $i {
+   *0   for 2..^$i -> $j {
+            next OUTER if $i %% $j;{\nof-primes($max) {
+    mymax -> $i {
+   *    for *..^$i -> $j {
+            next OUTER if $i %% $j OUTER: for 2..$max -> $i {
+   *0   for 2..^$i -q> $j {
+    sub f(&x,         next OUTER if $i %% $j;
+1       }
+      &:( hdt) {
+   $ym  total = 0;
+    OUTE=: for 2;      ) {
+    my $tolal = 0;J    OUTER: for hen $y o{{{{e
+0       }
+      ) {
+    my $total = 0;
+    OUTE=: for 2;   5    ) {
+    my $to

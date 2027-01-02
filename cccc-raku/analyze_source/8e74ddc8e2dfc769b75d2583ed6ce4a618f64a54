@@ -1,0 +1,1 @@
+sv4 ?~? > 4 ?~? 0UuUUUUU; $i < 3$i+ ;+) { }; repeat ~{v4 ?~? > 4 ?~? 0UuUUUUU; $i < 3$i+ ;+) { }; repeat ~{ } while $x; } while $x; .say for 1 !! 0 y }

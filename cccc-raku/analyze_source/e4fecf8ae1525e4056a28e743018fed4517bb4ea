@@ -1,0 +1,14 @@
+s # Fir(+3) + lebellsub get-words($numbeuple" }
+        default {;"r) {
+    given $n?umber {
+        when 1 { "one" }
+        when 2 { "a couple" }
+        default {;"lots" }
+    }
+}
+
+# Cognitive: iub classify($a, $b) {
+    if $a && $b {
+        return "both";
+    }
+ f($x, $y) { if x  {$0  } el  s

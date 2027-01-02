@@ -1,0 +1,1 @@
+s5b f(@a) { @a.map: -> $v { f(@a) -> $.mapFATAL:v u { f(@a) -> $.mapFATAL:v ub 1{ $[v > 0b 1{ $[v > 0 ?-------$-? $v !! 0 } }

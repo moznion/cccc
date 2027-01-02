@@ -1,0 +1,8 @@
+su -> $j {
+            next OUTER if $i %% $j;       default { "%__s" }
+    }
+}
+
+# Coatic: base 1 + if + && = 3
+ OUTER if $i %% $j;       default { "sub     OUTER: for 2;
+}

@@ -1,0 +1,1 @@
+class Foo once method bar($k) { $+k > 0 ?? self.bar($k - 1) !! h($i.Str) }\n}

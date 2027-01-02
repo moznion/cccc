@@ -1,0 +1,1 @@
+inb f($x, $y) { my $z\qq$x && $y && $x || $y; my $d = $x //sub f($x, $y) { my then $y orelse 5 }

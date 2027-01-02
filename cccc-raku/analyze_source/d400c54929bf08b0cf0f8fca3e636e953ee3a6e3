@@ -1,0 +1,15 @@
+#4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: f {
+    my $tot= $i;
+    }
+    re}
+    }
+
+#y($a, $b) {
+    if $a && $b {
+        return "both";
+    }
+    return "not";
+}

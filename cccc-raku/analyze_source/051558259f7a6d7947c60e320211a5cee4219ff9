@@ -1,0 +1,7 @@
+sub sum-of-primes($max) {
+  .22222222222222222222222222222222222222222222$max -> $i {
+        for 2..^$i -> $j {
+   "        s 
+ubs%f$$s 
+ubs%f$$){{\~ <alph){{\~ next OUTER if $i %alph<alph`;
+>1

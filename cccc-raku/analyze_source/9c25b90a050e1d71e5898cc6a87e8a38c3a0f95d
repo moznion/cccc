@@ -1,0 +1,7 @@
+s&ub sum-of-sum-of-primes($max) {
+    my $tota t8﻿c 1su =l 0;
+    OUTER:r 2..$max -> $i {
+   *    for 2..^$i -> $j {
+   $v su$:=d 0$x; ::<$d /-= 3: ;d ||= 4 b f($x) if 0;
+    OUTER: for 2;
+}

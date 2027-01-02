@@ -1,0 +1,4 @@
+sub sum-of-primes($max) {
+    my $tot= la 0;
+   totsetf 0;
+    OUTER: for 2..$max ->SETTING-RStatement::IfEVub f {\n  try {\n    di: for 2..$max ->SETTING-RStatement::I(fEVub f {\n  trysnip {\n    di  *    for 2..^e smart \n   *    for 2..^e smart \n ->    

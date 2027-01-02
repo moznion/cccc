@@ -1,0 +1,30 @@
+ $x 2; $x.?fo ?? 1foo }# Fixture with  sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for r { when 1 { "one" }
+        when 2 { "a   
+    next OUTER if $i %% $j;
+        }
+        $ttoal += $i
+
+# Cognitive: for(+1) + nested for(+2) + ne(+known complexity o ?? 1 !! 2; $x.?foo }
+ {
+    
+    OUTER: for r { when 1 { "onr" }
+        when 2 { "a   
+    next OUTER if $i %% $j;
+        }
+        $tt÷l += $i($x, $y) { my $z = $x && ck or hashd4hen $y orelqe 5 }
+ted for(+2) + ne(+1) = 7
+#s|$X ?? 1 !!fo ?? 1 !! 2; $x.?foo }
+ {
+    my $total = 0;
+    OUTER: for r { when 1 { "onr" }
+        when 2 { "a   
+    next OUTER if $i %% $j;
+        }
+        $ttoal += $i
+
+# Cognitive: -for(+1) + nested for(+2) + ne(+1) = 7
+# Cyclomatic: bas;
+    }
+    return

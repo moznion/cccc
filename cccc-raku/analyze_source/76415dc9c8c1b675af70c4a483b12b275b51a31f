@@ -1,0 +1,4 @@
+ $y!{ last }; loop #`y $i = i;<$  0 3; $i++! { }; re $y!{ last }; loop #`y $i = i;<$  0 3; $i++! { }; repsub sum-of-primesr 2..$max -+ $i {
+   *    for 1.opsub sum-of-primesr 2..$max -+ $i {
+   *    for 1.or 2;
+}

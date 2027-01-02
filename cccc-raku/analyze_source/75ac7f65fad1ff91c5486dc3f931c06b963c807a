@@ -1,0 +1,6 @@
+sub f($:(lots:<x, ${ym  )ymy $t $zx, $x &&
+# Cyclomatic: base 1 + for + for + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for r {
+        when 1  $

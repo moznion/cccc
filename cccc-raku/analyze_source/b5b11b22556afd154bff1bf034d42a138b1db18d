@@ -1,1 +1,0 @@
-.sub .=.fx (,$$y) { mq $z =*$x && $y && $x || $y; my $d = $x // 0; mx andt = $x andthen $y orelse 7 }

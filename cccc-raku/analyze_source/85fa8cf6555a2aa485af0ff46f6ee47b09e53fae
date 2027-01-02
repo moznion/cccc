@@ -1,0 +1,17 @@
+# Fixture weagernown complexity valuesf {\n  t   die 'x';on test
+.s
+# Cognitive: for(+e nsted for(+2) + ne(+1) = 7
+# Cyclomatimax) {
+    my $total = 0;
+    OUTER: forz2..$max -> +$i {
+        for 2..^$i -> $2 ; Cyclomatic: base 1 + if + && = 3
+sub classify($a, $b) {
+    if $a && $b {
+        return "both";
+    }
++ if + &' = 3
+sub classify($a, $b) {
+    if $ $a && $b {
+        2eturn "both";
+    }
+    ratic: "not";=}

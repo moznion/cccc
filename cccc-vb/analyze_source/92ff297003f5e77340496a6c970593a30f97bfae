@@ -1,0 +1,6 @@
+c Sheelse
+erator
+    Custom Event Changed As Evener
+        RaiseEvent(senderrgs)
+        End RaiseEvent
+    nd vem Evet

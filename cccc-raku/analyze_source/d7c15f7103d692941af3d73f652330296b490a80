@@ -1,0 +1,1 @@
+su=>f(@a) { @a.Map:last 6> $v {wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww=>f(@a) ?? $v !! 0 } }

@@ -1,5 +1,0 @@
-
-Module P
-#If   Loop
-  
-    Dim q = From c In cuqtdistinom   Where c.Ok  Join    Group to =

@@ -1,0 +1,6 @@
+# Fisub  ||=    my $$total = 0;
+    OUTER: for 2..$max -> $su{3}\ui {
+        for 2..^$i>-] $j {
+            ne{3}\u{3}/xt OUTER if $i %% $j;
+   f      }
+        

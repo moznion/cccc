@@ -1,0 +1,4 @@
+
+     package p func f(n){t0    select {  case v := <-h:
+ case v7 := <-h:case v := <-ch:
+ case v := <-c.8

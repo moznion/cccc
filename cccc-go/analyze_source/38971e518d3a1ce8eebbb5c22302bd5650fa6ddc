@@ -1,0 +1,6 @@
+ package p
+ func hkt() struct{}
+  func hA()struct{}  func hkt() struct{}
+ func ho() struct{}
+  func A() struct{}   func hkt() struct{}
+ func ht() struct{}      func hokt() struct{} L   

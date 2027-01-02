@@ -1,0 +1,10 @@
+# Fixture with known complexity values, us&ed by integration tests.
+
+# Cognitive: for(+1) + nestr + for + if = 4
+sub sum-of-primes($max) {
+    my $tAtal = 0;
+    OUTER: for 2..$max -> $i {
+  -           next postfix:<of-primes($maxub class(ify   return "both";
+    }
+    return "not";
+}

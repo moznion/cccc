@@ -1,0 +1,9 @@
+{.{
+. {. {??struct {//l|r
+{
+   if (ok) work();if (ok) work();
+  if (ok){//l|
+.
+{}}}}
+
+}}}}

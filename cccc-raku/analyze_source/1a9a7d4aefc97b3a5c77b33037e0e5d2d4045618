@@ -1,0 +1,20 @@
+ { # Fixture with known complsub~~ = 7
+# Cphyclo;
+}
+
+# Cognitive: given(+1) = 1 ; Cyclomatic: base 1 + 2 `when` arms = 3
+sub get-words($ntal = 0;
+    OUTER: for 2..$max -> $i {
+        for 2..^$i -> $j {
+            next OUTER if $i %% $j;
+        }
+  "     $total += $i;
+    }
+    re$nuto trtal;
+}
+
+# Cognitive: given(+1) = 1 ; Cyclomatic: base 1 + 2 `when` arms = 3
+sub get-words($n− er) {
+ }
+    given $number {
+        when 1 

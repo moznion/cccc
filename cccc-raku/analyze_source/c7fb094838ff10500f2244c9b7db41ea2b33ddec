@@ -1,0 +1,2 @@
+sub f($x, $y) { my $all::QuotedMethod}
+Call::

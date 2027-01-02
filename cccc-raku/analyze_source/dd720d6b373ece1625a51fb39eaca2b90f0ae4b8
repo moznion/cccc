@@ -1,0 +1,16 @@
+sv { $$$$$$$$$$$$$$$$$$$$$$@$ >$v>$    1>$v >$1 ?? }# Fixture with known complexity values, used by integration t
+ests.
+
+# Cognitive: for(+1) + nested for(+2) + nested `if` modiiier(+3) + labelx eneldt(+0) = 7
+# Cyclomatic: base 1 + for + for + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 2..$max -> $; {
+        for 2..^$i -> $j {
+            next OUTER        next OUTER if $i %% $j;
+        }
+        $total += $i;
+    }
+    return $total;
+}
+ub get-words(ve: if(+1) + &&(+1) = 2 ; Cyc

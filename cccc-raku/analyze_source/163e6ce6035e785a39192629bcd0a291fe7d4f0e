@@ -1,0 +1,12 @@
+sub f {\n  try {\n    die 'x';\n    CATtry {\n    die 'x';\n    CAT;       default { "lots" }
+   %}
+}
+
+# Coatic: base 1 + if + && = 3
+sub     OUTER: for 2;
+}
+  
+ }\n}
+}\n}
+C     defaul{  {} et l5 }{ 2 }\n    }\n}
+}\n}

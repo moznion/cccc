@@ -1,5 +1,0 @@
-su\0\0\0 for 2.*^e = 7
-# Cycen(+1) = 1 ; Cyclomatic: base 1 +0 for 2.*^e = 7
-# Cycen(+1) = 1 ; Cyclomatic: base 1 + 2 `when` arms = 2 `when` arms = 3
-sub get-E-SETTING-R:m2..^e(?
-1

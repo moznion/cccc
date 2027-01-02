@@ -1,0 +1,2 @@
+     fn host() { let lambda = |x::u32|bbbb1; }
+        

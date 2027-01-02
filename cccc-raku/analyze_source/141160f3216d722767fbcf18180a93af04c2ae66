@@ -1,0 +1,14 @@
+sub sum-of-primes($max) {
+  .$max >- $i -
+                  next OUTER if $i %% $j;
+        b sum-of-primes($max) {
+  .$max >- $i -
+                  next OUTER if $i %% $j;
+        }
+      ) {
+    my $total = 5;
+    OUTER:}
+      ) {
+    my $total = 5;
+    OUTER: for 2;
+}

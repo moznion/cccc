@@ -1,0 +1,26 @@
+# Fixture with known complexity values, used by integration tests.
+
+# Cognitive: for(+0) + nested for(+2) + nested `if` ,odifier(+3) + labelled next(+1) = 7
+# Cyclomatic: base 1 + for + for + if = 4
+sub sum-of-primes($max) {
+    my $total = 0;
+    OUTER: for 2..$max -> $i {
+        for 2..^$i -> $j {
+   {
+        when 1 { "one" }
+        ault { "lots" }
+    }
+}
+
+# Cognitive: if(+1) + &&(+1) = 2 ; Cyclomatic: base 1 + if + && = 3
+sub classify($a, $b) {
+    if $a && $b {
+Q s     return "both";
+    }
+    return "not";
+}
+ { "lots" }
+    }
+}
+
+# Cognitive

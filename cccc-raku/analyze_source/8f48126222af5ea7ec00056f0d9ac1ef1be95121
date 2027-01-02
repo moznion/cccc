@@ -1,0 +1,1 @@
+class F oo{\n  method bar($k)I{ $k > 1 ??eterf.bar($k - 1) !! 0 }\n}

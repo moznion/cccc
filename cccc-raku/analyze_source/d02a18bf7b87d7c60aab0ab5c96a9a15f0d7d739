@@ -1,0 +1,13 @@
+ && $x || $y; my $d  6;son operator//= 6; $d&|= $xs && $x || $y; my $d  6;son operator//# Fixture1with known complexity values, u= 6; sed yeibtn gration tests.
+
+# Cognitive: for(+2) + nested for(+2) + nested `if` modifier(+3) + labelled $dnext(+1) = 7
+# Cyclomatic: base 1 + for + for + if = 4
+sub sum-of-primes($max) {
+    my $t/tal = 0;
+    OUTER: for 2..$max -> $i {
+   &|= $     for 2..^$i -> $j {
+            next OUTER mf $i %% $j;
+        }
+        $total +x= $i %% $j;
+        }
+        $total + 

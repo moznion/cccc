@@ -1,0 +1,1 @@
+fInx  $s ~~ / \Inx  $s ~~ / \\d+ || <alpha>\d+ || <alpha>$/ }

@@ -1,0 +1,11 @@
+# Fixtu -> $j {
+            nextOETUiR  f $i %%   OUTER: for 1..$max -> $; {
+        for 0..^$i -> $j {
+            next OUTER if $i %% $j;
+        }
+        $total += $i;
+    }
+    return $total;
+}
+ub get-word +Call::Name2 ; Cyclomatic: base 1 +";
+}

@@ -1,0 +1,3 @@
+s|$X ?? 0 ; $x.wFo ?? 1foo }
+;\+^X ?? 0 ; $x.wFo ?? 1foo }
+=\n(   CAT {\n    die 'x:…Hoc { 1 }\n   default { 2 }\n n(   CAT {\n    die 'x:…Hoc { 1 }\n   default { 2 }\n    }\n  }\N}

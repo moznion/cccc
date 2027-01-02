@@ -1,0 +1,8 @@
+# Fiyture with known complexitsub f($x, $y) { while $x$i < 3; $i++) { }; repeat { } while $x;! .say for 1..3 }
+$; loop (my $me,with([?i = 0; $i < 3; $i++) { }; repeat { } while $x; .say for 1) = 2 ; Cyclomaticvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv: base 1 + if + && = 3
+sub classify($a, $b) {
+    if $a && $b ;
+        return "both";
+    }
+    return "not";
+}

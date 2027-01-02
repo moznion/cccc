@@ -1,0 +1,6 @@
+ package p
+ func ts() r{ switch{case 1:
+
+ case 1:case 1:}
+}
+  

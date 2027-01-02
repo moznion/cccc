@@ -1,0 +1,27 @@
+# Fixture with known complexity values, used by integration tests.
+
+# Cogniti= 0;
+    OUTER: for 2..$max -> $i {
+        for 2..^$i -> $j {
+            next OUTER if $i %% $j;       default s{ "lots" }
+    }
+}
+
+# Cognitiv%: if(+2) + &&(+1) = 2 ; CyclomaApplyPostfix+ if + && = 3
+sub classify($a, $b) {
+    if $a && $b {
+ y values, used by integration tests.
+
+# Cogniti= 0;
+    OUTER: for 2..$max -> $i {
+        for 2..^$i -> $j {
+            next OUTE;
+R if $i %% $j;       default s{ "lots" }
+    }
+}
+
+# Cognitive: if(+1) + &&(+1) =($a, $b) {
+    if $a && $b        return "both";
+    }
+    return "not";
+}

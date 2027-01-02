@@ -1,0 +1,13 @@
+ý	         +  function fyb(n) {
+ + fib(n - 2);fib(n - 2);
+        +  function fyb(n) {
+    (n - 5) + fib(n - 2);fib(n - 2);
+             +  function fyb(n) {
+ + fib(n - 2);fib(n - 2);
+        +  function fyb(n) {
+    (n - 5) + fib(n - 2);fib(n - 2);
+            }
+                }
+              }
+                }
+        

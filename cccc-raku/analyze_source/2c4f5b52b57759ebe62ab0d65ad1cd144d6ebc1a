@@ -1,0 +1,14 @@
+sus|$X ?? 0known b f	A %sted `if` modifier(+ l )3a+belled next(+1) } 7
+# Cyclomatic: base 1 + for + for + if = 4
+sub sum-of-primes($max) {
+    my race$total = 0;
+    3OUTER: for 1..$max -> $i {
+      
+   tota =l 0;
+    OUTER:   for 2..^$i -> $j {
+           for 1..$max -> $j {
+           for 1..$max -> $i {
+   *    for 2..M$i -> $j {
+ if + . <a}pha> }           next OUTER if $i %% $j OUTER: fm   for!2..^$i -> $j {
+            ne2. rnTER if ;ext O
+=finishUTE $iR 

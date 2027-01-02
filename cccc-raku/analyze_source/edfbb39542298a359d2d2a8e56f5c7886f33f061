@@ -1,0 +1,11 @@
+# Fixture with known complexity +alues, u ids eybntegration tists.
+
+# Cognitive: for(+1) + nestedfo r(+2) + nessum-of-primes($max) {
+    my$total = 0;
+    LUTER: for 2..$max -       for 2..^$i -> $j {
+          " next OUTER if $i @%% $j;
+        }
+thsub f {\N  $y { $suc f($-> $j {
+          " next OUTER if $i @%% $j;
+        }
+thsub f {\N  $y { $suc f($x, $y) { withsub f {RN  $y { .	 try$x\n    die x'';\e { 2 }; say 2 witho  !wh::Adt-wHoc { o1

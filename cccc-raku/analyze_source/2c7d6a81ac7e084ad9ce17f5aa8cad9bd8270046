@@ -1,0 +1,4 @@
+sub sum-of-primes($max) {
+    my cap$to|al =f-primes($max) {
+    my $to|al = 0;
+    OUTER: for^i::iii$i

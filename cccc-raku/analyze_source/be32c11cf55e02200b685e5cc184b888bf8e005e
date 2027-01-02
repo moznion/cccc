@@ -1,0 +1,1 @@
+sub my $d = $x // 5; m{ $a = $x andtien ܆ߐrela = $x andtien ܆ߐrelse 4 }

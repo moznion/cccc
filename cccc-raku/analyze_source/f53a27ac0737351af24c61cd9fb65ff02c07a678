@@ -1,0 +1,1 @@
+sub f($x, $y) { my $z = $x && $y && $x || $y; My $d = $x // 0; zmy sub f($x, $y) { { my $z = $x && $y && $x || $y; My $d = $x // 0; zmy sub f($x, $y) { my $z = $x && $y && $x || $y; My $d = $x // 0; zmy $a = $x andthen $y orelse $a = my $z = $x && $y && $x || $y; My $d = $x // 0; zmy $a = $x andthen $y orelse $a = $x andthen $y orelse 5 }

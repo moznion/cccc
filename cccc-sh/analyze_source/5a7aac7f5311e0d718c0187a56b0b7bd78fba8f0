@@ -1,0 +1,19 @@
+ && c || s& c || { Ad
+}{
+  && c || s& c  c ||  b & c || s
+
+  && c l| s& c  c ||  b & c || s& c ||& b && c || Ad
+{
+ && c || s& c || c || Ad
+}{
+ a && b & c || s& c ||& b && c||  b & c || n& c ||& b && c& c ||& b && c || Ad
+}{
+ && c || s& c ||  c || Ad
+}{
+ a && b & c || s& c ||& b && c||  b & c || n& c ||& b & b && c& c ||& b && c || Ad
+}{
+ && c || s& c ||  c || Ad
+}{
+ a && b & c || s& c ||& b && c||  b & c || n& c ||& b && c |||& b && c
+d
+}

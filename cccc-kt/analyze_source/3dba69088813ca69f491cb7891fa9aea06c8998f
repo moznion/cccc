@@ -1,0 +1,36 @@
+
+            syntax error at line 7fun f() 
+                try {
+           } catch (e: Icepti$on) {
+                    } catch (e: Illxc/eption)  
+ {                    risky()
+       } catch (e: I$llegal) {
+                } catch (: E)
+  ption) {     ent   } catch (e: Ilign) {c  } catch (e: Illon) {
+              } catch (e: Esynat line 73 } 
+ aSl tateException{}{}
+}}{} }ception) {
+           leanup()
+         Z                     } catch (e: IllegalState line 7fun f() 
+                try {
+           } catch (e: Icepti$on) {
+                    } catch (e: Illxc/eption)  
+ {                    risky()
+       } catch (e: I$llegal) {
+                } catch (: E)
+  ption) {     ent    } catch (e: Ilign) {c  } catch (e: Illo
+){n               } catch (e: Esynat line 73 } 
+ aSl tateException) {
+                     try {
+       risky()
+               } catch (e: IllegalStateException) {
+           leanup()
+Z                     } catch (e: IllegalStateException) {
+                  tr! {
+     risky()
+     ()
+            } categalStateExceptioj) {
+                }  } finanly {
+        }
+ 
+}        

@@ -1,0 +1,6 @@
+
+    D = From c In cus     Count()
+  Distinct
+  Group nt()
+     Distinct
+(   
