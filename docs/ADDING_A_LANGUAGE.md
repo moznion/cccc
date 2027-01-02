@@ -242,8 +242,9 @@ cannot proceed).
 > first in `LANGUAGES` wins.
 
 Also update the unit tests at the end of `lang.rs`:
-`exclude_removes_from_all` lists every language and fails until yours is in it,
-and `dispatch_covers_each_extension` checks that extensions dispatch properly.
+`exclude_removes_from_all` lists every language and fails until yours is in it.
+Add your extensions to the list in `dispatch_covers_each_extension`, which checks
+that each listed extension is registered; it does not fail when yours are missing.
 
 ## Step 5 — test it
 
