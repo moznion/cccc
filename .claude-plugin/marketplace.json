@@ -1,0 +1,15 @@
+{
+  "name": "cccc",
+  "description": "Agent skill for cccc, a cognitive and cyclomatic complexity analyzer",
+  "owner": {
+    "name": "moznion",
+    "url": "https://github.com/moznion"
+  },
+  "plugins": [
+    {
+      "name": "cccc",
+      "source": "./",
+      "description": "Measure and monitor the cognitive and cyclomatic complexity of source code with the cccc CLI"
+    }
+  ]
+}

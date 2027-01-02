@@ -1,0 +1,12 @@
+{
+  "name": "cccc",
+  "description": "Measure and monitor the cognitive and cyclomatic complexity of source code with the cccc CLI",
+  "author": {
+    "name": "moznion",
+    "url": "https://github.com/moznion"
+  },
+  "homepage": "https://github.com/moznion/cccc",
+  "repository": "https://github.com/moznion/cccc",
+  "license": "MIT",
+  "keywords": ["cognitive-complexity", "cyclomatic-complexity", "code-quality", "refactoring"]
+}
